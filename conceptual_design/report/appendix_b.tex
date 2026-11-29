@@ -1,0 +1,87 @@
+\chapter*{Appendix B: User Flow Diagrams}
+\addcontentsline{toc}{chapter}{Appendix B: User Flow Diagrams}
+\label{sec:appendix_b}
+
+\renewcommand{\thefigure}{B.\arabic{figure}}
+\setcounter{figure}{0}
+
+This appendix provides detailed navigational specifications for all operational user flows within Sample Browser, expanding upon the architectural overview presented in Section 3.4.3. User Flow Diagrams (UFDs) adhere strictly to user-centered interaction principles: each node represents a user-visible screen, an interactive modal overlay, or an observable user action, while backend data pipelines are abstracted away. Figures B.1 through B.7 trace the complete state space across all six canonical sub-flows:
+\begin{itemize}
+    \item \textbf{Figure B.1 (F0 Master Map):} The top-level navigational spine connecting Landing (S-01), Discovery Results (S-02), Track View (S-03), Personal Crate (S-06), and modal interaction boundaries.
+    \item \textbf{Figure B.2 (F1 Discovery \& Filtering):} Query input, multi-tier preset filtering, empty-state recovery, and transition to auditioning.
+    \item \textbf{Figure B.3 (F2 Auditioning):} Direct automated playback looping upon cue entry, keyframe synchronization, video availability handling, and passage selection.
+    \item \textbf{Figure B.4 (F3 Curation):} Interactive start/end boundary marking, mandatory Tier-1 tag assignment, authentication gating prior to visibility, and crate storage.
+    \item \textbf{Figure B.5 (F4 Crate Management):} Empty-state handling, re-auditioning stored passages, metadata modification, and passage deletion.
+    \item \textbf{Figure B.6 (F5 Guest to Auth Boundary):} Modal login and sign-up flows with field validation, error feedback, and contextual task resumption.
+    \item \textbf{Figure B.7 (F6 Publish Passage):} Transition from private crates to community catalog publishing, attribution selection, and auto-moderation filtering.
+\end{itemize}
+
+\clearpage
+
+\section*{B.1. Master Navigation Map (F0)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/ufd/ufd_f0_master_map.png}
+    \caption{User flow: Master Map (F0)}
+    \label{fig:ufd_f0}
+\end{figure}
+
+\clearpage
+
+\section*{B.2. Discovery and Filtering (F1)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/ufd/ufd_f1_discovery.png}
+    \caption{User flow: F1 Discovery \& Filtering}
+    \label{fig:ufd_f1}
+\end{figure}
+
+\clearpage
+
+\section*{B.3. Auditioning Flow (F2)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/ufd/ufd_f2_auditioning.png}
+    \caption{User flow: F2 Auditioning}
+    \label{fig:ufd_f2}
+\end{figure}
+
+\clearpage
+
+\section*{B.4. Curation Pipeline (F3)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/ufd/ufd_f3_curation.png}
+    \caption{User flow: F3 Curation}
+    \label{fig:ufd_f3}
+\end{figure}
+
+\clearpage
+
+\section*{B.5. Crate Management (F4)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/ufd/ufd_f4_crate.png}
+    \caption{User flow: F4 Crate Management}
+    \label{fig:ufd_f4}
+\end{figure}
+
+\clearpage
+
+\section*{B.6. Guest to Auth Boundary (F5)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/ufd/ufd_f5_auth.png}
+    \caption{User flow: F5 Guest to Auth Boundary}
+    \label{fig:ufd_f5}
+\end{figure}
+
+\clearpage
+
+\section*{B.7. Publish Passage (F6)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/ufd/ufd_f6_publish.png}
+    \caption{User flow: F6 Publish Passage}
+    \label{fig:ufd_f6}
+\end{figure}

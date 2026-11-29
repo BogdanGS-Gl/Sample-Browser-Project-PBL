@@ -1,0 +1,25 @@
+%% UFD Legend (v4): Action/Screen = rectangle (p17), one START + one SUCCESS + merged EXIT (p19+p27)
+flowchart TD
+    classDef termStart fill:#F1F5F9,stroke:#334155,stroke-width:2px,color:#0F172A
+    classDef termOk fill:#CCFBF1,stroke:#0D9488,stroke-width:2px,color:#115E59
+    classDef termExit fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D
+    classDef screen fill:#DBEAFE,stroke:#2563EB,stroke-width:2px,color:#1E3A8A
+    classDef action fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
+    classDef decision fill:#FEF9C3,stroke:#CA8A04,stroke-width:2px,color:#713F12
+    classDef modal fill:#EDE9FE,stroke:#7C3AED,stroke-width:2px,color:#4C1D95
+
+    E(("START")):::termStart
+    S["Screen (noun phrase)"]:::screen
+    U["Perform action (verb phrase)"]:::action
+    D{"Decision (≤ 3 branches)?"}:::decision
+    M["Modal"]:::modal
+    OK(("SUCCESS")):::termOk
+    EX(("EXIT")):::termExit
+
+    E --> S
+    S --> U
+    U --> D
+    D -->|"goal reached"| OK
+    D -->|"needs overlay"| M
+    D -->|"cancel / leave"| EX
+    M --> U

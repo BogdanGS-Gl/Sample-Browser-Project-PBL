@@ -1,6 +1,6 @@
-\chapter{Midterm 1}
+\chapter{Problem Analysis and Conceptual Solution Proposal}
 
-The first milestone of this project focuses on identifying, scoping, and analyzing an operational problem within modern music streaming and digital production workflows. Guided by the Problem-Based Learning (PBL) paradigm, this chapter documents the analytical foundation of our project: crystallizing the problem description, performing an industry-wide domain analysis, reflecting on early methodological misconceptions and iterative pivots, defining the conceptual solution architecture for \textbf{Sample Browser}, segmenting the target audience with verifiable hypotheses, and performing a comparative benchmarking against market alternatives.
+The first milestone of this project focuses on identifying, scoping, and analyzing an operational problem within modern music streaming and digital production workflows. Guided by the Problem-Based Learning (PBL) paradigm, this chapter documents the analytical foundation of the project: crystallizing the problem description, performing an industry-wide domain analysis, reflecting on early methodological misconceptions and iterative pivots, defining the conceptual solution architecture for \textbf{Sample Browser}, segmenting the target audience with verifiable hypotheses, and performing a comparative benchmarking against market alternatives.
 
 % =========================================================================
 % SECTION 1: PROBLEM DESCRIPTION AND DOMAIN ANALYSIS
@@ -117,7 +117,7 @@ Recognizing these systemic barriers, the team executed an intentional pivot to \
 % =========================================================================
 \section{Solution Proposal}
 
-To solve the identified problem, we propose \textbf{Sample Browser}, a web-based sub-track discovery and sample-bookmarking platform that shifts the atomic unit of music search from the entire composition to the \textbf{sub-track musical passage}.
+To solve the identified problem, \textbf{Sample Browser} is proposed as a web-based sub-track discovery and sample-bookmarking platform that shifts the atomic unit of music search from the entire composition to the \textbf{sub-track musical passage}.
 
 \subsection*{System Architecture and Core Mechanics}
 
@@ -136,7 +136,7 @@ Sample Browser functions as a zero-media-hosting, pointer-based discovery worksp
 \end{figure}
 
 \subsubsection*{1. Interactive Timeline and Segmented Visualizer}
-When a track is loaded into Sample Browser, the playback timeline displays highlighted segment markers (e.g., \texttt{0:00--0:12 [Intro | Rhodes | No Drums]}) retrieved from our PostgreSQL metadata store. Because embedded YouTube players execute inside a sandboxed cross-origin \texttt{<iframe>} that denies access to raw PCM audio buffers via the Web Audio API, the client UI does not attempt real-time audio decoding. Instead, the interface visualizes pre-indexed segment cue points delivered by the backend. Clicking a highlighted marker directs the embedded player to jump instantly to \texttt{start\_time} and automatically loop playback upon reaching \texttt{end\_time}, allowing producers to audition the isolated passage in rhythm before deciding to chop or sample.
+When a track is loaded into Sample Browser, the playback timeline displays highlighted segment markers (e.g., \texttt{0:00--0:12 [Intro | Rhodes | No Drums]}) retrieved from the PostgreSQL metadata store. Because embedded YouTube players execute inside a sandboxed cross-origin \texttt{<iframe>} that denies access to raw PCM audio buffers via the Web Audio API, the client UI does not attempt real-time audio decoding. Instead, the interface visualizes pre-indexed segment cue points delivered by the backend. Clicking a highlighted marker directs the embedded player to jump instantly to \texttt{start\_time} and automatically loop playback upon reaching \texttt{end\_time}, allowing producers to audition the isolated passage in rhythm before deciding to chop or sample.
 
 \subsubsection*{2. Two-Tier Tagging Taxonomy}
 To resolve the vocabulary gap and prevent database pollution without requiring unfeasible AI audio decoding, Sample Browser replaces arbitrary free-text input with a structured \textbf{Two-Tier Tagging System}:
@@ -165,7 +165,7 @@ A central architectural concern in human-curated systems is the bootstrapping an
     \item \textbf{Multi-Purpose Structural Reuse:} A single 5-minute composition typically contains multiple distinct musical passages (such as an unlayered electric guitar intro at \texttt{0:00--0:14} and an open drum break at \texttt{2:10--2:18}). Consequently, one producer's private bookmarking session creates persistent structural landmarks that other creators with entirely different sampling objectives can immediately reuse.
 \end{enumerate}
 
-To formalize user interactions and guide subsequent system modeling, we define three canonical User Stories with testable Acceptance Criteria:
+To formalize user interactions and guide subsequent system modeling, three canonical User Stories are defined with testable Acceptance Criteria:
 
 \vspace{0.5em}
 \noindent\textbf{User Story 1 (Discovery):} As an aspiring bedroom producer, I want to filter catalog recordings by localized objective preset tags (e.g., \texttt{[Solo Rhodes]} + \texttt{[No Drums]}) so that I can immediately discover unlayered harmonic progressions without scrubbing through full albums.
@@ -212,7 +212,7 @@ During conceptual design, a critical architectural debate emerged between team m
 
 \subsection*{Value Proposition}
 
-To ensure clear product-market alignment, we structured the solution against Alexander Osterwalder's Value Proposition Canvas (Table~\ref{tbl:vpc}). The framework explicitly contrasts independent producer workflows against the platform's architectural interventions:
+To ensure clear product-market alignment, the solution was structured against Alexander Osterwalder's Value Proposition Canvas (Table~\ref{tbl:vpc}). The framework explicitly contrasts independent producer workflows against the platform's architectural interventions:
 
 \begin{table}[htbp]
     \centering
@@ -253,7 +253,7 @@ To ensure clear product-market alignment, we structured the solution against Ale
     \label{tbl:vpc}
 \end{table}
 
-We summarize this value intervention into a single operational promise:
+This value intervention is summarized into a single operational promise:
 \begin{quote}
 \textbf{"For independent music producers who lose time scrubbing through full-length tracks on YouTube to find usable sample sections, Sample Browser is a passage-level discovery and bookmarking platform that connects creators directly to timestamped, auto-looped musical intervals categorized by objective structural and instrumental preset tags."}
 \end{quote}
@@ -272,7 +272,7 @@ To ensure alignment with sustainable product design principles, Sample Browser d
 
 \subsection*{Target Group Segmentation}
 
-Based on demographic and workflow analysis, our target market is subdivided into three primary creator archetypes (Table~\ref{tbl:target_segments}). In the Tracklib creator survey, these three categories account for 93\% of respondents (58\% aspiring career producers, 25\% hobbyists, and 10\% full-time sync composers/sound designers). The remaining $\approx 7\text{--}8\%$ of respondents in the survey represent absolute beginners who do not yet use sample chopping or archival reference workflows, and are therefore excluded from our core target archetypes.
+Based on demographic and workflow analysis, the target market is subdivided into three primary creator archetypes (Table~\ref{tbl:target_segments}). In the Tracklib creator survey, these three categories account for 93\% of respondents (58\% aspiring career producers, 25\% hobbyists, and 10\% full-time sync composers/sound designers). The remaining $\approx 7\text{--}8\%$ of respondents in the survey represent absolute beginners who do not yet use sample chopping or archival reference workflows, and are therefore excluded from the core target archetypes.
 
 \begin{table}[h]
     \centering
@@ -293,7 +293,7 @@ Based on demographic and workflow analysis, our target market is subdivided into
 
 \subsection*{User Persona}
 
-To ground our architectural decisions in real creator workflows, we synthesized the archetypal persona of \textbf{Alex "Kaelo" Miller} (22, Bedroom Producer). Alex works full-time in technical support and produces hip-hop and neo-soul in his spare time (8--12 hours a week) using FL Studio and Ableton Live. Every weekend, he spends hours crate-digging through obscure 1970s Japanese jazz-fusion and Brazilian MPB recordings on YouTube.
+To ground architectural decisions in real creator workflows, the archetypal persona of \textbf{Alex "Kaelo" Miller} (22, Bedroom Producer) was synthesized. Alex works full-time in technical support and produces hip-hop and neo-soul in his spare time (8--12 hours a week) using FL Studio and Ableton Live. Every weekend, he spends hours crate-digging through obscure 1970s Japanese jazz-fusion and Brazilian MPB recordings on YouTube.
 
 His core friction captures the exact operational failure of current streaming search interfaces:
 \begin{quote}

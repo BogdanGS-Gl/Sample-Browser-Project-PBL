@@ -1,0 +1,31 @@
+%% UFD F0 — Master Map (v4): max 3 outgoing edges per node, single END
+flowchart TD
+    classDef termStart fill:#F1F5F9,stroke:#334155,stroke-width:2px,color:#0F172A
+    classDef termExit fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D
+    classDef screen fill:#DBEAFE,stroke:#2563EB,stroke-width:2px,color:#1E3A8A
+    classDef modal fill:#EDE9FE,stroke:#7C3AED,stroke-width:2px,color:#4C1D95
+
+    E(("START")):::termStart
+    S1["Landing / Home"]:::screen
+    S2["Discovery Results"]:::screen
+    S3["Track View"]:::screen
+    S6["Personal Crate"]:::screen
+    S4["Tagging Modal"]:::modal
+    S5["Auth Modal"]:::modal
+    EX(("END")):::termExit
+
+    E --> S1
+    S1 -->|"search / presets"| S2
+    S1 -->|"open crate"| S6
+    S2 -->|"open passage"| S3
+    S2 -->|"open crate"| S6
+    S2 -->|"leave app"| EX
+    S3 -->|"berrypicking"| S2
+    S3 -->|"save passage"| S4
+    S4 -->|"auth required"| S5
+    S5 -->|"resume"| S4
+    S4 -->|"saved"| S3
+    S4 -->|"published"| S2
+    S6 -->|"re-audition"| S3
+    S6 -->|"edit tags"| S4
+    S6 -->|"new dig"| S2

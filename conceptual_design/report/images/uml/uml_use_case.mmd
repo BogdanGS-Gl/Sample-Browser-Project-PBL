@@ -1,0 +1,34 @@
+%% UML Use Case (v4): hexagon actors, guillemet stereotypes, solid generalization, merged UC1/UC2 (9 UCs)
+flowchart LR
+    classDef actor fill:#F1F5F9,stroke:#334155,stroke-width:2px,color:#0F172A
+    classDef uc fill:#DBEAFE,stroke:#2563EB,stroke-width:2px,color:#1E3A8A
+
+    G{{"«actor»<br/>Guest"}}:::actor
+    P{{"«actor»<br/>Producer"}}:::actor
+    M{{"«actor»<br/>Moderator"}}:::actor
+
+    subgraph SB["Sample Browser"]
+        UC1(["Discover & filter passages"]):::uc
+        UC2(["Audition & auto-loop passage"]):::uc
+        UC3(["Authenticate"]):::uc
+        UC4(["Save passage to crate"]):::uc
+        UC5(["Tag passage"]):::uc
+        UC6(["Publish passage"]):::uc
+        UC7(["Manage personal crate"]):::uc
+        UC8(["Audit reported tags"]):::uc
+        UC9(["Monitor catalog ingestion"]):::uc
+    end
+
+    P --> G
+
+    G --- UC1
+    G --- UC2
+    G --- UC3
+    P --- UC4
+    P --- UC6
+    P --- UC7
+    M --- UC8
+    M --- UC9
+
+    UC4 -.->|"«include»"| UC5
+    UC6 -.->|"«extend»"| UC4

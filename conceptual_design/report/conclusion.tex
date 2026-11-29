@@ -1,15 +1,19 @@
-\chapter{Conclusions}
+\chapter*{Conclusions}
+\addcontentsline{toc}{chapter}{Conclusions}
 
-The Midterm 1 milestone established the conceptual and analytical foundations of \textbf{Sample Browser}, resolving key product design questions through a Problem-Based Learning framework. By discarding our initial, unfeasible concept of an alternative consumer streaming shell, we focused on a genuine workflow bottleneck: independent producers losing hours scrubbing through long recordings to find isolated, sample-worthy passages.
+The conceptual design and software modeling stages of \textbf{Sample Browser} have successfully established the empirical, architectural, and behavioral foundations of the platform, resolving core product design challenges within a Problem-Based Learning (PBL) engineering framework. By systematically discarding the initial, unfeasible concept of an alternative consumer streaming shell, the project focused directly on an acute workflow bottleneck: independent music producers losing creative momentum due to tedious manual playhead scrubbing across streaming catalogs in search of isolated, sample-worthy passages.
 
-Our domain research confirmed that contemporary streaming platforms index music strictly by whole-track metadata. This leaves creators trapped between generic, overused loop libraries like Splice and tedious, unstructured crate-digging across YouTube or Samplette. \textbf{Sample Browser} bridges this divide. By dividing tracks into 4--30 second passages, assigning structured acoustic tags, and using the YouTube IFrame API for compliant playback seeking and looping, our architecture protects the producer's creative focus.
+Domain research and empirical customer discovery confirmed that contemporary streaming platforms index music exclusively at the whole-track metadata level. This architectural limitation leaves creators trapped between generic, overused commercial loop packs and disorganized, fatiguing crate-digging across public streaming video catalogs. \textbf{Sample Browser} bridges this divide by shifting the atomic unit of retrieval to sub-track musical passages (4--30 seconds), enforcing an objective Two-Tier Tagging System, and leveraging the YouTube IFrame API to deliver compliant, client-side playhead seeking and continuous boundary looping without server-side media caching.
 
-This milestone yielded four tangible deliverables for our engineering roadmap:
-\begin{itemize}
-    \item \textbf{A validated problem definition} supported by academic MIR literature and empirical creator surveys (Tracklib, UK Musicians' Census).
-    \item \textbf{A candid retrospective of project failures}, recording our team's pivot away from vocal minority feedback, passive user habits, and closed API barriers.
-    \item \textbf{Four falsifiable validation hypotheses (H1--H4)} paired with a semi-structured interview protocol for field testing.
-    \item \textbf{A competitive and SWOT benchmark} clearly positioning our application against Splice, Samplette, Tracklib, Sononym, and Cyanite.
-\end{itemize}
+Across the two milestones, the engineering investigation produced seven tangible deliverables:
+\begin{enumerate}
+    \item \textbf{A validated problem definition and architectural synthesis} supported by academic MIR literature, platform developer policy audits (Spotify Developer ToS), and a strict pointer-based legal compliance model.
+    \item \textbf{Empirical customer validation ($N_1 = 4$, 144 minutes transcribed audio)} confirming hypotheses $H1$ (100\% timeline scrubbing friction), $H2$ (priority of objective acoustic tags over mood adjectives), $H3$ (private-first crate organization), and $H4$ (preference for open public video catalogs over commercial loop libraries).
+    \item \textbf{A formalized System Requirements Specification (SRS)} articulating eight functional requirements (FR-01--08) and three non-functional performance benchmarks (NFR-01--03), including keyframe seek drift constraints and sub-200~ms API query SLAs.
+    \item \textbf{Behavioral UML models} comprising Activity Diagrams for Discovery and Curation pipelines, a formal 9 Use Case model with actor generalization and include/extend dependencies, and Sequence Diagrams capturing search lifecycle and IFrame handshake protocols.
+    \item \textbf{A production-ready High-Fidelity UI Suite (7 screens)} implemented in an interactive dark-mode studio environment, detailing active loop states, tag selection badges, segmented timeline highlights, modal interaction flows, and a mobile companion layout.
+    \item \textbf{A complete User Flow Diagram (UFD) network} adhering to formal pedagogical guidelines (START/SUCCESS/EXIT terminals, noun/verb grammar, $\le 3$ branches per decision diamond) tracing the unified master navigation map and six modular sub-flows.
+    \item \textbf{A structured Wizard-of-Oz testing protocol} designed to evaluate task-completion velocity and cognitive load (NASA-TLX) across an aggregate cohort of $N \approx 20$ music producers during subsequent implementation sprints.
+\end{enumerate}
 
-With the domain analysis and system concept established, our team is prepared for Midterm 2. The next milestone will focus on validating our hypotheses through $N \approx 20$ recorded video interviews with active music creators (~4 per team member) backed by a supplementary quantitative survey, formalizing software requirements through UML modeling (Activity, Use Case, and Sequence Diagrams), and building interactive interface wireframes.
+With the analytical foundation, empirical evidence, requirements specification, and systems modeling fully consolidated, the project is strategically positioned for software implementation, database schema deployment, and client-side integration in subsequent engineering phases.

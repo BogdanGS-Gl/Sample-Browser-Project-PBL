@@ -271,7 +271,7 @@
 % Rename the title of toc.
 \addto\captionsenglish{
     \renewcommand{\contentsname}
-                 {Content}
+                 {Contents}
 }
 
 % Rename the title of lof.

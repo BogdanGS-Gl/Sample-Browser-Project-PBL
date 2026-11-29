@@ -1,0 +1,31 @@
+%% UML Sequence-2: Cue Seeking & Auto-Loop Handshake (v4): alt BEFORE loop, getCurrentTime polling
+sequenceDiagram
+    actor P as Producer
+    participant TV as Track View UI (S-03)
+    participant API as Backend API
+    participant YT as YouTube IFrame Player
+    participant LL as Loop Listener (timer)
+
+    P->>+TV: open passage from S-02 (cue jump)
+    TV->>+API: GET /passages/{id} (video_id, start, end)
+    API-->>-TV: pointer metadata
+    TV->>+YT: loadVideoById(video_id)
+    alt video available (onReady)
+        YT-->>TV: onReady event
+        TV->>YT: seekTo(start_time, true)
+        TV->>+LL: start boundary watcher (start, end)
+        loop auto-loop until user stops or switches
+            LL->>YT: getCurrentTime()
+            YT-->>LL: currentTime
+            opt currentTime >= end_time
+                LL->>YT: seekTo(start_time, true)
+            end
+        end
+        deactivate LL
+    else takedown / geo-block (onError)
+        YT-->>TV: onError(code)
+        TV-->>P: show availability error → return to S-02
+    end
+    deactivate YT
+    deactivate TV
+    note over YT,LL: keyframe drift ≤ 1.5–2.0 s (NFR-02) · loop turnaround ≈ 100–300 ms (US2 AC1)

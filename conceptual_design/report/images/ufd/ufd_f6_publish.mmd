@@ -1,0 +1,27 @@
+%% UFD F6 — Publish Passage (v4): aligned with Activity-2 auto-moderation
+flowchart TD
+    classDef termStart fill:#F1F5F9,stroke:#334155,stroke-width:2px,color:#0F172A
+    classDef termOk fill:#CCFBF1,stroke:#0D9488,stroke-width:2px,color:#115E59
+    classDef termExit fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#7F1D1D
+    classDef modal fill:#EDE9FE,stroke:#7C3AED,stroke-width:2px,color:#4C1D95
+    classDef action fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
+    classDef decision fill:#FEF9C3,stroke:#CA8A04,stroke-width:2px,color:#713F12
+
+    E(("START")):::termStart
+    S4["Tagging Modal — publish review"]:::modal
+    D1{"credit or anonymous?"}:::decision
+    A1["submit with profile credit"]:::action
+    A2["submit anonymously"]:::action
+    D2{"passes auto-moderation?"}:::decision
+    OK(("SUCCESS")):::termOk
+    EX(("EXIT")):::termExit
+
+    E -->|"from F3 (signed in)"| S4
+    S4 --> D1
+    S4 -->|"cancel — keep private"| EX
+    D1 -->|"credit"| A1
+    D1 -->|"anonymous"| A2
+    A1 --> D2
+    A2 --> D2
+    D2 -->|"yes — published → F1"| OK
+    D2 -->|"no — show reason"| S4

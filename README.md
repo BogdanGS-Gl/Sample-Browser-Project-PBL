@@ -42,6 +42,8 @@ Contemporary platforms (Spotify, YouTube) index audio strictly by **whole-track 
 | Deliverable | Format | Path / Link | Description |
 | :--- | :--- | :--- | :--- |
 | **Academic Project Report** | PDF | [`conceptual_design/FAF.PCAS25.1_Team16_Report.pdf`](conceptual_design/FAF.PCAS25.1_Team16_Report.pdf) | Canonical 34-page Midterm 1 & Midterm 2 engineering report with empirical interview validation. |
+| **UFD & UML Diagram Set** | Mermaid / PNG | [`conceptual_design/report/images/ufd/`](conceptual_design/report/images/ufd/), [`images/uml/`](conceptual_design/report/images/uml/) | 7 user-flow diagrams + 5 UML diagrams (lecture-compliant, traceable to FR-01…08 / US1–3 / H1–H3). |
+| **Hi-Fi Mockups** | HTML suite / PNG | [`conceptual_design/mockups/sample_browser_high_fidelity_mockup_suite.html`](conceptual_design/mockups/sample_browser_high_fidelity_mockup_suite.html), [`report/images/mockups/`](conceptual_design/report/images/mockups/) | 7-screen dark-mode suite (single-source data, PNG exports). |
 | **Interactive HTML Pitch Deck** | HTML | [`conceptual_design/presentation/html/index.html`](conceptual_design/presentation/html/index.html) | Responsive 16:9 minimalist visual pitch deck ([`variant_3_clean_pitch.html`](conceptual_design/presentation/html/variant_3_clean_pitch.html)) for Midterm 2 defense. |
 | **Interview Transcripts & Viewer** | JSON / Python | [`conceptual_design/data/interviews/transcripts/`](conceptual_design/data/interviews/transcripts/) | WhisperX dialogue transcripts ($P_1$–$P_4$) and interactive CLI reader (`viewer.py`). |
 | **Interview Recordings Catalog** | Markdown / Drive | [`conceptual_design/data/interviews/recordings/README.md`](conceptual_design/data/interviews/recordings/README.md) | Direct index to video/audio recordings on Google Drive. |
@@ -98,6 +100,9 @@ sample-browser/
     │           ├── 2026-11-17-interview4-Anonymous_Producer1.json
     │           └── viewer.py            # Interactive CLI viewer for WhisperX transcripts
     │
+    ├── mockups/                         # Interactive HTML mockup suites
+    │   └── sample_browser_high_fidelity_mockup_suite.html # 7-screen single-source dark-mode prototype
+    │
     ├── meetings/                        # Official team minutes & decisions
     │   └── 2026-11-07_pivot_meeting_notes.md  # Architectural pivot notes (Bogdan & Leonid debate)
     │
@@ -106,12 +111,18 @@ sample-browser/
     │   ├── tum_report.cls               # Technical University of Moldova document class
     │   ├── title_page.tex               # Title and signature page
     │   ├── abstract.tex                 # Project abstract
-    │   ├── introduction.tex             # Chapter 1: Introduction
-    │   ├── midterm1.tex                 # Chapter 2: Midterm 1 Domain Analysis & Problem Description
-    │   ├── midterm2.tex                 # Chapter 3: Midterm 2 Validation Findings, SRS & UML
-    │   ├── conclusion.tex               # Chapter 4: Conclusions
+    │   ├── abbreviations.tex            # Mandatory List of Abbreviations
+    │   ├── introduction.tex             # Introduction (unnumbered)
+    │   ├── midterm1.tex                 # Chapter 1: Problem Analysis and Conceptual Proposal
+    │   ├── midterm2.tex                 # Chapter 2: Empirical Customer Validation, SRS & UML
+    │   ├── conclusion.tex               # Conclusions (unnumbered)
     │   ├── bibliography.tex             # Academic & industry references
+    │   ├── appendix_a.tex               # Appendix A: Sequence Diagrams
+    │   ├── appendix_b.tex               # Appendix B: User Flow Diagrams
     │   └── images/                      # High-resolution vector diagrams & UI mockups
+    │       ├── mockups/                 # 7 high-fidelity dark-mode UI screen captures
+    │       ├── ufd/                     # User flow diagrams (8 .mmd + 8 hi-res .png)
+    │       ├── uml/                     # UML behavioral diagrams (5 .mmd + 5 hi-res .png)
     │       ├── problem_bottlenecks.png
     │       ├── architecture_overview.png
     │       ├── before_after_workflow.png

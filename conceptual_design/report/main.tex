@@ -1,10 +1,20 @@
 \documentclass{tum_report}
 
-% Ensure sequential 1, 2, 3 numbering for figures and tables across unnumbered sections
-\counterwithout{figure}{section}
-\counterwithout{table}{section}
-\renewcommand{\thefigure}{\arabic{figure}}
-\renewcommand{\thetable}{\arabic{table}}
+% --- MANDATORY Template 2026 baseline (D16) ---
+\usepackage[a4paper,top=20mm,bottom=20mm,left=20mm,right=10mm]{geometry}
+\usepackage{newtxtext,newtxmath}          % Times Roman
+\usepackage{setspace}\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\usepackage{caption}
+\captionsetup[figure]{position=below,labelformat=simple,labelsep=endash}
+\captionsetup[table]{position=above,labelformat=simple,labelsep=endash}
+\usepackage{rotating}
+
+% Sequential chapter-based numbering for figures and tables: Figure X.Y - Title
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
 
 % Improve URL breaking in bibliography
 \def\UrlBreaks{\do\/\do-\do\_\do\.\do\?}
@@ -22,6 +32,9 @@
     \thispagestyle{empty}
     \clearpage
 
+    \input{abbreviations.tex}
+    \clearpage
+
     \input{introduction.tex}
     \clearpage
 
@@ -37,5 +50,12 @@
     \phantomsection
     \addcontentsline{toc}{chapter}{Bibliography}
     \input{bibliography.tex}
+    \clearpage
+
+    \input{appendix_a.tex}
+    \clearpage
+
+    \input{appendix_b.tex}
+    \clearpage
 
 \end{document}

@@ -1,6 +1,6 @@
 \chapter{Midterm 2: Empirical Customer Validation and Systems Modeling}
 
-The second project milestone transitions \textbf{Sample Browser} from conceptual problem analysis to empirical field validation and rigorous software engineering modeling. This chapter documents our empirical findings from initial customer discovery interviews, synthesizes actionable insights for our core hypotheses ($H1$--$H4$), formalizes operational system requirements, outlines behavioral workflows modeled through UML artifacts, and maps the planned user experience architecture.
+The second project milestone transitions \textbf{Sample Browser} from conceptual problem analysis to empirical field validation and rigorous software engineering modeling. This chapter documents empirical findings from initial customer discovery interviews, synthesizes actionable insights for the core hypotheses ($H1$--$H4$), formalizes operational system requirements, outlines behavioral workflows modeled through UML artifacts, and maps the planned user experience architecture.
 
 % =========================================================================
 % SECTION 1: CUSTOMER VALIDATION AND EMPIRICAL FINDINGS
@@ -47,13 +47,13 @@ Coded thematic analysis of interview transcripts reveals decisive empirical patt
 Across all four participants, manual timeline scrubbing was unanimously identified as the single largest operational friction point in sample-based production. While producers universally enjoy the serendipity of discovering obscure source material, the operational reality of dragging the playhead blindly across 4-minute compositions rapidly induces ear fatigue. As noted by $P_{01}$, finding a promising texture often leads to immediate frustration when the desired instrument cannot be isolated or is buried under vocals. Furthermore, while modern DAW AI stem-separation tools (e.g., FL Studio stem splitter) are widely utilized, producers emphasize that separating muddy, multi-layered mixes yields audible phase artifacts; they overwhelmingly prefer discovering naturally isolated passages (solos, intros, breakbeats) at the source.
 
 \subsubsection*{2. H2 (Objective Structural Tags vs. Subjective Vibe Labels) --- Confirmed}
-Participants strongly corroborated the fundamental premise of our two-tier taxonomy: subjective mood tags (e.g., "chill", "dark", "vintage") are largely dismissed as uninformative marketing labels. As articulated by $P_{02}$ and $P_{03}$, music producers search structurally: they look for specific physical acoustic sound sources (e.g., "Rhodes piano", "upright bass", "open drum break"), arrangement density ("solo" vs. "dense ensemble"), tempo ranges, and root keys. Browsing behavior is inherently associative: when creators discover a workable timbre, they naturally seek related passages with compatible acoustic descriptors.
+Participants strongly corroborated the fundamental premise of the two-tier taxonomy: subjective mood tags (e.g., "chill", "dark", "vintage") are largely dismissed as uninformative marketing labels. As articulated by $P_{02}$ and $P_{03}$, music producers search structurally: they look for specific physical acoustic sound sources (e.g., "Rhodes piano", "upright bass", "open drum break"), arrangement density ("solo" vs. "dense ensemble"), tempo ranges, and root keys. Browsing behavior is inherently associative: when creators discover a workable timbre, they naturally seek related passages with compatible acoustic descriptors.
 
 \subsubsection*{3. H3 (Personal Curation and Timestamp Bookmarking) --- Confirmed (Workspace Focus)}
 Interviews uncovered significant friction in how producers currently manage discovered candidate samples. When listening to potential source tracks outside the DAW, creators rely on fragmented workarounds: sending links to personal Telegram/Discord chats, bookmarking browser tabs, or scribbling raw timestamps into text notes. Both $P_{02}$ and $P_{03}$ indicated that a centralized, private workspace allowing direct sub-track bookmarking with annotated start/end markers would eliminate hours of disorganization. Regarding community sharing versus gatekeeping, participants expressed high willingness to tag and catalog passages provided that their personal discovered crates can remain private until ready for public release.
 
 \subsubsection*{4. H4 (Public Catalog Digging vs. Commercial Loop Fatigue) --- Confirmed}
-The qualitative data strongly validates our strategic differentiation against pre-packaged loop platforms (such as Splice). While commercial loop libraries provide instant drag-and-drop convenience, both $P_{03}$ and $P_{04}$ expressed fatigue with homogenized sound libraries where multiple charting tracks share identical royalty-free melodies. Independent and underground creators deliberately seek out open public video and audio archives (YouTube, archival digitizations, obscure vinyl rips) precisely because they offer uncurated, authentic sonic texture that cannot be bought in a commercial loop pack.
+The qualitative data strongly validates strategic differentiation against pre-packaged loop platforms (such as Splice). While commercial loop libraries provide instant drag-and-drop convenience, both $P_{03}$ and $P_{04}$ expressed fatigue with homogenized sound libraries where multiple charting tracks share identical royalty-free melodies. Independent and underground creators deliberately seek out open public video and audio archives (YouTube, archival digitizations, obscure vinyl rips) precisely because they offer uncurated, authentic sonic texture that cannot be bought in a commercial loop pack.
 
 \subsection{Task-Completion Evaluation (Wizard-of-Oz Testing Protocol)}
 To validate interface ergonomics and task-completion velocity across the full $N \approx 20$ sample prior to complete backend implementation, participants will execute identical audio retrieval tasks under two experimental conditions:
@@ -72,17 +72,20 @@ Metrics recorded will include time-to-first-usable-passage, session abandonment 
 Based on creator workflows and the pointer-based YouTube IFrame architecture, the functional boundaries of Sample Browser comprise:
 \begin{itemize}
     \item \textbf{FR-01 (Two-Tier Tag Filtering):} The system shall allow users to filter passage candidates using primary preset objective tags (isolation, instrumentation, and section role) with optional secondary contextual descriptor chips.
-    \item \textbf{FR-02 (Sub-Track Passage Retrieval):} The system shall return localized 4--30 second segment cards with associated timestamps and preset and contextual tags rather than entire compositions.
+    \item \textbf{FR-02 (Sub-Track Passage Retrieval):} The system shall return localized 4--30 second segment cards with associated timestamps and preset and contextual tags rather than entire compositions. Note on passage length bounds: the ingestion layer accepts passage boundaries between 4 and 60 seconds as a storage cap (Section 2.2), while the discovery feed presents curated passages of 4--30 seconds to match auditioning ergonomics (FR-02).
     \item \textbf{FR-03 (Embedded Cue Synchronization):} The player shall interface with the client-side YouTube IFrame API to position the playhead directly at the designated passage cue point (\texttt{seekTo}) upon card selection.
     \item \textbf{FR-04 (Automated Boundary Looping):} The embedded player shall continuously loop playback between the defined segment start and end timestamps until paused or redirected.
-    \item \textbf{FR-05 (Personal Cloud Crates \& Passage Submission):} Authenticated users shall be able to bookmark timestamped passages into private cloud crates and propose tags for community catalog inclusion.
+    \item \textbf{FR-05 (Personal Cloud Crates \& Passage Submission):} Authenticated users shall be able to bookmark, edit, and delete timestamped passages into private cloud crates and propose tags for community catalog inclusion.
+    \item \textbf{FR-06 (Tag Audit \& Moderation):} The system shall provide a moderation workflow for the System Moderator to audit reported passage tags and resolve taxonomy collisions.
+    \item \textbf{FR-07 (Ingestion Health Monitoring):} The system shall expose ingestion health monitoring for the automated catalog seeding pipeline (YouTube chapters, Discogs instrument credits).
+    \item \textbf{FR-08 (Video Availability Handling):} The system shall notify the user and return to the discovery feed when an embedded video is unavailable (takedown / geo-block).
 \end{itemize}
 
 \subsection{Non-Functional Requirements (Target Engineering Specifications)}
 The operational constraints and compliance boundaries for the planned system implementation comprise:
 \begin{itemize}
     \item \textbf{NFR-01 (Platform API Compliance):} The architecture shall strictly adhere to Section III.E of the YouTube Developer Policies by operating purely through embedded client-side playback, with zero raw audio stream downloading, scraping, or server-side media caching.
-    \item \textbf{NFR-02 (Target Cue Seeking Latency):} As a design benchmark for prototype evaluation, playhead positioning and buffer initialization aim to execute within $\le 1.5$ seconds under standard broadband conditions, bounded by third-party iframe keyframe alignment.
+    \item \textbf{NFR-02 (Target Cue Seeking Latency):} As a design benchmark for prototype evaluation, playhead positioning and buffer initialization aim to execute within $\le 1.5$ seconds under standard broadband conditions, bounded by third-party iframe keyframe alignment ($\le 1.5$--$2.0$ seconds worst case).
     \item \textbf{NFR-03 (Target Backend API Response Time):} Metadata query latency for passage filtering and tag intersections is targeted not to exceed $200$ ms for $95\%$ of requests in the PostgreSQL prototype implementation.
 \end{itemize}
 
@@ -92,26 +95,46 @@ The operational constraints and compliance boundaries for the planned system imp
 \section{Structural and Behavioral UML Modeling}
 
 \subsection{UML Activity Diagrams}
-% Activity Diagram 1: Core Passage Discovery and Looped Auditioning Flow.
-% Activity Diagram 2: Community Passage Curation and Tag Moderation Pipeline.
-Activity models will formalize the sequential and concurrent logic of the system:
-\begin{itemize}
-    \item \textbf{Discovery Flow:} Query submission $\rightarrow$ Tag intersection indexing $\rightarrow$ Candidate list rendering $\rightarrow$ User card selection $\rightarrow$ IFrame cue seeking $\rightarrow$ Loop listener loop activation.
-    \item \textbf{Curation Pipeline:} User timestamp marking $\rightarrow$ Tag family assignment $\rightarrow$ Profanity and duplication filter $\rightarrow$ Persistence in PostgreSQL $\rightarrow$ Community appeal threshold verification.
-\end{itemize}
+The behavioral processes of Sample Browser are formalized through UML activity diagrams illustrating the sequential and branching logic across Discovery and Curation. Figure~\ref{fig:activity_discovery} depicts the core Discovery and Audition Flow, and Figure~\ref{fig:activity_curation} presents the Community Curation Pipeline. In both models, green nodes denote direct user interactions, indigo nodes signify automated system or player actions, and decision diamonds specify control branches governed by standard UML guard expressions (\texttt{[guard]}). The diagrams explicitly formalize system recovery branches, such as empty-state guidance upon zero query matches and immediate error notifications upon stream unavailability.
+
+The Discovery Flow (Figure~\ref{fig:activity_discovery}) models the progression from query formulation and preset tag intersection to segment card rendering, playhead seeking, and continuous boundary looping. When an embedded stream is restricted by copyright or geoblocking, the system gracefully notifies the producer and returns to the feed. The Curation Pipeline (Figure~\ref{fig:activity_curation}) formalizes passage boundary selection, mandatory Tier-1 tag assignment, automated authentication verification, and the catalog moderation filter which checks for profanity and duplicate entries before publishing.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/uml/uml_activity_discovery.png}
+    \caption{Activity diagram: Discovery and Audition Flow}
+    \label{fig:activity_discovery}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/uml/uml_activity_curation.png}
+    \caption{Activity diagram: Curation Pipeline}
+    \label{fig:activity_curation}
+\end{figure}
 
 \subsection{UML Use Case Modeling}
-% Use Case Diagram and Formal Specifications (Actors: Music Producer, Community Contributor, System Moderator).
-The operational interactions will model three primary actors:
+The operational interaction boundaries of Sample Browser are formalized in the Use Case model depicted in Figure~\ref{fig:use_case}. The model defines three primary actors:
 \begin{itemize}
-    \item \textbf{Music Producer:} Searches passages by acoustic tags, audits contextual loops, and exports timecode references.
-    \item \textbf{Community Contributor:} Marks candidate intervals, assigns acoustic tags, and manages personal crates.
-    \item \textbf{System Moderator / Admin:} Audits reported erroneous tags, resolves taxonomic collisions, and monitors ingestion health.
+    \item \textbf{Guest:} An unauthenticated visitor who can search passages by acoustic and structural tags, audit contextual playback loops in the embedded player, and initiate authentication (precondition for producer capabilities).
+    \item \textbf{Authenticated Producer:} An authenticated creator who inherits all capabilities of the Guest through actor generalization. The Producer creates and manages personal cloud crates, marks passage boundaries, assigns objective Tier-1 presets and optional Tier-2 descriptors, and submits passages for public catalog indexing (incorporating the role of Community Contributor).
+    \item \textbf{System Moderator / Admin:} An administrative actor responsible for auditing reported tags (FR-06), resolving taxonomic collisions, and monitoring ingestion health across automated catalog seeding feeds (FR-07).
 \end{itemize}
+The system encompasses nine core Use Cases structured around strict relationship semantics: saving a passage to a personal crate (UC-4) includes mandatory tagging (UC-5 via \texttt{«include»}), while publishing a passage to the community catalog (UC-6) extends crate saving (UC-4 via \texttt{«extend»}) to enforce the private-first architectural principle (H3). Authentication (UC-3) serves as a prerequisite role gate for all persistent crate and publishing interactions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/uml/uml_use_case.png}
+    \caption{Use case diagram of Sample Browser}
+    \label{fig:use_case}
+\end{figure}
 
 \subsection{UML Sequence Diagrams}
-% Sequence Diagram: Client Browser <-> Frontend React UI <-> Backend FastAPI <-> PostgreSQL Metadata Store <-> YouTube IFrame API Sandbox.
-Sequence diagrams will model asynchronous message exchanges across system boundaries, documenting the lifecycle of an acoustic search query, the communication handshake with the embedded player sandbox, and error recovery handling during stream unavailabilities.
+The asynchronous message lifecycles and component interactions governing audio retrieval and playback are modeled across two formal UML sequence diagrams detailed in Appendix~\ref{sec:appendix_a}:
+\begin{enumerate}
+    \item \textbf{Acoustic Search Query Lifecycle (Figure~\ref{fig:seq_search}):} Details the end-to-end traversal of a filtered discovery request from the React frontend, through the FastAPI backend and indexed PostgreSQL tag-intersection query, validating compliance with the target $p95 \le 200$~ms latency SLA (NFR-03).
+    \item \textbf{Cue Seeking and Auto-Loop Handshake (Figure~\ref{fig:seq_cue_loop}):} Documents the client-side synchronization between the Track View UI, the YouTube IFrame player sandbox, and the boundary loop watcher, capturing keyframe seek drift bounds ($\le 1.5$--$2.0$~s per NFR-02) and error recovery upon video unavailability.
+\end{enumerate}
 
 % =========================================================================
 % SECTION 4: VISUAL INTERFACE DESIGN AND INTERACTION ARCHITECTURE
@@ -119,13 +142,94 @@ Sequence diagrams will model asynchronous message exchanges across system bounda
 \section{Visual Interface Design and Interaction Architecture}
 
 \subsection{Wireframes and Component Hierarchy}
-% Architectural layout: Navigation header, Interactive Segmented Timeline, Tag Selector Drawer, Ranked Candidate Feed.
-The interface architecture will follow a progressive disclosure layout designed for dark-mode studio environments. The component hierarchy centers the interactive segmented timeline, flanked by persistent acoustic filter drawers and a low-latency passage candidate drawer.
+The interface architecture follows a progressive disclosure layout designed specifically for dark-mode studio environments. The component hierarchy centers around the interactive segmented timeline, flanked by persistent acoustic filter drawers and a low-latency passage candidate drawer. Figure 5 in Chapter 2 established the conceptual wireframe; the subsequent sections expand this architecture into production-ready visual designs and comprehensive navigational user flow networks.
 
 \subsection{High-Fidelity Mockups}
-% Visual styling, color palette (#0F172A slate, #10B981 emerald), typography, and component states.
-High-fidelity designs will reflect production-ready responsive layouts, detailing active playing states, tag selection badges, timeline segment highlights, and mobile companion views.
+To translate conceptual wireframes into a tangible, production-ready interface, a comprehensive high-fidelity design suite was implemented in an interactive dark-mode studio environment. The visual architecture prioritizes low eye strain during extended nighttime production sessions, employing a high-contrast palette centered on deep slate canvas surfaces (\texttt{\#090B10}), panel elevation (\texttt{\#151821}), vibrant purple primary accents (\texttt{\#7C3AED}), and an alert red auto-loop indicator ring (\texttt{\#EF4444}). The design maintains complete data consistency across all screens by tracing a single golden path: the auditioning and curation of an 8-second Rhodes break from Ryo Fukui's \textit{Scenery} (2:10--2:18). Figures~\ref{fig:mockup_s01} through~\ref{fig:mockup_s06} detail the responsive desktop interface, modal overlays, and mobile companion view:
+\begin{itemize}
+    \item \textbf{Landing and Search (S-01, Figure~\ref{fig:mockup_s01}):} Provides immediate access via an unconstrained query input alongside one-click Tier-1 acoustic preset badges.
+    \item \textbf{Discovery Feed (S-02, Figure~\ref{fig:mockup_s02}):} Displays ranked passage cards with duration badges, objective structural tags, and contextual descriptor pills.
+    \item \textbf{Track View with Segmented Timeline (S-03, Figure~\ref{fig:mockup_s03}):} The operational core, featuring synchronized YouTube IFrame playback, an interactive segmented timeline, an audition loop indicator, and a candidate passage drawer.
+    \item \textbf{Track View Mobile Companion (S-03m, Figure~\ref{fig:mockup_s03m}):} A vertical studio companion layout optimized for touch auditioning and mobile digging.
+    \item \textbf{Tagging Modal (S-04, Figure~\ref{fig:mockup_s04}):} Segment boundary confirmation, three-category Tier-1 presets, Tier-2 pills, private-first visibility, and producer attribution choice.
+    \item \textbf{Auth Modal (S-05, Figure~\ref{fig:mockup_s05}):} Context-preserving authentication barrier triggered by gated crate and publishing actions.
+    \item \textbf{Personal Cloud Crate (S-06, Figure~\ref{fig:mockup_s06}):} Private library view enabling re-auditioning, metadata editing, and sample export.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s01_landing.png}
+    \caption{High-fidelity mockup: Landing / Home (S-01)}
+    \label{fig:mockup_s01}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s02_discovery.png}
+    \caption{High-fidelity mockup: Discovery Results (S-02)}
+    \label{fig:mockup_s02}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s03_track_view.png}
+    \caption{High-fidelity mockup: Track View with segmented timeline and passage drawer (S-03)}
+    \label{fig:mockup_s03}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth,keepaspectratio]{images/mockups/mockup_s03_mobile.png}
+    \caption{High-fidelity mockup: Track View mobile companion (S-03)}
+    \label{fig:mockup_s03m}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s04_tagging_modal.png}
+    \caption{High-fidelity mockup: Tagging Modal, private-first visibility and attribution choice (S-04)}
+    \label{fig:mockup_s04}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s05_auth_modal.png}
+    \caption{High-fidelity mockup: Auth Modal, gated action context (S-05)}
+    \label{fig:mockup_s05}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s06_crate.png}
+    \caption{High-fidelity mockup: Personal Crate (S-06)}
+    \label{fig:mockup_s06}
+\end{figure}
 
 \subsection{User Flow Diagrams}
-% State transitions across search input, passage auditioning, crate organization, and tag curation.
-User flow networks will document navigational state transitions, delineating paths between initial landing, query refinement, continuous auditioning sessions, and private crate management.
+User Flow Diagrams (UFD) model the interaction architecture from a strictly user-centric vantage point ("follow the user only"). Unlike UML activity diagrams, which incorporate system pipelines and API processing steps, a UFD node strictly represents an observable screen, an interactive modal overlay, or an explicit user decision. The formal notation adheres to the mentor guideline: flowcharts start with an initial \texttt{START} terminal, transition through rectangular Screen (noun phrases) and Action nodes (verb phrases), branch through decision diamonds constrained to $\le 3$ outgoing branches, and converge into a single \texttt{SUCCESS} goal terminal or a consolidated \texttt{EXIT} terminal. Figure~\ref{fig:ufd_legend} defines the visual notation legend governing all user flow diagrams.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.72\textheight,keepaspectratio]{images/ufd/ufd_notation_legend.png}
+    \caption{UFD notation legend}
+    \label{fig:ufd_legend}
+\end{figure}
+
+The overarching system architecture forms a unified flat navigation network centered on six interconnected functional flows: \textbf{F1 Discovery \& Filtering}, \textbf{F2 Auditioning}, \textbf{F3 Curation}, \textbf{F4 Crate Management}, \textbf{F5 Guest to Auth Boundary}, and \textbf{F6 Publish Passage}. Figure~\ref{fig:ufd_f0_master} illustrates the Master Navigation Map (F0), delineating transition edges between the primary interface screens (S-01, S-02, S-03, S-06) and modal overlays (S-04, S-05).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.82\textheight,keepaspectratio]{images/ufd/ufd_f0_master_map.png}
+    \caption{User flow diagram: Master Map (F0)}
+    \label{fig:ufd_f0_master}
+\end{figure}
+
+The user flow network embodies key human-computer interaction principles established in customer discovery:
+\begin{enumerate}
+    \item \textbf{Associative Berrypicking:} Producers can cycle continuously between auditioning a candidate in Track View (S-03) and exploring related passages in Discovery Results (S-02) without losing search context.
+    \item \textbf{Context-Preserving Auth Gate (FR-05):} Discovery, filtering, and auditioning remain open to unauthenticated guests; gated actions (crate bookmarking and community catalog publishing) prompt the Auth Modal (S-05), returning creators directly to their interrupted workflow upon sign-in.
+    \item \textbf{Private-First Curation (H3):} Passage tagging defaults to private cloud crates; creators explicitly opt in before publishing a curated segment to the public catalog.
+    \item \textbf{Action Simplicity:} Each sub-flow follows a "one trigger, one success, a few ways out" paradigm, preventing circular traps. (Note on system scope: pasting arbitrary external YouTube URLs for manual track seeding and deep algorithmic seed recommendations represent post-MVP extensions outside the core diagrammed set.)
+\end{enumerate}
+
+Detailed breakdown diagrams for sub-flows F1 through F6 are documented in Figures B.1 through B.7 of Appendix~\ref{sec:appendix_b}. Finally, hypothesis $H4$ (evaluating creator preference for public video catalogs over commercial loop packs) is governed by empirical interview validation (Section 2.3) rather than interface state diagrams, confirming strong creator demand for authentic, uncurated audio source material.
