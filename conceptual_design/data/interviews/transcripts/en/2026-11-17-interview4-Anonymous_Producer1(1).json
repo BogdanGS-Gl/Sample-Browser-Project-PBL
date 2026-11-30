@@ -1,0 +1,1021 @@
+{
+  "segments": [
+    {
+      "start": 0.25,
+      "end": 1.871,
+      "speaker": "SPEAKER_01",
+      "text": "So, how's that?",
+      "original_text": "Așa e, mi-e bun?"
+    },
+    {
+      "start": 1.951,
+      "end": 3.092,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, bro, that's good, it's working for me.",
+      "original_text": "Da, brata, așa e, mi-e bun."
+    },
+    {
+      "start": 3.112,
+      "end": 5.294,
+      "speaker": "SPEAKER_01",
+      "text": "Bro, I... It's harmonic, you know? Let me switch it up.",
+      "original_text": "Brată, eu... Hora armonică, zic un schimb."
+    },
+    {
+      "start": 5.354,
+      "end": 6.835,
+      "speaker": "SPEAKER_01",
+      "text": "Hey, how should I introduce myself?",
+      "original_text": "Bă, cum mă să salut?"
+    },
+    {
+      "start": 6.855,
+      "end": 7.495,
+      "speaker": "SPEAKER_01",
+      "text": "You'll say hello?",
+      "original_text": "Tu o să salut?"
+    },
+    {
+      "start": 7.555,
+      "end": 8.556,
+      "speaker": "SPEAKER_01",
+      "text": "Did you check yours, man?",
+      "original_text": "Tu ți-a uiți, bă?"
+    },
+    {
+      "start": 8.616,
+      "end": 9.577,
+      "speaker": "SPEAKER_01",
+      "text": "Look at how you look, huh?",
+      "original_text": "Ți-a uiți cum ți-a uiți?"
+    },
+    {
+      "start": 27.655,
+      "end": 32.218,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah.",
+      "original_text": "Da, da, da, da, da, da, da, da, da, da, da, da, da, da, da."
+    },
+    {
+      "start": 37.92,
+      "end": 40.342,
+      "speaker": "SPEAKER_01",
+      "text": "Sounds like you're doing a children's TV show for people who are 50 years old.",
+      "original_text": "Parca faci talk show pentru copiii de 50 ani."
+    },
+    {
+      "start": 40.762,
+      "end": 40.982,
+      "speaker": "SPEAKER_01",
+      "text": "Come on.",
+      "original_text": "Haide."
+    },
+    {
+      "start": 41.122,
+      "end": 43.924,
+      "speaker": "SPEAKER_01",
+      "text": "I'm thinking.",
+      "original_text": "Eu ma gandesc."
+    },
+    {
+      "start": 43.965,
+      "end": 45.886,
+      "speaker": "SPEAKER_01",
+      "text": "How much money do you make a month?",
+      "original_text": "Tu cati bani faci pe luna?"
+    },
+    {
+      "start": 89.283,
+      "end": 92.425,
+      "speaker": "SPEAKER_01",
+      "text": "Is the camera lagging?",
+      "original_text": "Cameră laguit?"
+    },
+    {
+      "start": 92.445,
+      "end": 96.829,
+      "speaker": "SPEAKER_01",
+      "text": "Oh, God!",
+      "original_text": "Oh, Dumnezeu!"
+    },
+    {
+      "start": 96.929,
+      "end": 98.25,
+      "speaker": "SPEAKER_01",
+      "text": "What's on the camera?",
+      "original_text": "Ce-i acolo pe cameră?"
+    },
+    {
+      "start": 98.35,
+      "end": 98.63,
+      "speaker": "SPEAKER_01",
+      "text": "Time?",
+      "original_text": "Timp?"
+    },
+    {
+      "start": 120.282,
+      "end": 122.942,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, like I'm playing it by ear, did you record it with what I have?",
+      "original_text": "Da cum ibrăiesc amuia, a făcut-o în ce echipare?"
+    },
+    {
+      "start": 149.283,
+      "end": 151.964,
+      "speaker": "SPEAKER_01",
+      "text": "Let's go, it's all set up.",
+      "original_text": "Hai, ea sta tunsic."
+    },
+    {
+      "start": 152.004,
+      "end": 153.104,
+      "speaker": "SPEAKER_01",
+      "text": "And, yeah.",
+      "original_text": "Și, vai."
+    },
+    {
+      "start": 157.626,
+      "end": 158.066,
+      "speaker": "SPEAKER_01",
+      "text": "Let me handle it, I'll open the door.",
+      "original_text": "Ia uși, fac eu."
+    },
+    {
+      "start": 178.315,
+      "end": 180.917,
+      "speaker": "SPEAKER_01",
+      "text": "I want to tell you, some guy came to me in a dream.",
+      "original_text": "Vreau să-ți spun, am venit o băieție prin somn."
+    },
+    {
+      "start": 180.937,
+      "end": 182.118,
+      "speaker": "SPEAKER_01",
+      "text": "And I'll do it on record.",
+      "original_text": "Și faci pe recording."
+    },
+    {
+      "start": 182.138,
+      "end": 182.438,
+      "speaker": "SPEAKER_01",
+      "text": "Sure, sure.",
+      "original_text": "Da, da."
+    },
+    {
+      "start": 182.478,
+      "end": 185.14,
+      "speaker": "SPEAKER_01",
+      "text": "So that's good.",
+      "original_text": "Așa e bine."
+    },
+    {
+      "start": 206.497,
+      "end": 215.221,
+      "speaker": "SPEAKER_01",
+      "text": "Man, it looks like a police report—they're making a documentary about a pedophile and don't want to show his neighbor's face.",
+      "original_text": "Măi Reza le-a... Măi, parchește în reportaj la poliție, îmi fac un documentar despre un pedofil și vor să nu-i arăte vicină-se."
+    },
+    {
+      "start": 215.982,
+      "end": 217.502,
+      "speaker": "SPEAKER_01",
+      "text": "I guess that's how it looks.",
+      "original_text": "Vreau să-ți zic că cam așa arată."
+    },
+    {
+      "start": 232.214,
+      "end": 233.675,
+      "speaker": "SPEAKER_00",
+      "text": "Well, well, something like that happened.",
+      "original_text": "Bine, bine, așa a fost."
+    },
+    {
+      "start": 262.268,
+      "end": 262.908,
+      "speaker": "SPEAKER_00",
+      "text": "So, that's good.",
+      "original_text": "Așa e bun."
+    },
+    {
+      "start": 262.948,
+      "end": 263.108,
+      "speaker": "SPEAKER_00",
+      "text": "No?",
+      "original_text": "Nu?"
+    },
+    {
+      "start": 263.288,
+      "end": 265.069,
+      "speaker": "SPEAKER_00",
+      "text": "That's good.",
+      "original_text": "Tipa așa e bun."
+    },
+    {
+      "start": 265.129,
+      "end": 280.414,
+      "speaker": "SPEAKER_00",
+      "text": "That's so good, that's so great.",
+      "original_text": "Tipa e așa e mult, tipa așa e super."
+    },
+    {
+      "start": 280.494,
+      "end": 282.654,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, that's really good, you know?",
+      "original_text": "Da, așa e super, parcă."
+    },
+    {
+      "start": 282.714,
+      "end": 283.574,
+      "speaker": "SPEAKER_00",
+      "text": "Sorry, sorry, sorry.",
+      "original_text": "Mă rog, mă rog, mă rog."
+    },
+    {
+      "start": 283.615,
+      "end": 284.735,
+      "speaker": "SPEAKER_00",
+      "text": "Let's give it, let's give it, let's give it.",
+      "original_text": "Să-i dăm, să-i dăm, să-i dăm."
+    },
+    {
+      "start": 293.285,
+      "end": 301.888,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, yeah, yeah...",
+      "original_text": "Da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da, da,"
+    },
+    {
+      "start": 319.222,
+      "end": 321.343,
+      "speaker": "SPEAKER_00",
+      "text": "Tell me if we're going to do an edit or a mix there.",
+      "original_text": "Spune-mi daca facem acolo un edit, un montaj."
+    },
+    {
+      "start": 321.363,
+      "end": 321.843,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, yeah, yeah.",
+      "original_text": "Da, da, da."
+    },
+    {
+      "start": 321.863,
+      "end": 322.463,
+      "speaker": "SPEAKER_00",
+      "text": "We'll do it precisely.",
+      "original_text": "S-o facem preciz."
+    },
+    {
+      "start": 322.483,
+      "end": 326.564,
+      "speaker": "SPEAKER_01",
+      "text": "I'll do it, I filmed you posing on Aura Farming.",
+      "original_text": "Te pun eu, am eu filmat cum te covești pe Aura Farming."
+    },
+    {
+      "start": 326.684,
+      "end": 327.484,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, man, Aura Farming.",
+      "original_text": "Da, brad, Aura Farming."
+    },
+    {
+      "start": 327.544,
+      "end": 328.484,
+      "speaker": "SPEAKER_01",
+      "text": "With my hands it doesn't turn out right.",
+      "original_text": "După mâinile mele nu iasă."
+    },
+    {
+      "start": 328.504,
+      "end": 329.405,
+      "speaker": "SPEAKER_01",
+      "text": "Stay well, friend.",
+      "original_text": "Stai bine, prietenul meu."
+    },
+    {
+      "start": 329.425,
+      "end": 334.046,
+      "speaker": "SPEAKER_01",
+      "text": "No, I'm thinking of doing something different.",
+      "original_text": "Nu, eu mă gândesc să fac așa."
+    },
+    {
+      "start": 334.086,
+      "end": 337.327,
+      "speaker": "SPEAKER_01",
+      "text": "Put this on this side and that on that side.",
+      "original_text": "Pun asta pe partea asta și asta pe partea asta."
+    },
+    {
+      "start": 337.367,
+      "end": 339.227,
+      "speaker": "SPEAKER_01",
+      "text": "And I put it on the screen, yeah.",
+      "original_text": "Și te pun pe pe ecran, da."
+    },
+    {
+      "start": 339.307,
+      "end": 339.747,
+      "speaker": "SPEAKER_01",
+      "text": "So, right now.",
+      "original_text": "Deci, în muia."
+    },
+    {
+      "start": 349.765,
+      "end": 351.666,
+      "speaker": "SPEAKER_01",
+      "text": "So, we stick to the topic or not?",
+      "original_text": "Preciam cu toata la tema sau nu?"
+    },
+    {
+      "start": 351.726,
+      "end": 357.028,
+      "speaker": "SPEAKER_01",
+      "text": "Like, we start with... However you want, man, however you want—like how I saw how I start, I...",
+      "original_text": "Tipa incepem cu... Cum vrei bai, cum vrei, tipa Cum vrei, da bai Tipa cum am vazut-o cum incep Eu Eu"
+    },
+    {
+      "start": 369.555,
+      "end": 376.96,
+      "speaker": "SPEAKER_00",
+      "text": "I feel groggy but everything is good, I had some gin, took a break, and did some greenery.",
+      "original_text": "Eu ma simt ciot ca tot e good, am mancat ginii, am facut un vitoc si am facut un lemn de zeleni."
+    },
+    {
+      "start": 377.06,
+      "end": 380.162,
+      "speaker": "SPEAKER_01",
+      "text": "Ok bro, let's get started.",
+      "original_text": "Ok brad, hai sa incepem."
+    },
+    {
+      "start": 380.202,
+      "end": 381.984,
+      "speaker": "SPEAKER_01",
+      "text": "Let's go, I want to back that up.",
+      "original_text": "Hai vreau sa mai atest."
+    },
+    {
+      "start": 382.004,
+      "end": 383.084,
+      "speaker": "SPEAKER_01",
+      "text": "I'm glad you're here.",
+      "original_text": "Ma bucur ca esti aici."
+    },
+    {
+      "start": 383.124,
+      "end": 386.026,
+      "speaker": "SPEAKER_01",
+      "text": "The conversation has a few parts, but it plays a role.",
+      "original_text": "Discutia are cateva parti, dar rola ca da."
+    },
+    {
+      "start": 388.612,
+      "end": 402.604,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, okay. So, I'm expecting to introduce myself first before we start talking about another topic.",
+      "original_text": "Da, ok. Deci, eu mă aștept vreodată să mă prezint, mai întâi să începem noi să vorbim de altă temă."
+    },
+    {
+      "start": 402.624,
+      "end": 403.525,
+      "speaker": "SPEAKER_00",
+      "text": "My name is... Pip...",
+      "original_text": "Mă cheamă... Pip..."
+    },
+    {
+      "start": 414.077,
+      "end": 416.419,
+      "speaker": "SPEAKER_00",
+      "text": "Serious face.",
+      "original_text": "Față serios."
+    },
+    {
+      "start": 416.459,
+      "end": 419.241,
+      "speaker": "SPEAKER_00",
+      "text": "You know, there's a clip there and in this part of the mix you'll be anonymous.",
+      "original_text": "Știi, acolo și e clip și în partea de bierbui ăsta vei și anonim."
+    },
+    {
+      "start": 419.261,
+      "end": 422.663,
+      "speaker": "SPEAKER_00",
+      "text": "My name is Maxim.",
+      "original_text": "Mă numesc Maxim."
+    },
+    {
+      "start": 422.703,
+      "end": 425.825,
+      "speaker": "SPEAKER_00",
+      "text": "I... Let me introduce myself in the company class.",
+      "original_text": "Sunt... Hai să mă spălesc în clasă companiei."
+    },
+    {
+      "start": 426.025,
+      "end": 427.406,
+      "speaker": "SPEAKER_00",
+      "text": "Maxim was serious.",
+      "original_text": "Maxim ar față serios."
+    },
+    {
+      "start": 427.446,
+      "end": 429.007,
+      "speaker": "SPEAKER_00",
+      "text": "Hey, I'm serious about doing something.",
+      "original_text": "Hai mă, vreau să fac ceva serios."
+    },
+    {
+      "start": 445.17,
+      "end": 450.755,
+      "speaker": "SPEAKER_00",
+      "text": "Get serious!",
+      "original_text": "Ia-te de mugru!"
+    },
+    {
+      "start": 450.795,
+      "end": 463.905,
+      "speaker": "SPEAKER_00",
+      "text": "So, hi, my name is Pip, I'm currently a developer doing vibe coding. Before that we made music... Before I... What?",
+      "original_text": "Deci, salut, mă numesc Piip Sunt la momentul de developerea decă vibe code-a Înainte facem muzică, mai departe astăzi am... Înainte am... Ce?"
+    },
+    {
+      "start": 463.945,
+      "end": 464.826,
+      "speaker": "SPEAKER_00",
+      "text": "Hello again!",
+      "original_text": "Să vă salut din nou!"
+    },
+    {
+      "start": 475.822,
+      "end": 480.366,
+      "speaker": "SPEAKER_00",
+      "text": "So, I go by Max, how's it going?",
+      "original_text": "Deci, mă numesc Maxim, salut."
+    },
+    {
+      "start": 480.386,
+      "end": 490.034,
+      "speaker": "SPEAKER_00",
+      "text": "I want to say that right now I'm not actively working in the music industry, but I'm in a different art domain.",
+      "original_text": "Vreau să spun că la moment eu nu mă activez în domenii muzicei, dar sunt în alt subdomeniu artei."
+    },
+    {
+      "start": 490.134,
+      "end": 492.255,
+      "speaker": "SPEAKER_00",
+      "text": "I'm a web designer and also a web developer.",
+      "original_text": "Sunt web designer și totodată web developer."
+    },
+    {
+      "start": 493.296,
+      "end": 510.627,
+      "speaker": "SPEAKER_00",
+      "text": "Senior full-stack developer with 5 years of experience, big guy, at an IT company, yeah, we do B2B SaaS, coding with Claude and all that, and yeah, what do I have to say?",
+      "original_text": "full-stack developer senior cu 5 ani de experiență, băiat mare, la o companie IP, da, facem B2B, sasuri, coduim cu Claude, mai departe, și, da, ce am eu să spun?"
+    },
+    {
+      "start": 510.707,
+      "end": 517.611,
+      "speaker": "SPEAKER_00",
+      "text": "So, I've had a bit of a musical background in the past, used to produce, didn't get around to it, unfortunately, but...",
+      "original_text": "Deci, eu am luat tangenți cu muzică în trecut, amudeam, nu am, din păcate, dar..."
+    },
+    {
+      "start": 519.249,
+      "end": 524.113,
+      "speaker": "SPEAKER_00",
+      "text": "Before it was something that really consumed a lot of my life.",
+      "original_text": "Înainte era o activitate care îmi preocupa foarte mult timp din viață."
+    },
+    {
+      "start": 524.633,
+      "end": 532.78,
+      "speaker": "SPEAKER_00",
+      "text": "So I started somewhere around age 12 and then I saw someone making music on YouTube and thought I want to do that too.",
+      "original_text": "Adică eu mi-a început undeva în stadiul de 12 ani și ori am văzut pe YouTube că cineva face muzică și am zis că o vreau să fac și eu."
+    },
+    {
+      "start": 533.44,
+      "end": 537.944,
+      "speaker": "SPEAKER_00",
+      "text": "Installed FL Studio and started figuring out what I was going to do with music.",
+      "original_text": "E instalată Fold Studio și am început ce o să fac cu muzică."
+    },
+    {
+      "start": 538.304,
+      "end": 540.946,
+      "speaker": "SPEAKER_00",
+      "text": "I mean, simply put, that's how everything started.",
+      "original_text": "Adică pur și simplu de la asta tot s-a început."
+    },
+    {
+      "start": 540.966,
+      "end": 546.01,
+      "speaker": "SPEAKER_00",
+      "text": "Then it's been a while since I've been in the app, and I've started to understand where to go, how to do things.",
+      "original_text": "Apoi deja e trecut mult timp în aplicația, am început să înțeleg unde, cum și ce."
+    },
+    {
+      "start": 549.532,
+      "end": 572.983,
+      "speaker": "SPEAKER_00",
+      "text": "And having already gained experience from TikTok and YouTube feeds, seeing lots of kids managing to make music, pulling good numbers, getting popular and even making money—making beats, selling beats for three dollars.",
+      "original_text": "și deja acumulării experienței prin informații din sosul meu pe cum am TikTok și YouTube, stai mulți copiii care pot să-mi reușesc să fac muzică și își fac cifre bune, devin populari și chiar își fac bani, adică e sosul meu devinit beatmaker, vinț, beaturi și trei dolari."
+    },
+    {
+      "start": 573.023,
+      "end": 573.283,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah.",
+      "original_text": "Da."
+    },
+    {
+      "start": 573.343,
+      "end": 574.824,
+      "speaker": "SPEAKER_00",
+      "text": "So, let's start with some questions.",
+      "original_text": "Deci, să începem la întrebări."
+    },
+    {
+      "start": 575.727,
+      "end": 579.249,
+      "speaker": "SPEAKER_01",
+      "text": "Let's start with the questions.",
+      "original_text": "Hai să începem cu întrebările."
+    },
+    {
+      "start": 579.269,
+      "end": 585.093,
+      "speaker": "SPEAKER_01",
+      "text": "So, the first question, where do you get inspiration to create a new piece?",
+      "original_text": "Așa că prima întrebare, de unde îți iei inspirația ca să creezi o piesă nouă?"
+    },
+    {
+      "start": 585.193,
+      "end": 591.497,
+      "speaker": "SPEAKER_00",
+      "text": "Inspiration comes from the music I've been listening to before, mostly from further away.",
+      "original_text": "Inspirația mai departe vine deja din muzica care am mai ascultat înainte, mai departe din cauză."
+    },
+    {
+      "start": 592.563,
+      "end": 599.61,
+      "speaker": "SPEAKER_00",
+      "text": "As it turns out, we can say, in what genres of music I work, that is, in what styles they play.",
+      "original_text": "După cum arăt, putem zice, în ce genuri de muzică eu facem, adică în ce stile au abiturile."
+    },
+    {
+      "start": 599.69,
+      "end": 605.755,
+      "speaker": "SPEAKER_00",
+      "text": "I mostly do trap, hip-hop, and something more aggressive, like drill.",
+      "original_text": "Eu am mai parte trap, hip-hop, și așa ceva mai agresiv, cum zic eu, drill."
+    },
+    {
+      "start": 605.775,
+      "end": 612.962,
+      "speaker": "SPEAKER_00",
+      "text": "I have inspiration for the instrumental part, more classical music.",
+      "original_text": "Eu am inspirație pentru instrumental, mai parte de muzică clasică."
+    },
+    {
+      "start": 613.42,
+      "end": 639.067,
+      "speaker": "SPEAKER_00",
+      "text": "meaning Mozart and Beethoven, who I actually think are good, and then the drums, or simply as people say, the basses—we make them ourselves using creativity, or if an idea pops into my head, boom, immediately I open the app, even early in the morning, and start...",
+      "original_text": "adică Mozart-Bethoven, care chiar cred că e bun, și deja dramurile, sau pur și simplu cum zice lumea, bassurile, le facem singuri, pur și simplu folosând creativitate, adică... sau dacă îmi vine o idee, așa, în cap, cu ăsta, bam, deodată deschidem aplicația, fiind o dată de dimineață, deodată începem aplicația,"
+    },
+    {
+      "start": 639.087,
+      "end": 644.108,
+      "speaker": "SPEAKER_00",
+      "text": "and I realized the idea, simply, and in 20 minutes in the morning I got it done.",
+      "original_text": "și-am realizat ideea, pur și simplu, și-am realizat dimineața 20 și-am făcut și-am făcut."
+    },
+    {
+      "start": 644.128,
+      "end": 647.349,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, very interesting.",
+      "original_text": "Da, foarte interesant, foarte interesant."
+    },
+    {
+      "start": 647.389,
+      "end": 655.271,
+      "speaker": "SPEAKER_01",
+      "text": "Sure, but where do you usually find those samples for these songs?",
+      "original_text": "Da, dar de unde voi găsiți de obicei niște sempluri pentru aceste cântice?"
+    },
+    {
+      "start": 655.331,
+      "end": 656.391,
+      "speaker": "SPEAKER_00",
+      "text": "From which app?",
+      "original_text": "De pe ce aplicație?"
+    },
+    {
+      "start": 656.471,
+      "end": 664.713,
+      "speaker": "SPEAKER_00",
+      "text": "Okay, so then, I write the samples myself, meaning using a plugin you can write music yourself in the piano roll,",
+      "original_text": "Ok, deci, mai departe, eu scriu semplurile singuri, adică folosând plugin-ul puteți scrii singuri în pianovel muzică,"
+    },
+    {
+      "start": 665.513,
+      "end": 678.323,
+      "speaker": "SPEAKER_00",
+      "text": "But if you think about samples, there are plenty of free ones on YouTube, so you can write free samples, free beats, even free trap beats, and just take one from there.",
+      "original_text": "Dar dacă vă gândiți pe sample-uri, sunt pe YouTube o grămadă gratis, adică puteți scrie free samples, free beats, free trap beat și să iei unul pur și simplu pe de acolo."
+    },
+    {
+      "start": 678.363,
+      "end": 688.41,
+      "speaker": "SPEAKER_00",
+      "text": "Or it's called Splice, where if you're a producer making good money, you can get a subscription and access to special samples to make your music.",
+      "original_text": "Sau este o platformă numită Splice, în care dacă ești producer și faci bani buni, poți să achiți subscription-ul și să iei sample-uri speciale ca să faci music."
+    },
+    {
+      "start": 689.324,
+      "end": 700.593,
+      "speaker": "SPEAKER_01",
+      "text": "Well, but wasn't it easy to find those songs and samples on YouTube?",
+      "original_text": "Bine, dar nu vă era complicat să găsiți pe YouTube aceste cântice, sempluri?"
+    },
+    {
+      "start": 700.613,
+      "end": 709.541,
+      "speaker": "SPEAKER_00",
+      "text": "Not really, because they have pretty good algorithms. So if you listen to a track and search for samples, those samples can now come from all over the world.",
+      "original_text": "Nu, din cauza că au algoritme destul de bune și adică dacă tu asculti o muzică în anumit term și caut sempluri, ele astăzi mai poate sempluri pot deveni de țări."
+    },
+    {
+      "start": 715.335,
+      "end": 727.845,
+      "speaker": "SPEAKER_01",
+      "text": "And these algorithms, how do you search—I mean, yeah, how do you search and how... I don't want that.",
+      "original_text": "Și aceste algoritme, cum voi căutați, adică, da, cum căutați și cum, adică, plec, eu bă, nu-i vreau."
+    },
+    {
+      "start": 727.885,
+      "end": 734.551,
+      "speaker": "SPEAKER_01",
+      "text": "When you search, I'll filter out the sounds or tags, you know?",
+      "original_text": "Când căutați, voi descreați, cum, vibe-uri sau tag-uri și așa, descreați sunetele?"
+    },
+    {
+      "start": 734.591,
+      "end": 739.235,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, yeah, yeah, we describe the sounds, put down tags to see what we get.",
+      "original_text": "Da, da, da, descream sunetele, apunem micofonul să vedem ce facem."
+    },
+    {
+      "start": 739.335,
+      "end": 740.776,
+      "speaker": "SPEAKER_00",
+      "text": "Sure, I want to...",
+      "original_text": "Da, vreau să..."
+    },
+    {
+      "start": 741.356,
+      "end": 741.996,
+      "speaker": "SPEAKER_01",
+      "text": "EpicFunk.",
+      "original_text": "EpicFunk."
+    },
+    {
+      "start": 742.056,
+      "end": 744.917,
+      "speaker": "SPEAKER_00",
+      "text": "EpicFunk Brazil, come on.",
+      "original_text": "EpicFunk Brazil, scăceați."
+    },
+    {
+      "start": 744.937,
+      "end": 751.059,
+      "speaker": "SPEAKER_00",
+      "text": "There's more than just writing chords, for example, the vibe.",
+      "original_text": "Mai e partea decât puși să scrii, de exemplu, cum ai spus, vibe-ul."
+    },
+    {
+      "start": 751.079,
+      "end": 755.461,
+      "speaker": "SPEAKER_00",
+      "text": "For example, you could go for dark, trippy vibes...",
+      "original_text": "De exemplu, puteai scrie dark, terabit, să-ți dai ceva așa mai..."
+    },
+    {
+      "start": 760.334,
+      "end": 773.922,
+      "speaker": "SPEAKER_00",
+      "text": "In this situation, with that tone in mind—like you said, not high-energy music where someone is playing violin, there should be a certain instrument like a bass, something darker.",
+      "original_text": "mai in situație, cu tonul mai jos, adică nu era o muzică cu high-velocity, unde cineva cântă de la vioară, acolo avea o instrumentă de astea cu bass anume, de astea mai dark."
+    },
+    {
+      "start": 773.962,
+      "end": 789.15,
+      "speaker": "SPEAKER_01",
+      "text": "Got it, but it was harder to find those samples easily like on YouTube, where you wouldn't have to sift through all the videos or whatever, right?",
+      "original_text": "Înțeles, dar nu era mai ușor să existe o aplicație unde ai putea fi căutat aceste sample-uri mai ușor ca pe YouTube, adică să nu fie toate restul video-urilor sau ceva genul și pe proastă o aplicație?"
+    },
+    {
+      "start": 790.507,
+      "end": 796.272,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, look, I told you there's Splice and it's good.",
+      "original_text": "Da, uite, dacă eu ți-am zis că este Splice și e bine."
+    },
+    {
+      "start": 796.332,
+      "end": 802.617,
+      "speaker": "SPEAKER_01",
+      "text": "But it would be good if there was a more student-friendly app with lower prices.",
+      "original_text": "Dar ar fi bine dacă există o aplicație așa mai studențească, cu prețuri mai mici."
+    },
+    {
+      "start": 802.677,
+      "end": 808.102,
+      "speaker": "SPEAKER_00",
+      "text": "It would be good if there were an app like that where you could grab some good sounds.",
+      "original_text": "Ar fi bine dacă există așa o aplicație și puteți să-i iau tare greați niște semne bune."
+    },
+    {
+      "start": 808.262,
+      "end": 815.748,
+      "speaker": "SPEAKER_01",
+      "text": "Or there could be a kind of subscription with both paid and free tiers, like Watermark says.",
+      "original_text": "Sau acolo ar fi un fel de subscripție cu plată și fără plată, care n-au, zicea Watermark."
+    },
+    {
+      "start": 817.463,
+      "end": 825.227,
+      "speaker": "SPEAKER_00",
+      "text": "It would be good if it was like GitHub, so there could be something separate for students with some free stuff already for a year, for example.",
+      "original_text": "E bine dacă era folosit ca la GitHub, adică era să fie ceva pentru studenți aparte separat, cu ceva gratis deja un an, de exemplu."
+    },
+    {
+      "start": 825.267,
+      "end": 833.711,
+      "speaker": "SPEAKER_00",
+      "text": "Or simply a subscription discount, like Spotify has, you know, cheaper as a student for a period of time at the start, for example.",
+      "original_text": "Sau, pur și simplu, reducere la subscription, să poți avea cash-ul la Spotify, mă rog, mai puțin ca student, o perioadă de timp începe de exemplu."
+    },
+    {
+      "start": 833.731,
+      "end": 838.094,
+      "speaker": "SPEAKER_01",
+      "text": "Sure, you appear there, at that point, so you don't have to go off-script on that.",
+      "original_text": "Da, îți apare acolo, la când, adică nu ai nici locul să pleci la reclap la linia aia."
+    },
+    {
+      "start": 838.154,
+      "end": 839.534,
+      "speaker": "SPEAKER_01",
+      "text": "At Spotify, yeah, yeah, yeah.",
+      "original_text": "La Spotify, da, da, da."
+    },
+    {
+      "start": 847.851,
+      "end": 851.763,
+      "speaker": "SPEAKER_01",
+      "text": "And where were these songs recorded?",
+      "original_text": "Și unde s-au făcut aceste cântice create?"
+    },
+    {
+      "start": 853.535,
+      "end": 854.535,
+      "speaker": "SPEAKER_01",
+      "text": "Maybe... Yeah, yeah, yeah.",
+      "original_text": "Mai poate... Da, da, da."
+    },
+    {
+      "start": 854.555,
+      "end": 859.497,
+      "speaker": "SPEAKER_00",
+      "text": "Maybe, somehow, it's saved locally.",
+      "original_text": "Mai poate, deodată, se salvează local."
+    },
+    {
+      "start": 859.597,
+      "end": 867.72,
+      "speaker": "SPEAKER_00",
+      "text": "So basically, imagine you have a PowerPoint presentation and your project is on your local computer.",
+      "original_text": "Adică, pur și simplu, dai save ca la o prezentare PowerPoint și tu ai proiectul la tine local pe calculator."
+    },
+    {
+      "start": 868.0,
+      "end": 875.402,
+      "speaker": "SPEAKER_00",
+      "text": "But you can... If you have purchased any cloud-based software applications, you have access to those services, so you can save it in the cloud later.",
+      "original_text": "Dar poți să-l... Dacă ai aplicații soft cumpărate, tu ai acces la serviciile cloud și, adică, tu poți salva deodată în cloud."
+    },
+    {
+      "start": 875.422,
+      "end": 879.024,
+      "speaker": "SPEAKER_00",
+      "text": "So, it's saving an app in the cloud, from an app.",
+      "original_text": "Deci, e prezera o aplicație să fie salvată în cloud, dintr-o aplicație."
+    },
+    {
+      "start": 883.741,
+      "end": 890.008,
+      "speaker": "SPEAKER_00",
+      "text": "Sure, you can go on further, for example, other users or simply call it safe.",
+      "original_text": "Da, dacă îi poți da și eu mai departe, de exemplu, alți utilizatori sau pur și simplu îi chemi safe."
+    },
+    {
+      "start": 890.468,
+      "end": 894.133,
+      "speaker": "SPEAKER_01",
+      "text": "Sure, very interesting, very interesting.",
+      "original_text": "Da, foarte interesant, foarte interesant."
+    },
+    {
+      "start": 894.493,
+      "end": 903.583,
+      "speaker": "SPEAKER_01",
+      "text": "And it seems complicated to share, in other words, to send these things to other producers?",
+      "original_text": "Și îți se pare complicat să partajați, adică să expediați aceste lucrări cu alți produceri?"
+    },
+    {
+      "start": 906.293,
+      "end": 908.216,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, it's very difficult.",
+      "original_text": "Da, e foarte greu."
+    },
+    {
+      "start": 908.276,
+      "end": 918.968,
+      "speaker": "SPEAKER_00",
+      "text": "For example, if someone uses some plugins, but if they didn't create them or didn't install them or have older versions, it really holds back the project.",
+      "original_text": "De exemplu, dacă cineva folosește niște plug-in-uri, dar dacă le-a produs sau nu le-a instalat sau are versiuni mai vechi, pur și simplu dă creșt proiectul în mai departe."
+    },
+    {
+      "start": 919.009,
+      "end": 921.892,
+      "speaker": "SPEAKER_00",
+      "text": "Or if you're using some of those plugins.",
+      "original_text": "Sau dacă îți folosiți unii ticările alea."
+    },
+    {
+      "start": 924.258,
+      "end": 926.881,
+      "speaker": "SPEAKER_00",
+      "text": "I don't want to say what isn't, that's all there is to it.",
+      "original_text": "Nu vreau să spun ce nu este, așa e maxim."
+    },
+    {
+      "start": 928.336,
+      "end": 930.757,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, and that's pretty much it.",
+      "original_text": "Da, și cam asta e tot."
+    },
+    {
+      "start": 930.817,
+      "end": 937.918,
+      "speaker": "SPEAKER_01",
+      "text": "Thank you for this lovely interview with a completely anonymous person who doesn't want to say what isn't.",
+      "original_text": "Mulțumesc pentru interviuul acest minunat cu o persoană complet anonimă care nu vrea să spun ce nu este."
+    },
+    {
+      "start": 937.938,
+      "end": 938.619,
+      "speaker": "SPEAKER_01",
+      "text": "So, Maxim.",
+      "original_text": "Așa-i, Maxim."
+    },
+    {
+      "start": 938.639,
+      "end": 940.139,
+      "speaker": "SPEAKER_01",
+      "text": "Let me see how you are.",
+      "original_text": "Lasă-mă să văd cât ești tu."
+    },
+    {
+      "start": 944.423,
+      "end": 945.684,
+      "speaker": "SPEAKER_01",
+      "text": "Alright, alright.",
+      "original_text": "Bine, bine."
+    },
+    {
+      "start": 945.724,
+      "end": 952.489,
+      "speaker": "SPEAKER_01",
+      "text": "And with these words I think we're wrapping up our interview, which was supposed to last 20 minutes, but lasted quite a while.",
+      "original_text": "Și cu aceste cuvinte cred că încheiem interviul nostru, care ar trebui să dureze 20 de minute, dar a durat câteva sănătate."
+    },
+    {
+      "start": 952.509,
+      "end": 953.469,
+      "speaker": "SPEAKER_01",
+      "text": "It lasted no more than 25 minutes.",
+      "original_text": "A durat 25 de minute maxim."
+    },
+    {
+      "start": 953.489,
+      "end": 956.311,
+      "speaker": "SPEAKER_01",
+      "text": "25 minutes max because of the whole interview.",
+      "original_text": "25 de minute maxim pentru că a trebuit puhul de interviu."
+    },
+    {
+      "start": 956.351,
+      "end": 957.912,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, not completely rough.",
+      "original_text": "Da, nu e complet puh."
+    },
+    {
+      "start": 957.932,
+      "end": 958.333,
+      "speaker": "SPEAKER_00",
+      "text": "So, Walter.",
+      "original_text": "Deci, Walter."
+    },
+    {
+      "start": 958.353,
+      "end": 959.233,
+      "speaker": "SPEAKER_00",
+      "text": "Walter, have a nice day.",
+      "original_text": "Să aveți o zi frumoasă, Walter."
+    },
+    {
+      "start": 959.273,
+      "end": 961.555,
+      "speaker": "SPEAKER_01",
+      "text": "That's what you meant I'm short, huh?",
+      "original_text": "Care tu așa mi-am menis că sunt scurt."
+    },
+    {
+      "start": 973.205,
+      "end": 978.388,
+      "speaker": "SPEAKER_00",
+      "text": "Look, Jesse texted me...",
+      "original_text": "Uţi mi-a scris Jesse, îţi negat de cupi s-o mşit."
+    },
+    {
+      "start": 978.788,
+      "end": 983.391,
+      "speaker": "SPEAKER_01",
+      "text": "Alright. Uzi wrote Jesse, he's denying it.",
+      "original_text": "A, ok. Uţi mi-a scris papas parantez."
+    },
+    {
+      "start": 983.511,
+      "end": 984.751,
+      "speaker": "SPEAKER_00",
+      "text": "You're lying and telling me \"concrete mixer\".",
+      "original_text": "Tu mă minti şi îmi spui betonu-mişalc."
+    },
+    {
+      "start": 985.031,
+      "end": 985.312,
+      "speaker": "SPEAKER_00",
+      "text": "A, nah.",
+      "original_text": "A, bă."
+    },
+    {
+      "start": 985.452,
+      "end": 989.614,
+      "speaker": "SPEAKER_00",
+      "text": "Let's see what I came up with from the concrete stuff.",
+      "original_text": "Hai, să-mi vezi ce-am ieşit de beton."
+    },
+    {
+      "start": 989.654,
+      "end": 990.394,
+      "speaker": "SPEAKER_01",
+      "text": "Concrete mixer?",
+      "original_text": "Betonu-mişalc?"
+    },
+    {
+      "start": 990.454,
+      "end": 992.535,
+      "speaker": "SPEAKER_00",
+      "text": "Look man, concrete mixer.",
+      "original_text": "Uţi mă, betonu-mişalc."
+    },
+    {
+      "start": 992.576,
+      "end": 993.156,
+      "speaker": "SPEAKER_00",
+      "text": "Concrete mixer.",
+      "original_text": "Betonu-mişalc."
+    },
+    {
+      "start": 1001.073,
+      "end": 1006.015,
+      "speaker": "SPEAKER_00",
+      "text": "Why do I see you as something from Palibano, like something from history.",
+      "original_text": "De ce eu văd ca un... ceva din Paliban, ca un... ceva din istorie tuturor."
+    }
+  ],
+  "source_language": "ro",
+  "language": "en"
+}

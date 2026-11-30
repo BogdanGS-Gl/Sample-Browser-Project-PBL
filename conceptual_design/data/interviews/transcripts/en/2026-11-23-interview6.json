@@ -1,0 +1,1805 @@
+{
+  "segments": [
+    {
+      "start": 0.571,
+      "end": 9.48,
+      "speaker": "SPEAKER_00",
+      "text": "Well, I've got it running.",
+      "original_text": "Ну всё, я запустил."
+    },
+    {
+      "start": 9.54,
+      "end": 13.263,
+      "speaker": "SPEAKER_01",
+      "text": "Alright, I've got it started. Then we can begin.",
+      "original_text": "Можно начинать тогда."
+    },
+    {
+      "start": 13.343,
+      "end": 17.067,
+      "speaker": "SPEAKER_01",
+      "text": "Let's start with some experience and context.",
+      "original_text": "Начнём с опыта и контекста."
+    },
+    {
+      "start": 17.107,
+      "end": 23.993,
+      "speaker": "SPEAKER_01",
+      "text": "How long have you been writing music, in what main genres do you work, and on which software and hardware?",
+      "original_text": "Как давно ты пишешь музыку, в каких основных жанрах работаешь и на каком софте и железе?"
+    },
+    {
+      "start": 26.22,
+      "end": 37.671,
+      "speaker": "SPEAKER_00",
+      "text": "Well, I've been making music for about three years now, I think, pretty much since I moved.",
+      "original_text": "Ну, в основном, музыкой я уже, наверное, занимаюсь года три, точно, наверное, как только переехал."
+    },
+    {
+      "start": 37.711,
+      "end": 48.821,
+      "speaker": "SPEAKER_00",
+      "text": "Well, I've been making music for about three years now, I think, since I moved. I mainly use FL Studio, working with genres like EDM, Drum'n'Bass, and Ambient, I guess.",
+      "original_text": "В основном, ну вот, в FL Studio чем-то занимаюсь, жанры, EDM, Drum'n'Bass и Ambient, наверное, вот так вот."
+    },
+    {
+      "start": 48.861,
+      "end": 50.723,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, I got it.",
+      "original_text": "Да, я понял."
+    },
+    {
+      "start": 51.61,
+      "end": 58.297,
+      "speaker": "SPEAKER_01",
+      "text": "And what are you working on right now, overall? What genres are you focusing on these days?",
+      "original_text": "А над чем ты работаешь вообще в настоящий момент и чем сейчас занимаешься?"
+    },
+    {
+      "start": 58.317,
+      "end": 60.259,
+      "speaker": "SPEAKER_00",
+      "text": "Well, I've got a few projects going on.",
+      "original_text": "Ну, есть разные проекты."
+    },
+    {
+      "start": 60.299,
+      "end": 69.488,
+      "speaker": "SPEAKER_00",
+      "text": "Well, I've got a few projects going on. Right now, I'm putting together an album with some friends for my birthday.",
+      "original_text": "В основном сейчас готовлю альбом с ребятами на день рождения свой."
+    },
+    {
+      "start": 70.133,
+      "end": 78.596,
+      "speaker": "SPEAKER_00",
+      "text": "There's a couple of those kinds of projects sometimes called, if there's anything interesting or help needed.",
+      "original_text": "Там пару таких, ну, какие-то проекты иногда зовут, там, если есть что-то интересное такое-то или помощь нужна."
+    },
+    {
+      "start": 78.636,
+      "end": 84.277,
+      "speaker": "SPEAKER_00",
+      "text": "And so, yeah, there are lots of different projects in progress.",
+      "original_text": "А так, да, много есть разных проектов в работе."
+    },
+    {
+      "start": 84.697,
+      "end": 89.999,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, about the birthday one.",
+      "original_text": "Да, вот по поводу того с днем рождения."
+    },
+    {
+      "start": 90.059,
+      "end": 92.86,
+      "speaker": "SPEAKER_01",
+      "text": "What specific project is it?",
+      "original_text": "Какая именно работа?"
+    },
+    {
+      "start": 93.758,
+      "end": 101.643,
+      "speaker": "SPEAKER_00",
+      "text": "Well, it'll basically be beats with some friends, what I do.",
+      "original_text": "Ну, там будут, грубо говоря, биты просто с друзьями, то, что я делаю."
+    },
+    {
+      "start": 101.703,
+      "end": 107.307,
+      "speaker": "SPEAKER_00",
+      "text": "That'll be more like a mixtape than an album, basically just bits with some friends.",
+      "original_text": "Это будет как такой не альбом, а больше микстейп работы."
+    },
+    {
+      "start": 107.327,
+      "end": 108.588,
+      "speaker": "SPEAKER_00",
+      "text": "And basically everything, I guess.",
+      "original_text": "И в целом все, наверное."
+    },
+    {
+      "start": 110.276,
+      "end": 122.252,
+      "speaker": "SPEAKER_01",
+      "text": "What about the percentage of sampling in your tracks compared to writing parts from scratch using synths and live instruments?",
+      "original_text": "Какую примерно долю в твоих треках занимает и занимало сэмплирование чужих записей по сравнению с написанием партий с нуля, синтами, живыми инструментами?"
+    },
+    {
+      "start": 122.272,
+      "end": 126.037,
+      "speaker": "SPEAKER_01",
+      "text": "How many samples were in your latest works?",
+      "original_text": "Сколько сэмплов было в твоих последних работах?"
+    },
+    {
+      "start": 126.697,
+      "end": 134.324,
+      "speaker": "SPEAKER_00",
+      "text": "Well, when I first started, I did a lot of sampling, it was tough coming up with something original on my own.",
+      "original_text": "Ну, наверное, когда я только начинал, я много сэмплировал, то есть было тяжело придумать что-то свое такое с нуля."
+    },
+    {
+      "start": 134.364,
+      "end": 152.48,
+      "speaker": "SPEAKER_00",
+      "text": "Nowadays, I mostly use some pre-made samples periodically. I tweak them a bit with different effects, but I usually get more samples sent to me, so I hardly ever have to look for my own.",
+      "original_text": "Сейчас в основном, периодически, да, вот в последних работах беру какие-то готовые сэмплы, немного их так изменяю разными эффектами, но мне в основном отправляют больше сэмплов, то есть я очень редко ищу что-то."
+    },
+    {
+      "start": 153.403,
+      "end": 162.487,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, so mostly FL Studio and the samples that are sent to me.",
+      "original_text": "Да, то есть в основном FL Studio и отправляемые сэмплы используешь."
+    },
+    {
+      "start": 162.547,
+      "end": 170.11,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, so now more about where I get my samples and licenses.",
+      "original_text": "Да, теперь больше о источниках сэмплов и лицензиях."
+    },
+    {
+      "start": 170.13,
+      "end": 181.775,
+      "speaker": "SPEAKER_01",
+      "text": "Where do you usually get them, besides what you're sent when you first started and maybe even now you still grab samples from?",
+      "original_text": "Откуда ты чаще, то есть помимо того, что тебе присылают, когда ты начинал и может даже сейчас брал сэмплы,"
+    },
+    {
+      "start": 182.172,
+      "end": 195.903,
+      "speaker": "SPEAKER_01",
+      "text": "Do you prefer using pre-made sample libraries like Splice, TrackLib, or Luperman, or do you still sample directly from full original tracks on YouTube or CDs?",
+      "original_text": "предпочитаешь готовые библиотеки сэмплов, такие как Splice, TrackLib, Luperman, или сэмплируешь напрямую из оригинальных полных треков с YouTube или цифровок?"
+    },
+    {
+      "start": 195.941,
+      "end": 199.925,
+      "speaker": "SPEAKER_00",
+      "text": "Well, as I already mentioned, I mostly get samples sent to me.",
+      "original_text": "Ну, как я уже сказал, мне в основном отправляют какие-то либо сэмплы."
+    },
+    {
+      "start": 199.965,
+      "end": 208.673,
+      "speaker": "SPEAKER_00",
+      "text": "And if something like that really catches my eye, it's usually stuff I can hear on YouTube or SoundCloud.",
+      "original_text": "А если мне что-то такое вот прям нравится, то это в основном то, что я могу там на YouTube услышать, там на SoundCloud."
+    },
+    {
+      "start": 209.41,
+      "end": 211.451,
+      "speaker": "SPEAKER_00",
+      "text": "And, probably, I get more from there.",
+      "original_text": "И, наверное, больше оттуда беру."
+    },
+    {
+      "start": 211.471,
+      "end": 215.853,
+      "speaker": "SPEAKER_00",
+      "text": "That's like, I rarely use any pre-made libraries.",
+      "original_text": "То есть какие-то готовые библиотеки я редко использую."
+    },
+    {
+      "start": 216.153,
+      "end": 222.035,
+      "speaker": "SPEAKER_00",
+      "text": "Earlier, when I was just starting out, yeah, I used Looperman a lot.",
+      "original_text": "Раньше, когда только начинал, да, вот Луперманом пользовался."
+    },
+    {
+      "start": 222.095,
+      "end": 235.1,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, so when you find a video on YouTube or another service with full tracks, how do you find samples within them?",
+      "original_text": "Да, вот когда берешь какое-то видео с Ютуба или другого сервиса с полными треками, как ты ищешь сэмпл внутри?"
+    },
+    {
+      "start": 236.844,
+      "end": 238.626,
+      "speaker": "SPEAKER_00",
+      "text": "When I'm on a platform like SoundCloud or YouTube?",
+      "original_text": "В плане, когда на платформу захожу?"
+    },
+    {
+      "start": 238.666,
+      "end": 249.074,
+      "speaker": "SPEAKER_01",
+      "text": "Got it, so when you're looking for samples on YouTube, Spotify, or SoundCloud?",
+      "original_text": "Да, когда ищешь сэмплы на YouTube или на Spotify и SoundCloud."
+    },
+    {
+      "start": 249.094,
+      "end": 250.375,
+      "speaker": "SPEAKER_01",
+      "text": "How do you find samples?",
+      "original_text": "Как ты ищешь сэмплы?"
+    },
+    {
+      "start": 250.435,
+      "end": 258.301,
+      "speaker": "SPEAKER_00",
+      "text": "Well, if the goal is to make a certain genre, you can search by tags.",
+      "original_text": "Ну, если задача сделать какой-то там жанр определенный, то можно по тегам искать."
+    },
+    {
+      "start": 259.101,
+      "end": 265.423,
+      "speaker": "SPEAKER_00",
+      "text": "Well, you can look for similar libraries by searching artists or producers who make that kind of genre.",
+      "original_text": "Ну, есть разные продюсеры, артисты, и вот по ним искать похожие библиотеки."
+    },
+    {
+      "start": 265.483,
+      "end": 271.204,
+      "speaker": "SPEAKER_00",
+      "text": "Or by BPM, or by tonality.",
+      "original_text": "Либо по BPM, либо по тональности."
+    },
+    {
+      "start": 271.264,
+      "end": 274.965,
+      "speaker": "SPEAKER_01",
+      "text": "You mean Loopman and others right now?",
+      "original_text": "Ты имеешь в виду сейчас Луперман и другие?"
+    },
+    {
+      "start": 275.045,
+      "end": 276.065,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, those ones.",
+      "original_text": "Да, да, вот эти."
+    },
+    {
+      "start": 276.125,
+      "end": 283.807,
+      "speaker": "SPEAKER_01",
+      "text": "I mean, let's say you want to find a sample, and you go on YouTube and search for a full video.",
+      "original_text": "Я имею в виду, допустим, ты хочешь найти какой-то сэмпл, и ты заходишь на YouTube и ищешь полное видео."
+    },
+    {
+      "start": 283.867,
+      "end": 287.328,
+      "speaker": "SPEAKER_01",
+      "text": "You see a video and look for an internal sample.",
+      "original_text": "Видишь какое-то видео и ищешь внутреннего сэмпла."
+    },
+    {
+      "start": 288.14,
+      "end": 291.701,
+      "speaker": "SPEAKER_00",
+      "text": "Ah, so I take a pre-made sample and try to extract it?",
+      "original_text": "А, то есть беру готовый какой-то этот и пытаюсь из него вытащить?"
+    },
+    {
+      "start": 291.721,
+      "end": 292.782,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah.",
+      "original_text": "Да."
+    },
+    {
+      "start": 292.842,
+      "end": 295.203,
+      "speaker": "SPEAKER_00",
+      "text": "How is this?",
+      "original_text": "Как это?"
+    },
+    {
+      "start": 295.303,
+      "end": 299.685,
+      "speaker": "SPEAKER_00",
+      "text": "Well, if you like it, I just cut and paste it.",
+      "original_text": "Ну, если понравилось, то беру иишкой вырезаю."
+    },
+    {
+      "start": 299.765,
+      "end": 308.608,
+      "speaker": "SPEAKER_00",
+      "text": "There are services that allow me to cut out specific parts of a track.",
+      "original_text": "Есть сервисы, которые дают возможность выделять конкретные части из трека."
+    },
+    {
+      "start": 308.628,
+      "end": 312.91,
+      "speaker": "SPEAKER_00",
+      "text": "So if you need vocals, you select the vocals, if you need drums, then the drums.",
+      "original_text": "То есть если нужен вокал, выделяешь вокал, если нужны ударные, то ударные."
+    },
+    {
+      "start": 315.396,
+      "end": 318.757,
+      "speaker": "SPEAKER_01",
+      "text": "Got it.",
+      "original_text": "Да, я понял."
+    },
+    {
+      "start": 318.897,
+      "end": 322.078,
+      "speaker": "SPEAKER_01",
+      "text": "What factors influence your choice then?",
+      "original_text": "Что определяет твой выбор?"
+    },
+    {
+      "start": 322.098,
+      "end": 329.741,
+      "speaker": "SPEAKER_01",
+      "text": "Comfort, price, unique sound, tired of other people's loops, or something else?",
+      "original_text": "Удобство, цена, уникальный звук, усталость от чужих лупов или что-то другое?"
+    },
+    {
+      "start": 329.801,
+      "end": 339.364,
+      "speaker": "SPEAKER_00",
+      "text": "Well, if you're running out of ideas, you can always look for some samples or loops, basically.",
+      "original_text": "Ну, когда, допустим, идей не хватает каких-то, то туда можно зайти поискать какой-то сэмпл или луп, грубо говоря."
+    },
+    {
+      "start": 339.464,
+      "end": 342.965,
+      "speaker": "SPEAKER_00",
+      "text": "But often...",
+      "original_text": "Но зачастую..."
+    },
+    {
+      "start": 343.285,
+      "end": 349.028,
+      "speaker": "SPEAKER_00",
+      "text": "It's hard to say what exactly it highlights, but probably more like this pricing thing.",
+      "original_text": "Сложно сказать, что подчеркивает, но, скорее всего, больше именно вот как-то цена."
+    },
+    {
+      "start": 349.068,
+      "end": 360.673,
+      "speaker": "SPEAKER_00",
+      "text": "In terms of producers wanting to make money mainly from music, that makes sense, but I'm doing it just for myself, for my own soul.",
+      "original_text": "В плане того, что многие продюсеры хотят зарабатывать в основном с музыки, это понятное дело, но я этим занимаюсь просто для себя, для души там."
+    },
+    {
+      "start": 361.615,
+      "end": 364.676,
+      "speaker": "SPEAKER_00",
+      "text": "Just working with guys together.",
+      "original_text": "Просто с ребятами что-то поделать вместе."
+    },
+    {
+      "start": 364.756,
+      "end": 387.323,
+      "speaker": "SPEAKER_00",
+      "text": "And basically, that's why I either don't take some loops or samples, or try to alter them in some way so that it's pretty hard to identify which ones I used, making it tough to attribute them to a specific person.",
+      "original_text": "И в целом вот ключевой фактор, наверное, почему вот часть лупов либо я не беру, часть сэмплов, либо я не беру, либо как-то пытаюсь их так изменить, чтобы, ну, грубо говоря, я мог не указывать человека в соавторстве, чтобы он был настолько изменен, чтобы было достаточно тяжело понять то, что я использовал это."
+    },
+    {
+      "start": 387.343,
+      "end": 388.583,
+      "speaker": "SPEAKER_00",
+      "text": "Here's such a moment.",
+      "original_text": "Вот такой вот момент."
+    },
+    {
+      "start": 388.623,
+      "end": 391.044,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, and here it ends up being quite close to…",
+      "original_text": "Да, и тут получается очень близкое"
+    },
+    {
+      "start": 391.861,
+      "end": 393.772,
+      "speaker": "SPEAKER_01",
+      "text": "to your last word on the topic.",
+      "original_text": "твоим последним словом тема."
+    },
+    {
+      "start": 393.812,
+      "end": 395.903,
+      "speaker": "SPEAKER_01",
+      "text": "Were you ever having any difficulties with",
+      "original_text": "Были ли у тебя когда-нибудь сложности с"
+    },
+    {
+      "start": 398.783,
+      "end": 402.826,
+      "speaker": "SPEAKER_01",
+      "text": "samples, или для тебя это имеет малое значение?",
+      "original_text": "сэмплов, или для тебя это имеет малое значение?"
+    },
+    {
+      "start": 402.966,
+      "end": 410.111,
+      "speaker": "SPEAKER_00",
+      "text": "Well, for me, it's not really a big deal because I don't upload any of my work to streaming platforms.",
+      "original_text": "Ну, для меня, в принципе, особо не касается, потому что я на стриминге не заливаю какие-либо работы."
+    },
+    {
+      "start": 410.151,
+      "end": 425.382,
+      "speaker": "SPEAKER_00",
+      "text": "It's mostly for artists, you know, when they want to upload their tracks to platforms like Spotify or Apple Music, that's where it becomes a problem for them.",
+      "original_text": "Это в основном вот кто... Артисты берут какие-то треки, вот это больше им проблема, когда они хотят выгружаться на площадки, на Spotify, на Apple Music, вот на вот это все остальное."
+    },
+    {
+      "start": 425.922,
+      "end": 428.664,
+      "speaker": "SPEAKER_00",
+      "text": "Their problem is more that, but it's solved.",
+      "original_text": "У них больше эта проблема, но она решается."
+    },
+    {
+      "start": 428.704,
+      "end": 438.71,
+      "speaker": "SPEAKER_00",
+      "text": "Usually, you can just tweak the sample technically so it passes through those platforms without any issues.",
+      "original_text": "Зачастую просто так технически можно изменить сэмпл, чтобы он, грубо говоря, проходил эту проверку и не было никаких проблем."
+    },
+    {
+      "start": 438.83,
+      "end": 442.932,
+      "speaker": "SPEAKER_00",
+      "text": "But in the long run, if, basically",
+      "original_text": "Но в дальнейшем, если, грубо говоря,"
+    },
+    {
+      "start": 443.552,
+      "end": 455.261,
+      "speaker": "SPEAKER_00",
+      "text": "But later, if this track starts getting some level of popularity, it becomes problematic because we haven't discussed with the authors that we'll be using it.",
+      "original_text": "этот трек набирает какую-то популярность определенную, уже становится проблемно, потому что с авторами не обсуждалось то, что мы будем это использовать."
+    },
+    {
+      "start": 455.281,
+      "end": 465.369,
+      "speaker": "SPEAKER_00",
+      "text": "So we don't have any rights, and there are already these additional agreements, basically, and there could be more issues coming from that side.",
+      "original_text": "То есть мы не имеем каких-то прав, и там уже идут такие доп. соглашения, грубо говоря, и могут быть вот такие проблемы больше со стороны."
+    },
+    {
+      "start": 465.469,
+      "end": 468.792,
+      "speaker": "SPEAKER_00",
+      "text": "But in such cases, mostly.",
+      "original_text": "Но это в таких случаях в основном."
+    },
+    {
+      "start": 468.972,
+      "end": 470.573,
+      "speaker": "SPEAKER_01",
+      "text": "Well, yeah.",
+      "original_text": "Ну, да."
+    },
+    {
+      "start": 470.933,
+      "end": 478.098,
+      "speaker": "SPEAKER_01",
+      "text": "And I already asked, but maybe not in great detail.",
+      "original_text": "И я уже спрашивал, но, наверное, не очень подробно."
+    },
+    {
+      "start": 478.138,
+      "end": 486.744,
+      "speaker": "SPEAKER_01",
+      "text": "I want to know more about how difficult it is to find samples within tracks.",
+      "original_text": "Хочу поподробнее узнать, насколько тяжело искать сэмплы внутри треков."
+    },
+    {
+      "start": 486.764,
+      "end": 493.989,
+      "speaker": "SPEAKER_01",
+      "text": "Could you remind me of the last time you searched for samples within full tracks online?",
+      "original_text": "Вспомни последний случай, когда ты искал сэмпл внутри полных треков в интернете."
+    },
+    {
+      "start": 494.029,
+      "end": 495.39,
+      "speaker": "SPEAKER_01",
+      "text": "What sound were you looking for?",
+      "original_text": "Какой звук ты искал?"
+    },
+    {
+      "start": 495.49,
+      "end": 497.151,
+      "speaker": "SPEAKER_01",
+      "text": "How long did it take you to find it?",
+      "original_text": "Сколько времени ушло на поиск?"
+    },
+    {
+      "start": 497.171,
+      "end": 499.253,
+      "speaker": "SPEAKER_01",
+      "text": "And do you always know exactly what you're looking for?",
+      "original_text": "И всегда ли ты знал, что именно ты хочешь найти"
+    },
+    {
+      "start": 500.483,
+      "end": 506.486,
+      "speaker": "SPEAKER_00",
+      "text": "I usually don't really look for sounds that I like that way.",
+      "original_text": "Я в основном редко ищу какие-то такие звуки, которые мне нравятся там или так далее."
+    },
+    {
+      "start": 506.506,
+      "end": 516.71,
+      "speaker": "SPEAKER_00",
+      "text": "I mostly get drum kits with certain samples already included, and I use them to make something myself.",
+      "original_text": "Мне в основном отправляют какие-то свои готовые драмкиты, где уже есть определенный набор сэмплов, и я уже с помощью него что-то делаю."
+    },
+    {
+      "start": 517.01,
+      "end": 532.265,
+      "speaker": "SPEAKER_00",
+      "text": "But when I really need to make my own drum kit, like I did way back when, it's very difficult to find a sound in a track that I like and then extract it from there.",
+      "original_text": "Но когда нужно действительно сделать какой-то свой драмкит, как я уже делал очень давно, очень проблематично вот так вот взять, и понравился какой-то звук в треке, и очень даже тяжело его вытащить из этого трека."
+    },
+    {
+      "start": 532.305,
+      "end": 534.968,
+      "speaker": "SPEAKER_00",
+      "text": "Even considering that...",
+      "original_text": "Даже учитывая тот факт, что..."
+    },
+    {
+      "start": 535.188,
+      "end": 543.573,
+      "speaker": "SPEAKER_00",
+      "text": "There's a neural network, and it mostly helps a lot, but it doesn't fully clean up the sample.",
+      "original_text": "Есть нейронка, и она в основном хорошо так помогает, но она не полностью очищает сэмпл."
+    },
+    {
+      "start": 543.593,
+      "end": 551.517,
+      "speaker": "SPEAKER_00",
+      "text": "So it still ends up pretty dirty, with extra sounds around, so yeah, that's quite a problem.",
+      "original_text": "То есть он все равно становится таким грязным, там всякие звуки лишние есть, поэтому да, это проблематично достаточно."
+    },
+    {
+      "start": 551.577,
+      "end": 562.323,
+      "speaker": "SPEAKER_00",
+      "text": "Well, the last time I worked on it was probably last year, when I was making my drum kit, right.",
+      "original_text": "Ну вот когда последний раз я этим занимался, ну вот когда делал свой драмкит, наверное, так, в позапрошлом году, да."
+    },
+    {
+      "start": 564.942,
+      "end": 576.515,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, and a bit more specifics, how many roughly big mid-tempo tracks there are on YouTube and other services.",
+      "original_text": "Да, и чуть больше конкретики, сколько примерно треков больших, ну, полуметражных там с YouTube и других сервисов."
+    },
+    {
+      "start": 579.4,
+      "end": 585.822,
+      "speaker": "SPEAKER_01",
+      "text": "How do you find suitable samples for your kit?",
+      "original_text": "Чтобы найти подходящие сэмплы для твоего кита?"
+    },
+    {
+      "start": 586.162,
+      "end": 589.523,
+      "speaker": "SPEAKER_00",
+      "text": "Well, quite a lot, I suppose.",
+      "original_text": "Ну, много, наверное."
+    },
+    {
+      "start": 589.563,
+      "end": 598.705,
+      "speaker": "SPEAKER_00",
+      "text": "Because I need more ideas, there's a good trick of listening to a lot of different music.",
+      "original_text": "В силу того, что чтобы как-то появлялось больше идей, есть хорошая такая фишка слушать много разной музыки."
+    },
+    {
+      "start": 598.865,
+      "end": 610.099,
+      "speaker": "SPEAKER_00",
+      "text": "And, well, I listen to a lot of music in general, and that's not a problem for me, so I'm not sure how to answer this question.",
+      "original_text": "И, наверное, ну я в целом много слушаю музыку, и это не проблематично для меня, поэтому не знаю, как ответить на этот вопрос."
+    },
+    {
+      "start": 610.119,
+      "end": 614.704,
+      "speaker": "SPEAKER_00",
+      "text": "Just keep listening, looking for those fits that work, you know?",
+      "original_text": "Просто много слушаешь, ищешь какие-то такие варианты, которые подойдут, и всё."
+    },
+    {
+      "start": 616.615,
+      "end": 621.537,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, do you listen to them whole or just a little bit at a time?",
+      "original_text": "Да, а ты целиком их слушаешь или там по чуть-чуть?"
+    },
+    {
+      "start": 621.597,
+      "end": 622.538,
+      "speaker": "SPEAKER_00",
+      "text": "Completely.",
+      "original_text": "Целиком."
+    },
+    {
+      "start": 622.598,
+      "end": 634.143,
+      "speaker": "SPEAKER_00",
+      "text": "If I can't listen to them whole, then specific parts that I can repeat, that I like.",
+      "original_text": "Если не могу целиком, то какие-то конкретные такие участки, которые там можно на репит поставить, которые нравятся."
+    },
+    {
+      "start": 634.203,
+      "end": 639.065,
+      "speaker": "SPEAKER_00",
+      "text": "Because I can't usually listen to music for too long.",
+      "original_text": "Ну, потому что периодически не выдерживаю долго слушать музыку."
+    },
+    {
+      "start": 639.365,
+      "end": 643.046,
+      "speaker": "SPEAKER_00",
+      "text": "Sorry, I can't translate that. It seems like there might be a misunderstanding or error in the instruction. The speaker appears to be discussing specific parts of a track they can repeat, but then abruptly says \"СДБГ и все дела.\" This phrase doesn't have a direct translation and seems out of context with the previous conversation. Could you clarify or provide more context for this part?",
+      "original_text": "СДБГ и все дела."
+    },
+    {
+      "start": 643.086,
+      "end": 643.787,
+      "speaker": "SPEAKER_01",
+      "text": "Century problems.",
+      "original_text": "Проблемы 21 века."
+    },
+    {
+      "start": 646.415,
+      "end": 668.365,
+      "speaker": "SPEAKER_01",
+      "text": "Ever had a track, say, really interesting, but all the fragments you'd want to add to your set kind of fit, but there's just something holding you back.",
+      "original_text": "Бывало такое, что трек, допустим, какой-то очень интересный, но внутри все фрагменты, которые ты бы добавил в свой сет, они как бы почти подходят, но что-то мешает тебе, допустим."
+    },
+    {
+      "start": 669.198,
+      "end": 677.143,
+      "speaker": "SPEAKER_01",
+      "text": "Vocals over the sample or the drum beat drowned out the melody, the mix tempo.",
+      "original_text": "Вокал поверх сэмпла или барабана перебили нужную мелодию, темп сведения."
+    },
+    {
+      "start": 677.183,
+      "end": 680.825,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, that's a serious problem, quite common.",
+      "original_text": "Да, это проблема серьезная такая, достаточно."
+    },
+    {
+      "start": 680.885,
+      "end": 686.829,
+      "speaker": "SPEAKER_00",
+      "text": "We talked before about how we could cut out certain parts using a neural network, right?",
+      "original_text": "Мы до этого с тобой обсуждали то, что нейронкой можно вырезать определенные участки."
+    },
+    {
+      "start": 686.889,
+      "end": 691.211,
+      "speaker": "SPEAKER_00",
+      "text": "So, let's say if we need the vocals, we could cut the vocals out of the track.",
+      "original_text": "То есть, допустим, если нужен вокал, вырезать вокал с трека."
+    },
+    {
+      "start": 691.291,
+      "end": 697.255,
+      "speaker": "SPEAKER_00",
+      "text": "But the real problem is that...",
+      "original_text": "Но проблема больше в том, что действительно..."
+    },
+    {
+      "start": 697.964,
+      "end": 723.175,
+      "speaker": "SPEAKER_00",
+      "text": "The sample ends up very dirty, you end up spending a lot of time cleaning it up, whereas you could, kind of literally, write the artist yourself and either buy a drum kit that already has those sounds from that track, if you know what I mean, or...",
+      "original_text": "Очень грязный по итогу сэмпл получается, то есть ты больше тратишь времени на то, чтобы очистить его, а мог, образно говоря, написать самому артисту и, допустим, либо купить этот драмкит, в котором уже содержатся звуки из этого трека, если можно так сказать, либо..."
+    },
+    {
+      "start": 726.495,
+      "end": 730.117,
+      "speaker": "SPEAKER_00",
+      "text": "Or just ask him to share some of the sounds.",
+      "original_text": "Либо просто попросить, чтобы он поделился звуками какими-то."
+    },
+    {
+      "start": 730.157,
+      "end": 739.641,
+      "speaker": "SPEAKER_00",
+      "text": "But mostly it's just finding the specific producer who worked on that track and asking for those sounds.",
+      "original_text": "Но в основном это только найти конкретного продюсера, который занимался этим треком, и вот у него попросить эти звуки."
+    },
+    {
+      "start": 739.661,
+      "end": 742.582,
+      "speaker": "SPEAKER_00",
+      "text": "This is more of a quicker and simpler way.",
+      "original_text": "Это более такой быстрый и простой вариант."
+    },
+    {
+      "start": 743.718,
+      "end": 751.666,
+      "speaker": "SPEAKER_00",
+      "text": "What if you try to clean up a sample yourself or cut out a specific moment from the vocals, stuff like that.",
+      "original_text": "Чем если ты сам пытаешься как-то очистить сэмпл или вырезать какой-то определенный момент из вокала или так далее."
+    },
+    {
+      "start": 751.986,
+      "end": 757.491,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, that's why you're usually looking for isolated parts.",
+      "original_text": "Да, и поэтому ты чаще ищешь именно изолированные места."
+    },
+    {
+      "start": 757.531,
+      "end": 765.599,
+      "speaker": "SPEAKER_01",
+      "text": "That's better to go through ten tracks looking for an isolated spot than to find any old one in the first track that comes along...",
+      "original_text": "То есть лучше перебрать 10 треков в поисках изолированного места, чем найти в первом попавшемся какой-то..."
+    },
+    {
+      "start": 765.839,
+      "end": 767.3,
+      "speaker": "SPEAKER_01",
+      "text": "Clean up the tracks first.",
+      "original_text": "Зашумленные исправить."
+    },
+    {
+      "start": 767.36,
+      "end": 769.241,
+      "speaker": "SPEAKER_00",
+      "text": "Sure, here's the translation: Absolutely, absolutely, absolutely. That's much easier.",
+      "original_text": "Да, да, да, вот это гораздо проще."
+    },
+    {
+      "start": 769.301,
+      "end": 781.049,
+      "speaker": "SPEAKER_00",
+      "text": "There are tracks where maybe it's just melody that you like, or just drums, like that theme, yeah.",
+      "original_text": "Есть такие просто треки, где, допустим, может играть только мелодия, которая понравилась, либо только барабаны, то есть вот такая вот тема, да."
+    },
+    {
+      "start": 781.189,
+      "end": 795.198,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, and you talked about how sometimes, when you're looking for samples – not just samples, but any audio – you use a textual search and tag filters, and then you end up with...",
+      "original_text": "Да, и ты рассказывал о том, что иногда, когда ищешь сэмплы, и не только сэмплы, ты пользуешься текстовым поиском и фильтрами тегов, и вот с..."
+    },
+    {
+      "start": 795.798,
+      "end": 804.043,
+      "speaker": "SPEAKER_01",
+      "text": "What particular sound were you looking for through the text search or category filters, and how did you describe it?",
+      "original_text": "Какой, допустим, последний звук ты искал через текстовой поиск или фильтры категории, и как ты его описал?"
+    },
+    {
+      "start": 804.103,
+      "end": 808.706,
+      "speaker": "SPEAKER_01",
+      "text": "Often, can you find a good sample with just one search query?",
+      "original_text": "Часто ли удается найти хороший сэмпл с одного запроса?"
+    },
+    {
+      "start": 808.726,
+      "end": 811.027,
+      "speaker": "SPEAKER_01",
+      "text": "And how often do you usually find a good sample in one search?",
+      "original_text": "И сколько обычно нужно чтобы найти хорошего?"
+    },
+    {
+      "start": 813.157,
+      "end": 818.841,
+      "speaker": "SPEAKER_00",
+      "text": "Well, I can't really remember, probably it's been a while since the last time.",
+      "original_text": "Ну, точно не вспомню, наверное, какой последний раз был."
+    },
+    {
+      "start": 818.901,
+      "end": 829.908,
+      "speaker": "SPEAKER_00",
+      "text": "Probably when someone like Zatr was popular, they were still popular, a good producer.",
+      "original_text": "Наверное, когда был популярен, он и сейчас популярен, такой исполнитель, как Затру."
+    },
+    {
+      "start": 829.988,
+      "end": 835.512,
+      "speaker": "SPEAKER_00",
+      "text": "Could have looked for those thematic drum kits, basically.",
+      "original_text": "Можно было искать такие тематические, грубо говоря, драмкиты."
+    },
+    {
+      "start": 836.012,
+      "end": 844.259,
+      "speaker": "SPEAKER_00",
+      "text": "And there's a producer like Zen, I can't remember exactly what his name is.",
+      "original_text": "И есть такой продюсер, как Zen, я не помню точно, как правильно ник называется."
+    },
+    {
+      "start": 844.319,
+      "end": 852.725,
+      "speaker": "SPEAKER_00",
+      "text": "And he had a free drum kit that included sounds that fit this genre better than what was usually available.",
+      "original_text": "И у него был бесплатный драмкит, который включал звуки, которые подходят больше под этот жанр, в котором пишет этот..."
+    },
+    {
+      "start": 852.92,
+      "end": 853.84,
+      "speaker": "SPEAKER_00",
+      "text": "Artist.",
+      "original_text": "Артист."
+    },
+    {
+      "start": 853.92,
+      "end": 857.502,
+      "speaker": "SPEAKER_00",
+      "text": "And, basically, finding that drum kit was pretty easy.",
+      "original_text": "И, в принципе, чтобы найти этот драмкит, это было, ну, несложно."
+    },
+    {
+      "start": 857.542,
+      "end": 868.866,
+      "speaker": "SPEAKER_00",
+      "text": "It was posted on YouTube, you just had to do a couple of iterations, like liking it, subscribing to the channel, and clicking the bell icon, and that's how you got it.",
+      "original_text": "Он был выложен на ютубе, надо было просто сделать, там, пару итераций, поставить лайк, подписаться на канал, ударить в колокольчик и все дела, вот, чтобы его получить."
+    },
+    {
+      "start": 868.927,
+      "end": 876.229,
+      "speaker": "SPEAKER_00",
+      "text": "And basically, you just search by artists.",
+      "original_text": "А так, в основном, ну, ищешь по артистам."
+    },
+    {
+      "start": 876.249,
+      "end": 882.492,
+      "speaker": "SPEAKER_00",
+      "text": "That's when a particular artist gets some attention, then you just search for them.",
+      "original_text": "То есть, когда какой-то определенный артист, ну, получает какое-то внимание, там,"
+    },
+    {
+      "start": 883.648,
+      "end": 884.949,
+      "speaker": "SPEAKER_00",
+      "text": "popularity.",
+      "original_text": "популярность."
+    },
+    {
+      "start": 885.009,
+      "end": 896.663,
+      "speaker": "SPEAKER_00",
+      "text": "Many people start collecting sample packs, drum kits, so they can use and replicate that sound.",
+      "original_text": "Многие люди начинают собирать подобные сэмпл-паки, драмкиты, чтобы можно было использовать и повторить похожий звук."
+    },
+    {
+      "start": 897.504,
+      "end": 903.991,
+      "speaker": "SPEAKER_01",
+      "text": "And now, how easy is it to find the right samples in free drum kits?",
+      "original_text": "А сейчас как вообще легко находить нужные сэмплы в бесплатных драмкитах?"
+    },
+    {
+      "start": 906.751,
+      "end": 907.691,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, it's pretty easy now.",
+      "original_text": "Да, легко."
+    },
+    {
+      "start": 907.811,
+      "end": 911.213,
+      "speaker": "SPEAKER_00",
+      "text": "There's a lot of different genres out there.",
+      "original_text": "Много разных жанров появляется."
+    },
+    {
+      "start": 911.253,
+      "end": 923.178,
+      "speaker": "SPEAKER_00",
+      "text": "Mainly people just make free drum kits as a promo to get someone to subscribe to their channel, share a video, and so on.",
+      "original_text": "В основном люди делают просто бесплатные драмкиты в качестве промо, чтобы человек подписался на их канал, продвинул видеоролик какой-то там и так далее."
+    },
+    {
+      "start": 923.218,
+      "end": 927.2,
+      "speaker": "SPEAKER_00",
+      "text": "So people are already getting some kind of benefit.",
+      "original_text": "То есть люди уже получают какую-то выгоду."
+    },
+    {
+      "start": 927.24,
+      "end": 931.042,
+      "speaker": "SPEAKER_00",
+      "text": "That's basically bartering, you know?",
+      "original_text": "То есть ты как, грубо говоря, по принципу бартера."
+    },
+    {
+      "start": 931.162,
+      "end": 935.969,
+      "speaker": "SPEAKER_00",
+      "text": "You like it, subscribe to my channel, here's a sample pack.",
+      "original_text": "Ты ставишь лайк, подписываешься на канал, вот держи сэмпл пак."
+    },
+    {
+      "start": 936.009,
+      "end": 945.301,
+      "speaker": "SPEAKER_00",
+      "text": "And basically, it's easy to find a lot now, but not necessarily of good quality.",
+      "original_text": "И в принципе сейчас легко можно найти огромное количество, но не факт, что они будут хорошего качества."
+    },
+    {
+      "start": 945.672,
+      "end": 954.875,
+      "speaker": "SPEAKER_00",
+      "text": "Because choosing sounds is actually quite important when you're working on any kind of project.",
+      "original_text": "Потому что есть такая проблема, что все-таки выбор звуков достаточно важен, когда ты пишешь вообще любую работу."
+    },
+    {
+      "start": 954.955,
+      "end": 961.418,
+      "speaker": "SPEAKER_00",
+      "text": "And of course, it's nice if the samples are of good quality, cleaned up.",
+      "original_text": "И хочется, конечно, чтобы сэмплы были хорошего качества, очищенные."
+    },
+    {
+      "start": 961.458,
+      "end": 967.88,
+      "speaker": "SPEAKER_00",
+      "text": "So you want to minimize working with them, basically...",
+      "original_text": "Чтобы ты просто, во-первых, меньше занимался ими, а, грубо говоря..."
+    },
+    {
+      "start": 968.23,
+      "end": 978.498,
+      "speaker": "SPEAKER_00",
+      "text": "There's some kind of ready-master you drop on the track, write a quick drum part, melody, and at the same time, there are no distortions, nothing.",
+      "original_text": "Есть какой-то готовый мастер, ты его закинул на трек, написал быстро драм-партию, мелодию, и при этом у тебя нет никаких искажений, ничего."
+    },
+    {
+      "start": 978.538,
+      "end": 984.522,
+      "speaker": "SPEAKER_00",
+      "text": "That way you just interact minimally so you can make a good mix without any distortions.",
+      "original_text": "То есть ты минимально взаимодействуешь над тем, чтобы сделать хороший микс."
+    },
+    {
+      "start": 984.582,
+      "end": 986.043,
+      "speaker": "SPEAKER_00",
+      "text": "Sounds like that.",
+      "original_text": "Наверное, вот так."
+    },
+    {
+      "start": 986.243,
+      "end": 986.984,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah.",
+      "original_text": "Да."
+    },
+    {
+      "start": 987.064,
+      "end": 989.986,
+      "speaker": "SPEAKER_01",
+      "text": "And you told me that at the very beginning you...",
+      "original_text": "И ты рассказывал, что в самом начале ты..."
+    },
+    {
+      "start": 991.242,
+      "end": 995.504,
+      "speaker": "SPEAKER_01",
+      "text": "By and large, I used samples, so I was making music out of them.",
+      "original_text": "По большей части пользовался сэмплами, то есть делал музыку из них."
+    },
+    {
+      "start": 995.544,
+      "end": 1001.786,
+      "speaker": "SPEAKER_01",
+      "text": "And how often do you use samples these days?",
+      "original_text": "А вот сейчас, насколько часто бывает, что ты используешь сэмплы?"
+    },
+    {
+      "start": 1002.566,
+      "end": 1009.949,
+      "speaker": "SPEAKER_01",
+      "text": "How often do you use samples in one track?",
+      "original_text": "Сколько бывает, что ты используешь в одной музыке, в одном треке?"
+    },
+    {
+      "start": 1010.349,
+      "end": 1021.818,
+      "speaker": "SPEAKER_00",
+      "text": "Well, when it comes to samples, especially loops, melodies, I can have some fun with those.",
+      "original_text": "Ну, в основном, если говорить о сэмплах, когда мы говорим о лупах, о мелодиях, то я могу там побаловаться в шутку."
+    },
+    {
+      "start": 1021.858,
+      "end": 1027.502,
+      "speaker": "SPEAKER_00",
+      "text": "Well, last time I did something like that was probably sampling a jammer from Geometry Dash.",
+      "original_text": "Ну, последний раз, что я делал, это, наверное, я сэмплил джампер из Geometry Dash."
+    },
+    {
+      "start": 1027.522,
+      "end": 1030.824,
+      "speaker": "SPEAKER_00",
+      "text": "And it was fun, it was funny.",
+      "original_text": "И мне понравилось, это было смешно."
+    },
+    {
+      "start": 1030.884,
+      "end": 1034.367,
+      "speaker": "SPEAKER_00",
+      "text": "The beat came out cool, they asked me to finish it.",
+      "original_text": "Бит прикольный получился, меня попросили добить."
+    },
+    {
+      "start": 1034.527,
+      "end": 1038.53,
+      "speaker": "SPEAKER_00",
+      "text": "I finished it, sent it off, and it's great.",
+      "original_text": "Я добил, отправил, и всё круто."
+    },
+    {
+      "start": 1038.59,
+      "end": 1046.217,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, I used to use it a lot because writing melodies and drums by myself was really tough.",
+      "original_text": "Раньше, да, я много использовал, потому что очень тяжело было писать мелодии самому, драмку самому."
+    },
+    {
+      "start": 1046.257,
+      "end": 1056.525,
+      "speaker": "SPEAKER_00",
+      "text": "So it was like that, but I guess maybe someone will start making music after our chat.",
+      "original_text": "То есть было так. Но это, в принципе, не знаю, может кто-то после нашего разговора захочет начать заниматься музыкой."
+    },
+    {
+      "start": 1056.605,
+      "end": 1058.887,
+      "speaker": "SPEAKER_00",
+      "text": "I'll give a tip that you could...",
+      "original_text": "Я дам совет, что можно..."
+    },
+    {
+      "start": 1059.686,
+      "end": 1064.934,
+      "speaker": "SPEAKER_00",
+      "text": "The best thing would be to use ready-made samples.",
+      "original_text": "То лучше всего использовать сэмплы готовые уже."
+    },
+    {
+      "start": 1064.956,
+      "end": 1071.183,
+      "speaker": "SPEAKER_00",
+      "text": "And pick a certain set of sounds that you like there.",
+      "original_text": "И выбрать какой-то такой определенный набор звуков, которые нравятся там."
+    },
+    {
+      "start": 1071.203,
+      "end": 1071.604,
+      "speaker": "SPEAKER_00",
+      "text": "Because",
+      "original_text": "Потому что"
+    },
+    {
+      "start": 1073.387,
+      "end": 1077.149,
+      "speaker": "SPEAKER_00",
+      "text": "On the first try, it's hard to come up with something interesting like that.",
+      "original_text": "На первых порах трудно что-то такое интересное придумать."
+    },
+    {
+      "start": 1077.209,
+      "end": 1081.992,
+      "speaker": "SPEAKER_00",
+      "text": "And I've already lost not just the conversation, but the question itself.",
+      "original_text": "И я уже потерял не разговор, а я уже потерял вопрос."
+    },
+    {
+      "start": 1082.012,
+      "end": 1082.613,
+      "speaker": "SPEAKER_01",
+      "text": "I forgot it.",
+      "original_text": "Я его забыл."
+    },
+    {
+      "start": 1082.793,
+      "end": 1085.514,
+      "speaker": "SPEAKER_00",
+      "text": "Well, I think I answered that.",
+      "original_text": "Ну вот я вроде ответил."
+    },
+    {
+      "start": 1085.555,
+      "end": 1087.896,
+      "speaker": "SPEAKER_00",
+      "text": "That's what I used, that jumping loop.",
+      "original_text": "Там то, что я использовал, вот этот джемпинг."
+    },
+    {
+      "start": 1087.956,
+      "end": 1089.597,
+      "speaker": "SPEAKER_00",
+      "text": "And, probably, that's all.",
+      "original_text": "И, наверное, все."
+    },
+    {
+      "start": 1089.657,
+      "end": 1090.998,
+      "speaker": "SPEAKER_00",
+      "text": "Sometimes.",
+      "original_text": "Временами."
+    },
+    {
+      "start": 1091.078,
+      "end": 1092.519,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah.",
+      "original_text": "Да."
+    },
+    {
+      "start": 1092.559,
+      "end": 1093.76,
+      "speaker": "SPEAKER_01",
+      "text": "So far so good.",
+      "original_text": "Как пойдет."
+    },
+    {
+      "start": 1093.78,
+      "end": 1102.125,
+      "speaker": "SPEAKER_01",
+      "text": "And now a bit more about reusing samples in the library and all that.",
+      "original_text": "А теперь побольше о переиспользовании, сохранении сэмплов в библиотеке и так далее."
+    },
+    {
+      "start": 1103.735,
+      "end": 1118.612,
+      "speaker": "SPEAKER_01",
+      "text": "Do you personally curate a playlist or folder in your library where you store samples you've used in your music, and wouldn't mind reusing them if you liked them?",
+      "original_text": "Ведешь ли ты лично в библиотеку плейлист или папку, куда сохраняешь сэмплы, которые ты использовал в музыке, и не против еще поиспользовать, потому что они тебе понравились?"
+    },
+    {
+      "start": 1119.548,
+      "end": 1123.57,
+      "speaker": "SPEAKER_00",
+      "text": "Well, I don't have a playlist like that, I don't keep any.",
+      "original_text": "Ну не, я прям такой пак не веду, у меня ни плейлиста, ничего нет."
+    },
+    {
+      "start": 1123.63,
+      "end": 1139.537,
+      "speaker": "SPEAKER_00",
+      "text": "If I really like a sample, I either just remember what I want to do with it or send it to someone else, so I share it.",
+      "original_text": "Если мне какой-то прям нравится очень сильно сэмпл, то я либо просто помню о нем, то что я хочу на него сделать, либо отправляю кому-то другому, то есть вот делюсь, то есть вот мне понравился вот этот сэмпл."
+    },
+    {
+      "start": 1140.297,
+      "end": 1147.141,
+      "speaker": "SPEAKER_00",
+      "text": "Let's, man, we'll make a video, and you send me the samples, and I'll finish them up.",
+      "original_text": "Давай, пацан, с тобой сделаем видосик, и ты мне зашлешь там, и я потом добью."
+    },
+    {
+      "start": 1147.182,
+      "end": 1148.903,
+      "speaker": "SPEAKER_00",
+      "text": "So, like that moment.",
+      "original_text": "То есть вот такой вот момент."
+    },
+    {
+      "start": 1148.943,
+      "end": 1168.895,
+      "speaker": "SPEAKER_00",
+      "text": "There's just a huge amount of different playlists where people, like on SoundCloud, there's this really cool playlist by Glossalia where he curates old, interesting samples, and I end up using them periodically.",
+      "original_text": "Есть просто огромное количество разных плейлистов, где люди вот, например, у Glossalia есть очень классный на SoundCloud отдельно плейлист, где он вот ведет, где он собирает сэмплы, такие старые, интересные прям, и я периодически ими пользуюсь."
+    },
+    {
+      "start": 1170.362,
+      "end": 1180.305,
+      "speaker": "SPEAKER_01",
+      "text": "Well, it's about having a good memory and being able to quickly find what you need.",
+      "original_text": "Ну, то есть ставка на память и на быстрый поиск, когда понадобится."
+    },
+    {
+      "start": 1180.383,
+      "end": 1183.705,
+      "speaker": "SPEAKER_00",
+      "text": "And of course, friends who just do it themselves.",
+      "original_text": "И на друзей то, что добьют сами."
+    },
+    {
+      "start": 1183.745,
+      "end": 1184.625,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, yeah.",
+      "original_text": "Да, да."
+    },
+    {
+      "start": 1184.707,
+      "end": 1190.589,
+      "speaker": "SPEAKER_01",
+      "text": "And you touched on sharing with empaths, that's what you guys do yourselves.",
+      "original_text": "И вот ты затронул тему, то, что ты делишься с эмплами."
+    },
+    {
+      "start": 1190.669,
+      "end": 1193.15,
+      "speaker": "SPEAKER_01",
+      "text": "How often do you share with emplis?",
+      "original_text": "Как часто ты делишься с эмплами?"
+    },
+    {
+      "start": 1194.108,
+      "end": 1204.701,
+      "speaker": "SPEAKER_01",
+      "text": "And do you share with emps via playlists for digging, or source files with other producers, or do you prefer to keep most of your found samples?",
+      "original_text": "И плейлистами для диггинга, или исходниками с другими продюсерами, или предпочитаешь держать по большей части найденные сэмплы."
+    },
+    {
+      "start": 1206.363,
+      "end": 1208.624,
+      "speaker": "SPEAKER_00",
+      "text": "Commercial crates?",
+      "original_text": "Коммерческий тайник?"
+    },
+    {
+      "start": 1208.744,
+      "end": 1214.908,
+      "speaker": "SPEAKER_00",
+      "text": "No, I don't mind sharing some samples I like with the community.",
+      "original_text": "Не, ну мне не жалко дать комьюнити какие-то сэмплы, которые мне нравятся."
+    },
+    {
+      "start": 1214.988,
+      "end": 1219.03,
+      "speaker": "SPEAKER_00",
+      "text": "And I sent my old drum kit to everyone in the community who wanted it.",
+      "original_text": "И drumkit я свой прошлый всем отправлял, кто хотел."
+    },
+    {
+      "start": 1219.11,
+      "end": 1226.835,
+      "speaker": "SPEAKER_00",
+      "text": "And often, if someone likes a project or something like that, if I still have files around, I can share them with the community.",
+      "original_text": "И зачастую, если кому-то нравится какой-то проект там или так далее, если у меня остались файлы, я могу"
+    },
+    {
+      "start": 1227.655,
+      "end": 1238.237,
+      "speaker": "SPEAKER_00",
+      "text": "send this project with samples and everything so that someone can study it and maybe learn something from it.",
+      "original_text": "отправить этот проект с сэмплами и со всем, чтобы человек вот изучил и примерно, может, чему-то научился в этом проекте или так далее."
+    },
+    {
+      "start": 1238.317,
+      "end": 1255.261,
+      "speaker": "SPEAKER_00",
+      "text": "Well, basically, I wouldn't mind sending a good sample or some work that gathered something nice there, if someone liked it, and then send it so they can learn something.",
+      "original_text": "Ну, то есть, и мне, в принципе, не жалко отправить какой-то сэмпл хороший, либо работу там, которая, может, ну, что-то собрала там, может, кому-то понравилось, и вот отправить, чтобы поучились чему-то."
+    },
+    {
+      "start": 1256.483,
+      "end": 1260.593,
+      "speaker": "SPEAKER_01",
+      "text": "Do you care about attribution in these situations?",
+      "original_text": "Для тебя важно в этих ситуациях указание авторства?"
+    },
+    {
+      "start": 1261.203,
+      "end": 1267.847,
+      "speaker": "SPEAKER_01",
+      "text": "Or you completely give them out to the public?",
+      "original_text": "Или ты отдаешь их полностью в общественное пользование?"
+    },
+    {
+      "start": 1267.928,
+      "end": 1274.892,
+      "speaker": "SPEAKER_00",
+      "text": "Well, when it comes to samples, I don't mind because I didn't work on the sample.",
+      "original_text": "Ну, если говорить про сэмплы, то мне не жалко, потому что я над сэмплом не работал."
+    },
+    {
+      "start": 1274.932,
+      "end": 1282.757,
+      "speaker": "SPEAKER_00",
+      "text": "It's more like... I just pitched the idea, so even if they didn't credit me, it's not a big deal.",
+      "original_text": "Это человек в основном... То есть я просто как идею предложил, и даже если меня не указали, то ничего такого страшного."
+    },
+    {
+      "start": 1282.797,
+      "end": 1289.562,
+      "speaker": "SPEAKER_00",
+      "text": "And if someone copies some specific work and doesn't credit it or link back, then what...",
+      "original_text": "А если человек копирует какую-то определенную работу и не указывает, не ссылается, то что..."
+    },
+    {
+      "start": 1290.122,
+      "end": 1293.384,
+      "speaker": "SPEAKER_00",
+      "text": "He basically just inspired it.",
+      "original_text": "Он там, грубо говоря, вдохновился."
+    },
+    {
+      "start": 1293.424,
+      "end": 1296.025,
+      "speaker": "SPEAKER_00",
+      "text": "Or there... or they stole one of my projects.",
+      "original_text": "Или там... или украли у меня какой-то проект."
+    },
+    {
+      "start": 1296.085,
+      "end": 1297.746,
+      "speaker": "SPEAKER_00",
+      "text": "Often like that happens.",
+      "original_text": "Зачастую такое бывает."
+    },
+    {
+      "start": 1297.806,
+      "end": 1304.09,
+      "speaker": "SPEAKER_00",
+      "text": "Well, just with tracks on SoundCloud, you know.",
+      "original_text": "Ну, просто с треками на саундклауде и все, да."
+    },
+    {
+      "start": 1304.27,
+      "end": 1309.793,
+      "speaker": "SPEAKER_00",
+      "text": "Because, yeah, let's not call them.",
+      "original_text": "Ибо, да, не будем их называть."
+    },
+    {
+      "start": 1309.933,
+      "end": 1317.297,
+      "speaker": "SPEAKER_01",
+      "text": "Well, ever had a found sample that you just loved so much it was like...",
+      "original_text": "Ну, допустим, бывало ли у тебя, что какой-то найденный сэмпл тебе настолько сильно нравился, что"
+    },
+    {
+      "start": 1320.527,
+      "end": 1322.187,
+      "speaker": "SPEAKER_01",
+      "text": "Oh, very much so.",
+      "original_text": "Очень-очень сильно нравился."
+    },
+    {
+      "start": 1324.044,
+      "end": 1326.085,
+      "speaker": "SPEAKER_00",
+      "text": "Well, it's hard to say.",
+      "original_text": "Ну, сложно сказать."
+    },
+    {
+      "start": 1326.145,
+      "end": 1336.928,
+      "speaker": "SPEAKER_00",
+      "text": "If it's really, really liked, I could just send this producer a note saying what I did with this sample and get some feedback.",
+      "original_text": "Если прям очень-очень сильно нравился, то могу написать просто этому продюсеру, что вот я там сделал на этот сэмпл, оцени."
+    },
+    {
+      "start": 1336.968,
+      "end": 1344.871,
+      "speaker": "SPEAKER_00",
+      "text": "I haven't had a situation where someone asked me for money for something or didn't like what I did with a sample.",
+      "original_text": "Пока не было такого, что человек либо попросил с меня денег каких-то, либо ему не понравилось что-то."
+    },
+    {
+      "start": 1344.931,
+      "end": 1347.812,
+      "speaker": "SPEAKER_00",
+      "text": "This is mostly positive feedback so far.",
+      "original_text": "Это в основном пока положительные отзывы."
+    },
+    {
+      "start": 1347.872,
+      "end": 1352.393,
+      "speaker": "SPEAKER_00",
+      "text": "But even if we consider the fact that something didn't impress someone,",
+      "original_text": "Но даже если рассматривать тот факт, что что-то не понравилось,"
+    },
+    {
+      "start": 1352.573,
+      "end": 1356.258,
+      "speaker": "SPEAKER_00",
+      "text": "but even if we consider that something didn't impress, okay, so we won't put this out.",
+      "original_text": "то, ну, окей, просто не будем выкладывать эту работу."
+    },
+    {
+      "start": 1356.298,
+      "end": 1363.687,
+      "speaker": "SPEAKER_00",
+      "text": "Well, even if we consider that something didn't work out, then, you know, okay, just don't put that out there.",
+      "original_text": "Она так будет дома в рамочке висеть чисто для меня."
+    },
+    {
+      "start": 1363.767,
+      "end": 1368.332,
+      "speaker": "SPEAKER_01",
+      "text": "Well, then, the biggest question now is...",
+      "original_text": "Ну, и сейчас самый, наверное, главный вопрос."
+    },
+    {
+      "start": 1368.412,
+      "end": 1370.975,
+      "speaker": "SPEAKER_01",
+      "text": "Is there anything in the search process?",
+      "original_text": "Есть ли что-то в процессе поиска"
+    },
+    {
+      "start": 1371.815,
+      "end": 1386.177,
+      "speaker": "SPEAKER_01",
+      "text": "Preservation of those samples in music, using them, and stuff I didn't ask about but really annoys me, takes up a lot of time and hinders me from writing music.",
+      "original_text": "сохранение, использование в музыке этих сэмплов, работы с ними, о чем я не спросил, но что тебя очень сильно раздражает, отнимает кучу времени или мешает писать музыку."
+    },
+    {
+      "start": 1387.71,
+      "end": 1397.056,
+      "speaker": "SPEAKER_00",
+      "text": "The process of searching, like what you did on Discord and YouTube first.",
+      "original_text": "Наверное, сам процесс вот этого поиска, то, что ты сначала поискал в Дискорде, поискал на Ютубе."
+    },
+    {
+      "start": 1397.096,
+      "end": 1405.702,
+      "speaker": "SPEAKER_00",
+      "text": "And when you're really at the end of your tether, you turn to Looperman and all these other sources.",
+      "original_text": "И вот когда уже полный процесс отчаяния, вот ты обращаешься к Луперману и всем остальным вот этим источникам."
+    },
+    {
+      "start": 1406.969,
+      "end": 1417.798,
+      "speaker": "SPEAKER_00",
+      "text": "It's still frustrating that you have to create an account and even when you do, they give you some kind of download limit.",
+      "original_text": "Еще раздражает то, что нужно регистрировать аккаунт, а даже когда ты регистрируешь аккаунт, тебе дают какой-то определенный лимит скачивания."
+    },
+    {
+      "start": 1417.858,
+      "end": 1419.64,
+      "speaker": "SPEAKER_00",
+      "text": "This also annoys me.",
+      "original_text": "Это тоже не нравится."
+    },
+    {
+      "start": 1420.024,
+      "end": 1424.349,
+      "speaker": "SPEAKER_00",
+      "text": "So you have to get some kind of subscription or something like that.",
+      "original_text": "То есть нужно брать какую-то подписку или так далее."
+    },
+    {
+      "start": 1424.789,
+      "end": 1431.796,
+      "speaker": "SPEAKER_00",
+      "text": "I agree, when there's some kind of ad, you watch it, the person earns something, and you get a sample.",
+      "original_text": "Я согласен, когда есть какая-то реклама, ты ее посмотрел, человек заработал, а ты получил сэмпл."
+    },
+    {
+      "start": 1431.995,
+      "end": 1433.437,
+      "speaker": "SPEAKER_00",
+      "text": "I guess, I think, that's cool.",
+      "original_text": "По-моему, мне кажется, это круто."
+    },
+    {
+      "start": 1433.457,
+      "end": 1437.022,
+      "speaker": "SPEAKER_00",
+      "text": "Either the velvet deal, as we've already talked about before.",
+      "original_text": "Либо бархат, как мы с тобой до этого уже обсуждали."
+    },
+    {
+      "start": 1438.638,
+      "end": 1441.72,
+      "speaker": "SPEAKER_00",
+      "text": "Here's something, I think, those moments really piss me off.",
+      "original_text": "Вот это, наверное, вот эти вот моменты очень сильно раздражают."
+    },
+    {
+      "start": 1441.76,
+      "end": 1458.929,
+      "speaker": "SPEAKER_00",
+      "text": "Or when it comes to samples, I wish people would either indicate they're giving it away for free commercial use, or ask for some money, or want a royalty percentage.",
+      "original_text": "Или когда нужно, хочется, чтобы когда был какой-то сэмпл, человек указывал, он в плане отдает его на бесплатное коммерческое использование, или он просит какие-то деньги за это, или он хочет какой-то процент от роялти."
+    },
+    {
+      "start": 1459.149,
+      "end": 1465.692,
+      "speaker": "SPEAKER_00",
+      "text": "So those seem to be the three main points that really piss me off when searching for a sample – either when someone wants to use it commercially for free, or asks for money, or wants a royalty share.",
+      "original_text": "То есть это, наверное, три таких основных пункта, которые очень сильно раздражают в поиске сэмпла."
+    },
+    {
+      "start": 1467.473,
+      "end": 1474.699,
+      "speaker": "SPEAKER_00",
+      "text": "And, probably, that's what annoys a lot when you download from places like Looperman or Splice, where",
+      "original_text": "И, наверное, то, что зачастую, когда ты скачиваешь с подобных, вот как «Луперман», там «Спайс»,"
+    },
+    {
+      "start": 1476.601,
+      "end": 1481.826,
+      "speaker": "SPEAKER_00",
+      "text": "They seem to be three main points that really irritate me in sample searching, and probably also the fact that often when you download from something like Looperman or Splice, they come at low quality, and that's what you lose in quality.",
+      "original_text": "они низкого качества скачиваются, и то есть теряешь в качестве."
+    },
+    {
+      "start": 1481.886,
+      "end": 1496.68,
+      "speaker": "SPEAKER_00",
+      "text": "It's easier if you just ask someone and they send it to you, maybe on Google Drive or any other archive, not sure if even Mega, and then you download it from there in higher quality.",
+      "original_text": "Проще, чтобы ты написал человеку, и вот он тебе отправил, там, не знаю, на Google Диск, либо на любой другой архив, не знаю, хоть на Мегу, и вот ты оттуда уже скачиваешь, и там уже в более высоком качестве."
+    },
+    {
+      "start": 1496.7,
+      "end": 1498.101,
+      "speaker": "SPEAKER_01",
+      "text": "For example, on High Label.",
+      "original_text": "Например, здесь на High Label."
+    },
+    {
+      "start": 1498.321,
+      "end": 1500.303,
+      "speaker": "SPEAKER_01",
+      "text": "Sure, here it is: Yeah, yeah, on High Label.",
+      "original_text": "Да, да, на High Label."
+    },
+    {
+      "start": 1500.303,
+      "end": 1509.568,
+      "speaker": "SPEAKER_01",
+      "text": "And what kind of requirements do you have for the quality of a sample so that I can use it in my music without worrying about it?",
+      "original_text": "А какие вообще требования к качеству сэмпла, чтобы ты мог его спокойно использовать в музыке?"
+    },
+    {
+      "start": 1509.568,
+      "end": 1527.995,
+      "speaker": "SPEAKER_00",
+      "text": "Well, it's important that there aren't any distortions in the sample so I don't have to spend time cutting those out, you know, all those kinds of sounds, and the volume balance is good, so it's...",
+      "original_text": "Ну, важно, чтобы не было каких-то искажений у этого сэмпла, чтобы я не тратил время на то, чтобы я вырезал эти искажения, звуки всякие такие, чтобы баланс громкости был хороший, то есть там..."
+    },
+    {
+      "start": 1528.918,
+      "end": 1533.399,
+      "speaker": "SPEAKER_00",
+      "text": "There are lots of technical aspects to make sure the loop sounds good.",
+      "original_text": "Много таких больше технических аспектов, чтобы лук был хороший."
+    },
+    {
+      "start": 1533.439,
+      "end": 1539.02,
+      "speaker": "SPEAKER_00",
+      "text": "But if this is my friend, I won't be mad at him.",
+      "original_text": "Но если это какой-то мой друг, я на него обижаться не буду."
+    },
+    {
+      "start": 1539.08,
+      "end": 1542.901,
+      "speaker": "SPEAKER_00",
+      "text": "I might just do it all myself in silence, waste my time.",
+      "original_text": "Я просто молча сделаю все это сам, потрачу свое время."
+    },
+    {
+      "start": 1542.921,
+      "end": 1546.182,
+      "speaker": "SPEAKER_00",
+      "text": "The main thing is that my friends are happy.",
+      "original_text": "Главное, чтобы друзья были довольны."
+    },
+    {
+      "start": 1546.202,
+      "end": 1549.603,
+      "speaker": "SPEAKER_00",
+      "text": "So it's hard to say much about quality, really.",
+      "original_text": "Поэтому про хороший сложно как-то сказать."
+    },
+    {
+      "start": 1549.643,
+      "end": 1552.624,
+      "speaker": "SPEAKER_00",
+      "text": "All the good stuff, basically, you can say are samples.",
+      "original_text": "Все хорошие, грубо говоря, можно сказать, сэмплы."
+    },
+    {
+      "start": 1552.644,
+      "end": 1557.185,
+      "speaker": "SPEAKER_00",
+      "text": "Just each has their own fan.",
+      "original_text": "Просто у каждого свой любитель."
+    },
+    {
+      "start": 1557.225,
+      "end": 1558.825,
+      "speaker": "SPEAKER_00",
+      "text": "It's like beer.",
+      "original_text": "Это как с пивом."
+    },
+    {
+      "start": 1559.726,
+      "end": 1562.248,
+      "speaker": "SPEAKER_00",
+      "text": "Each person has their own favorite beer.",
+      "original_text": "Каждый любит разное пиво."
+    },
+    {
+      "start": 1562.448,
+      "end": 1563.689,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, yeah, yeah.",
+      "original_text": "Да, да, да."
+    },
+    {
+      "start": 1563.769,
+      "end": 1565.591,
+      "speaker": "SPEAKER_01",
+      "text": "Know what you mean.",
+      "original_text": "Знаю."
+    },
+    {
+      "start": 1565.691,
+      "end": 1567.493,
+      "speaker": "SPEAKER_01",
+      "text": "Well then.",
+      "original_text": "Ну ладно."
+    },
+    {
+      "start": 1567.553,
+      "end": 1573.378,
+      "speaker": "SPEAKER_01",
+      "text": "Thank you very much for your participation.",
+      "original_text": "Спасибо большое за твое участие."
+    },
+    {
+      "start": 1573.458,
+      "end": 1580.324,
+      "speaker": "SPEAKER_00",
+      "text": "Yeah, thanks for having me participate as a guinea pig in your experiment.",
+      "original_text": "Да, тебе спасибо, что я поучаствовал лабораторной крысой в твоем эксперименте."
+    },
+    {
+      "start": 1581.353,
+      "end": 1582.374,
+      "speaker": "SPEAKER_00",
+      "text": "Thanks for inviting me.",
+      "original_text": "Спасибо, что позвал."
+    },
+    {
+      "start": 1582.414,
+      "end": 1586.976,
+      "speaker": "SPEAKER_00",
+      "text": "It was interesting to talk about what I do.",
+      "original_text": "Это было интересно рассказать о том, чем я занимаюсь."
+    },
+    {
+      "start": 1587.016,
+      "end": 1589.217,
+      "speaker": "SPEAKER_00",
+      "text": "That was just a few minutes at the beginning.",
+      "original_text": "Это было в начале, пару минут."
+    },
+    {
+      "start": 1589.257,
+      "end": 1592.239,
+      "speaker": "SPEAKER_00",
+      "text": "Next you asked some interesting questions.",
+      "original_text": "Дальше ты мне задавал вопросы интересные."
+    },
+    {
+      "start": 1592.279,
+      "end": 1596.662,
+      "speaker": "SPEAKER_00",
+      "text": "I hope your project works out and closes all these issues.",
+      "original_text": "Надеюсь, в твоем проекте получится закрыть эти все неудобства."
+    },
+    {
+      "start": 1596.742,
+      "end": 1599.823,
+      "speaker": "SPEAKER_00",
+      "text": "You'll become a millionaire.",
+      "original_text": "Ты станешь долларовым миллионером."
+    },
+    {
+      "start": 1599.864,
+      "end": 1603.946,
+      "speaker": "SPEAKER_00",
+      "text": "You'll have money, cars, women, and all that stuff.\"",
+      "original_text": "У тебя будут деньги, тачки, женщины и так далее."
+    },
+    {
+      "start": 1603.966,
+      "end": 1607.268,
+      "speaker": "SPEAKER_00",
+      "text": "We could, if we need to, cut that part where we mentioned money, cars, women, and so on.",
+      "original_text": "Мы можем, если что, это вырезать, что мы в конце сказали."
+    },
+    {
+      "start": 1607.308,
+      "end": 1608.889,
+      "speaker": "SPEAKER_00",
+      "text": "Or keep it.",
+      "original_text": "Либо оставить."
+    },
+    {
+      "start": 1609.209,
+      "end": 1609.709,
+      "speaker": "SPEAKER_01",
+      "text": "Leaving it.",
+      "original_text": "Оставляем."
+    },
+    {
+      "start": 1609.749,
+      "end": 1611.29,
+      "speaker": "SPEAKER_01",
+      "text": "Alright, already good like that.",
+      "original_text": "Нормально уже все как-то."
+    },
+    {
+      "start": 1611.488,
+      "end": 1613.349,
+      "speaker": "SPEAKER_00",
+      "text": "Thanks a lot, Lenya.",
+      "original_text": "Ну, тебе спасибо большое, Леня."
+    },
+    {
+      "start": 1613.409,
+      "end": 1615.81,
+      "speaker": "SPEAKER_00",
+      "text": "Best of luck with the other projects.",
+      "original_text": "Удачи тебе в остальных проектах."
+    },
+    {
+      "start": 1615.87,
+      "end": 1625.494,
+      "speaker": "SPEAKER_00",
+      "text": "Well, I don't know if you show this on screen, but imagine a huge hall. That's where I'm sending my regards to this huge hall.",
+      "original_text": "Ну, и я не знаю, если ты это будешь показывать на экране, там в большом будет огромный зал. Вот я этому огромному залу передаю привет."
+    },
+    {
+      "start": 1625.514,
+      "end": 1628.215,
+      "speaker": "SPEAKER_00",
+      "text": "Well, hello everyone.",
+      "original_text": "Ну, всем здравствуйте."
+    },
+    {
+      "start": 1628.255,
+      "end": 1629.496,
+      "speaker": "SPEAKER_00",
+      "text": "And now.",
+      "original_text": "И пока."
+    },
+    {
+      "start": 1629.596,
+      "end": 1630.536,
+      "speaker": "SPEAKER_01",
+      "text": "Yeah, yeah.",
+      "original_text": "Да, да."
+    },
+    {
+      "start": 1630.576,
+      "end": 1634.898,
+      "speaker": "SPEAKER_01",
+      "text": "Thanks again. We're wrapping up the shoots.",
+      "original_text": "Спасибо ещё раз. Завершаем съёмки."
+    }
+  ],
+  "source_language": "ru",
+  "language": "en"
+}

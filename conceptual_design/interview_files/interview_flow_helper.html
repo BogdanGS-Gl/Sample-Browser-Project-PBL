@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample Browser — Ассистент проведения интервью</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --card-hover: #283548;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-light: rgba(59, 130, 246, 0.15);
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-light: rgba(239, 68, 68, 0.15);
+      --warning: #f59e0b;
+      --warning-light: rgba(245, 158, 11, 0.15);
+      --purple: #8b5cf6;
+      --purple-light: rgba(139, 92, 246, 0.15);
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --card-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: rgba(37, 99, 235, 0.1);
+      --success: #059669;
+      --success-light: rgba(5, 150, 105, 0.1);
+      --danger: #dc2626;
+      --danger-light: rgba(220, 38, 38, 0.1);
+      --warning: #d97706;
+      --warning-light: rgba(217, 119, 6, 0.1);
+      --purple: #7c3aed;
+      --purple-light: rgba(124, 58, 237, 0.1);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Timer Widget */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 6px 12px;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-family: monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .timer-display.warn { color: var(--warning); }
+    .timer-display.danger { color: var(--danger); animation: pulse 1s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+      border-color: var(--text-dim);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-light);
+      border-color: var(--danger);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar / Setup Panel */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Condition Checkboxes */
+    .cond-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .cond-item:hover {
+      border-color: var(--primary);
+    }
+
+    .cond-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .cond-text {
+      font-size: 0.82rem;
+      color: var(--text-main);
+    }
+
+    .cond-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cond-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+
+    /* Filter Controls Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 10px 16px;
+      border-radius: var(--radius);
+    }
+
+    .toggle-group {
+      display: flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Question Cards List */
+    .questions-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .block-divider {
+      margin-top: 10px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .block-divider h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .block-divider .line {
+      flex: 1;
+      height: 1px;
+      background: var(--card-border);
+    }
+
+    /* Card Item */
+    .q-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .q-card.status-ask {
+      border-left: 5px solid var(--success);
+    }
+
+    .q-card.status-skip {
+      border-left: 5px solid var(--danger);
+      background: rgba(15, 23, 42, 0.4);
+      opacity: 0.5;
+    }
+
+    [data-theme="light"] .q-card.status-skip {
+      background: #f1f5f9;
+      opacity: 0.6;
+    }
+
+    .q-card.status-skip.hide-skipped {
+      display: none !important;
+    }
+
+    .q-card.status-cond {
+      border-left: 5px solid var(--warning);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-num-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Status Badges */
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-ask {
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .badge-skip {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+
+    .badge-cond {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+    }
+
+    .badge-hypo {
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid var(--purple);
+      cursor: pointer;
+    }
+
+    .badge-hypo:hover {
+      filter: brightness(1.2);
+    }
+
+    .skip-reason {
+      background: var(--danger-light);
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cond-rule {
+      background: var(--warning-light);
+      color: var(--warning);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    /* Question Script Text */
+    .q-script {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .q-script-sub {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding-left: 12px;
+      border-left: 2px solid var(--card-border);
+    }
+
+    /* In-Call Interactive Probes */
+    .interactive-probe {
+      background: var(--bg);
+      border: 1px dashed var(--card-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+
+    .probe-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .probe-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .probe-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .probe-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .probe-content {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--warning);
+      font-weight: 600;
+      display: none;
+    }
+
+    .probe-content.show {
+      display: block;
+    }
+
+    /* Notes Field */
+    .q-notes {
+      margin-top: 12px;
+    }
+
+    .notes-input {
+      width: 100%;
+      min-height: 52px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      padding: 8px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .notes-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .notes-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    /* Hypothesis Card Details (Collapsible) */
+    .hypo-details {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--purple);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.83rem;
+    }
+
+    .hypo-details.open {
+      display: block;
+    }
+
+    .hypo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .hypo-grid { grid-template-columns: 1fr; }
+    }
+
+    .hypo-signal-confirm {
+      color: var(--success);
+      background: var(--success-light);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .hypo-signal-refute {
+      color: var(--danger);
+      background: var(--danger-light);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    /* Modal for Export */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      height: 380px;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Quick status indicators */
+    .status-summary {
+      display: flex;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stat-pill {
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- Sticky Top Bar -->
+  <header>
+    <div class="brand">
+      <h1>Sample Browser</h1>
+      <span>Интервью-Ассистент</span>
+      <div class="toggle-group" style="margin-left: 10px;">
+        <button class="toggle-btn active" id="btnModeLive" onclick="setInterviewMode('live')">🎙️ Без анкеты (Live с нуля)</button>
+        <button class="toggle-btn" id="btnModeForm" onclick="setInterviewMode('form')">📝 По Google-форме</button>
+      </div>
+      <button class="btn" id="themeToggle" title="Переключить тему" onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <div class="header-controls">
+      <!-- Live Timer -->
+      <div class="timer-box">
+        <span style="font-size: 0.8rem; color: var(--text-muted);">Таймер:</span>
+        <div class="timer-display" id="timerDisplay">00:00</div>
+        <button class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()">Старт</button>
+        <button class="btn" onclick="resetTimer()">Сброс</button>
+      </div>
+
+      <button class="btn btn-primary" onclick="openExportModal()">
+        <span>📋</span> Экспорт в Markdown
+      </button>
+
+      <button class="btn btn-danger" onclick="confirmResetAll()" title="Очистить все ответы и заметки">
+        Сброс
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- LEFT SIDEBAR: RESPONDENT SETUP & FORM CONDITIONS -->
+    <aside class="sidebar">
+      <!-- Respondent Info Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span>Респондент</span>
+          <span style="font-size: 0.75rem; color: var(--success);">● Автосохранение</span>
+        </div>
+
+        <div class="form-group">
+          <label>Имя респондента / ник:</label>
+          <input type="text" id="respName" class="form-control" placeholder="напр. Alex / BeatMaker99" oninput="saveFormData()">
+        </div>
+
+        <div class="form-group">
+          <label>Контакты (TG / Discord / IG):</label>
+          <input type="text" id="respContact" class="form-control" placeholder="@username" oninput="saveFormData()">
+        </div>
+
+        <div class="form-group">
+          <label>Жанры и роль (из формы):</label>
+          <input type="text" id="respGenres" class="form-control" placeholder="Boom-bap, Lofi, биты на заказ" oninput="saveFormData()">
+        </div>
+      </div>
+
+      <!-- Google Forms Decision Rules Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <span>Ответы в Google Forms</span>
+          <span title="Чекбоксы автоматически переключают статус вопросов">⚙️ Развилки</span>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">
+          Отметьте пункты, которые респондент выбрал в анкете. Вопросы справа автоматически обновятся:
+        </p>
+
+        <!-- Condition 1: Digging type -->
+        <label class="cond-item" id="condItem_onlyKnown">
+          <input type="checkbox" id="cond_onlyKnown" onchange="evaluateConditions()">
+          <div>
+            <div class="cond-text"><strong>«Сэмплирую только любимые треки / CD / винил»</strong></div>
+            <div class="cond-hint">Если это <em>единственный</em> вариант в вопросе о начале поиска сэмплов</div>
+            <div class="cond-badge" style="background: var(--danger-light); color: var(--danger);">
+              ⛔ Пропускает Q5, 5a и 6
+            </div>
+          </div>
+        </label>
+
+        <!-- Condition 2: Search by keywords -->
+        <label class="cond-item" id="condItem_textSearch">
+          <input type="checkbox" id="cond_textSearch" checked onchange="evaluateConditions()">
+          <div>
+            <div class="cond-text"><strong>«Ввод ключевых слов в строку поиска»</strong></div>
+            <div class="cond-hint">Отмечен поиск текстом/названиями в приложении/на сайте</div>
+            <div class="cond-badge" style="background: var(--success-light); color: var(--success);">
+              🟢 Задавать Q7 (иначе пропуск)
+            </div>
+          </div>
+        </label>
+
+        <!-- Condition 3: Digital platforms used -->
+        <label class="cond-item" id="condItem_digitalPlatforms">
+          <input type="checkbox" id="cond_digitalPlatforms" checked onchange="evaluateConditions()">
+          <div>
+            <div class="cond-text"><strong>Использовал платформы помимо винила/CD</strong></div>
+            <div class="cond-hint">YouTube, Samplette, Splice, RYM, Tracklib за последние 6 месяцев</div>
+            <div class="cond-badge" style="background: var(--success-light); color: var(--success);">
+              🟢 Задавать Q7a (иначе пропуск)
+            </div>
+          </div>
+        </label>
+
+        <!-- Condition 4: Saves samples -->
+        <label class="cond-item" id="condItem_savesSamples">
+          <input type="checkbox" id="cond_savesSamples" checked onchange="evaluateConditions()">
+          <div>
+            <div class="cond-text"><strong>Сохраняет сэмплы / треки «на потом»</strong></div>
+            <div class="cond-hint">Плейлисты, онлайн-сэмплеры или личные папки на диске</div>
+            <div class="cond-badge" style="background: var(--success-light); color: var(--success);">
+              🟢 Задавать Блок 5 (Q9, 9a)
+            </div>
+          </div>
+        </label>
+
+        <!-- Condition 5: Saves whole songs -->
+        <label class="cond-item" id="condItem_savesWholeTracks">
+          <input type="checkbox" id="cond_savesWholeTracks" checked onchange="evaluateConditions()">
+          <div>
+            <div class="cond-text"><strong>Сохраняет полные треки (а не только лупы)</strong></div>
+            <div class="cond-hint">Отмечены плейлисты в форме или подтверждено в Q9</div>
+            <div class="cond-badge" style="background: var(--warning-light); color: var(--warning);">
+              🟡 Задавать Q9a (ч. 2 про таймкоды)
+            </div>
+          </div>
+        </label>
+
+        <!-- Condition 6: Saves online -->
+        <label class="cond-item" id="condItem_savesOnline">
+          <input type="checkbox" id="cond_savesOnline" checked onchange="evaluateConditions()">
+          <div>
+            <div class="cond-text"><strong>Сохраняет онлайн (YouTube, закладки)</strong></div>
+            <div class="cond-hint">Онлайн-плейлисты или веб-сэмплеры в анкете</div>
+            <div class="cond-badge" style="background: var(--warning-light); color: var(--warning);">
+              🟡 Задавать Q10a (ч. 1: открытый/приватный)
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Quick Hypotheses Cheat-Sheet -->
+      <div class="panel">
+        <div class="panel-header">
+          <span>Читшит гипотез (H1–H6)</span>
+        </div>
+        <div style="font-size: 0.78rem; display: flex; flex-direction: column; gap: 8px;">
+          <div><strong style="color: var(--primary);">H1 (Скраббинг):</strong> Потеря времени на ручную перемотку полных треков и поиск чистых изолятов (Q5, 5a, 6, 6a, 6b).</div>
+          <div><strong style="color: var(--primary);">H2 (Теги):</strong> Доверие к инструментам/BPM vs бесполезность абстрактных вайбов (Q7a, 8a).</div>
+          <div><strong style="color: var(--primary);">H3 (Библиотека):</strong> Забывание таймкодов и причин сохранения треков в плейлистах (Q9, 9a).</div>
+          <div><strong style="color: var(--primary);">H4 (Источники):</strong> Усталость от лупов Splice, диггинг на YouTube/виниле (Q4, 4a, 4b).</div>
+          <div><strong style="color: var(--primary);">H5 (Гейткипинг):</strong> Обмен в комьюнити vs сокрытие редких сэмплов (Q10, 10a, 10b).</div>
+          <div><strong style="color: var(--primary);">H6 (Berrypicking):</strong> Текстовый поиск не точен; поиск «от сэмпла к сэмплу» (Q5, 5a, 7, 8).</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN: QUESTIONS FLOW -->
+    <main>
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="status-summary">
+          <span>Вопросов к задаче: <strong id="statActiveCount" style="color: var(--success);">0</strong></span>
+          <span>•</span>
+          <span>Пропущено: <strong id="statSkipCount" style="color: var(--danger);">0</strong></span>
+        </div>
+
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="btnFilterAll" onclick="setFilter('all')">Все вопросы</button>
+          <button class="toggle-btn" id="btnFilterActive" onclick="setFilter('active')">Только активные</button>
+        </div>
+      </div>
+
+      <!-- Questions List -->
+      <div class="questions-flow" id="questionsContainer">
+
+        <!-- ================= BLOCK 0 (LIVE SCREENING) ================= -->
+        <div class="block-divider" id="block0_divider">
+          <h2>Блок 0: Экспресс-скрининг и контекст (вместо анкеты)</h2>
+          <div class="line"></div>
+        </div>
+
+        <div class="q-card status-ask" id="card_q0" data-qid="q0">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">0.1 — 0.3</span>
+              <span class="badge badge-ask">🟢 Задать в начале</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_scr')">🏷️ [Screening] Скрининг</span>
+            </div>
+          </div>
+          <div class="q-script">
+            • <strong>Q0.1 [Опыт и сетап]:</strong> «Расскажи в двух словах о себе: как давно пишешь музыку, в каких жанрах и на каком софте/железе (FL Studio, Ableton, Logic, MPC)?»
+          </div>
+          <div class="q-script" style="margin-top: 10px;">
+            • <strong>Q0.2 [Текущие проекты]:</strong> «Над чем работаешь сейчас (биты на заказ, альбом, синглы, треки для артистов или чисто для души)?»
+          </div>
+          <div class="q-script" style="margin-top: 10px;">
+            • <strong>Q0.3 [Скрининг сэмплирования]:</strong> «Когда делаешь трек, какую долю занимает сэмплирование чужих записей, а сколько пишешь с нуля синтами? Сколько сэмплов было в твоём последнем сэмплированном треке?»
+          </div>
+
+          <div class="interactive-probe" style="margin-top: 14px;">
+            <div class="probe-title">Критический результат скрининга:</div>
+            <div class="probe-actions">
+              <button class="probe-btn active" id="btn_scr_target" onclick="setScreeningResult('target')">🟢 Сэмплирует регулярно (Целевой)</button>
+              <button class="probe-btn" id="btn_scr_nontarget" onclick="setScreeningResult('non_target')">🛑 Вообще не сэмплирует (Нецелевой)</button>
+            </div>
+            <div class="probe-content" id="probe_scr_warning" style="color: var(--danger);">
+              ⚠️ Респондент вне целевой аудитории проекта (не использует сэмплирование). Завершите беседу вежливо или расспросите о музыке в общем.
+            </div>
+          </div>
+
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по Q0 (DAW, опыт, жанры, доля сэмплирования)..." oninput="saveNotes('q0', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- ================= BLOCK 1 ================= -->
+        <div class="block-divider">
+          <h2>Блок 1: Вводные вопросы (Контекст и опыт)</h2>
+          <div class="line"></div>
+        </div>
+
+        <!-- Q 1-2 -->
+        <div class="q-card status-ask" id="card_q1_2" data-qid="q1_2">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">1–2.</span>
+              <span class="badge badge-ask">🟢 Задать обязательно</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_bk')">🏷️ [BK] Контекст</span>
+            </div>
+          </div>
+          <div class="q-script">
+            «В анкете вы указали, что пишете <span id="dynGenre">[жанры]</span> и работаете над <span id="dynRole">[чем именно]</span>. Расскажите, над чем вы работаете в данный момент?»
+          </div>
+          <div class="q-script-sub">
+            💡 <em>Подсказка: формулировку можно адаптировать под живую беседу для установления дружеского контакта.</em>
+          </div>
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по ответу на Q1-2..." oninput="saveNotes('q1_2', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- Q 3 -->
+        <div class="q-card status-ask" id="card_q3" data-qid="q3">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">3.</span>
+              <span class="badge badge-ask">🟢 Задать обязательно</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_scr')">🏷️ [Screening] Скрининг</span>
+            </div>
+          </div>
+          <div class="q-script">
+            «Когда вы создаёте трек, насколько сильно вы полагаетесь на сэмплирование существующих записей по сравнению с написанием с нуля с помощью VST или синтов? Примерно сколько сэмплов вы использовали в своём последнем сэмплированном треке и почему выбрали именно их?»
+          </div>
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по ответу на Q3..." oninput="saveNotes('q3', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- ================= BLOCK 2 ================= -->
+        <div class="block-divider">
+          <h2>Блок 2: Источники сэмплов (H4)</h2>
+          <div class="line"></div>
+        </div>
+
+        <!-- Q 4 -->
+        <div class="q-card status-ask" id="card_q4" data-qid="q4">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">4.</span>
+              <span class="badge badge-ask">🟢 Задать обязательно</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_h4')">🏷️ [H4] YouTube vs Splice</span>
+            </div>
+          </div>
+          <div class="q-script">
+            «Исходя из вашего опыта, что вы предпочитаете: брать готовые сэмплы из библиотек (вроде Splice, Tracklib или Looperman) или сэмплировать напрямую из оригинальных полных треков (YouTube, Samplette, винил)?»
+          </div>
+
+          <!-- Sub 4a -->
+          <div style="margin-top: 14px; padding-left: 8px;">
+            <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
+              • 4a. «Что заставляет вас выбирать одно вместо другого?»
+            </div>
+            <!-- In-call probe trigger -->
+            <div class="interactive-probe">
+              <div class="probe-title">Если респондент затрудняется с ответом:</div>
+              <div class="probe-actions">
+                <button class="probe-btn" onclick="toggleProbeHelp('probe_4a_help')">💡 Зачитать варианты подсказок</button>
+              </div>
+              <div class="probe-content" id="probe_4a_help">
+                Зачитайте: «Это вопрос удобства, стоимости, уникальности звучания (или усталости от заезженных чужих лупов) или чего-то ещё?»
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub 4b -->
+          <div style="margin-top: 10px; padding-left: 8px;">
+            <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
+              • 4b. «Какие бесплатные или платные сервисы вы чаще всего используете для поиска сэмплов? Были ли когда-либо проблемы с лицензированием сэмплов или авторскими правами, или это никак не влияет на ваши релизы?»
+            </div>
+          </div>
+
+          <!-- Hypo H4 details popup -->
+          <div class="hypo-details" id="hypo_h4">
+            <strong>Гипотеза H4:</strong> Независимые продюсеры диггят в открытых каталогах (YouTube) ради уникальности и устали от Splice; копирайт не мешает творчеству.
+            <div class="hypo-grid">
+              <div class="hypo-signal-confirm"><strong>✅ Доказано:</strong> Сэмплирует с YouTube/винила, паки Splice считает банальными/одинаковыми, страх копирайта отсутствует.</div>
+              <div class="hypo-signal-refute"><strong>❌ Опровергнуто:</strong> Берет только Splice/Tracklib из-за юридического страха, полные треки не трогает.</div>
+            </div>
+          </div>
+
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по Q4, 4a, 4b..." oninput="saveNotes('q4', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- Critical Bridge Checkpoint -->
+        <div class="interactive-probe" style="background: rgba(180, 83, 9, 0.15); border: 2px solid var(--warning); border-radius: 10px; padding: 14px; margin: 16px 0;">
+          <div style="font-weight: 800; font-size: 0.95rem; color: var(--warning); margin-bottom: 6px;">
+            🔀 КРИТИЧЕСКИЙ ЧЕКПОИНТ: Как продюсер начинает поиск сэмплов?
+          </div>
+          <div style="font-size: 0.95rem; font-weight: 600; color: var(--text-main); margin-bottom: 10px; line-height: 1.4;">
+            Задайте вопрос-мост: «А как ты обычно находишь песни для сэмплов: ищешь целенаправленно в интернете (на YouTube, спецсайтах) или сэмплируешь только то, что уже знаешь, любишь или что есть на виниле/дисках?»
+          </div>
+          <div class="probe-actions">
+            <button class="probe-btn active" id="btn_bridge_internet" onclick="setDiggingMethod('internet')">🌐 Диггит в интернете / YouTube (Задать Q5, 5a, 6)</button>
+            <button class="probe-btn" id="btn_bridge_known" onclick="setDiggingMethod('known')">💿 Только знакомые / винил (Пропустить Q5, 5a, 6)</button>
+          </div>
+        </div>
+
+        <!-- ================= BLOCK 3 ================= -->
+        <div class="block-divider">
+          <h2>Блок 3: Поиск фрагментов внутри треков (H1)</h2>
+          <div class="line"></div>
+        </div>
+
+        <!-- Q 5 & 5a -->
+        <div class="q-card" id="card_q5" data-qid="q5">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">5, 5a.</span>
+              <span class="badge" id="badge_q5">🟢 Задать</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_h1')">🏷️ [H1, H6] Скраббинг</span>
+            </div>
+          </div>
+
+          <div class="skip-reason" id="skip_q5_box" style="display: none;">
+            ⛔ ПРОПУСТИТЬ: респондент отметил только вариант «Я сэмплирую только те песни, которые уже знаю и люблю (или имею на CD/виниле)».
+          </div>
+
+          <div class="q-script">
+            «Вспомните последний конкретный случай, когда вы искали сэмпл внутри полных треков в интернете. Какой именно звук или музыкальный фрагмент вы искали, и сколько времени ушло на поиск, прежде чем вы почувствовали, что потратили достаточно времени?»
+          </div>
+          <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem; margin-top: 10px;">
+            • 5a. «Примерно сколько треков вам пришлось прокликать и послушать, прежде чем вы нашли тот, который реально использовали?»
+          </div>
+
+          <!-- Hypo H1 details popup -->
+          <div class="hypo-details" id="hypo_h1">
+            <strong>Гипотеза H1:</strong> Ручная перемотка (скраббинг) таймлайна в поисках незагрязненных партий вызывает усталость ушей и заставляет бросать перспективные песни.
+            <div class="hypo-grid">
+              <div class="hypo-signal-confirm"><strong>✅ Доказано:</strong> Прокликивает десятки треков, тратит часы, раздражается от наложения вокала/ударных на классную мелодию.</div>
+              <div class="hypo-signal-refute"><strong>❌ Опровергнуто:</strong> Находит фрагмент за пару кликов, скраббинг не напрягает вовсе.</div>
+            </div>
+          </div>
+
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по Q5 и 5a (время поиска, количество прослушанных треков)..." oninput="saveNotes('q5', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- Q 6 -->
+        <div class="q-card" id="card_q6" data-qid="q6">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">6.</span>
+              <span class="badge" id="badge_q6">🟢 Задать</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_h1')">🏷️ [H1] Метод перемотки</span>
+            </div>
+          </div>
+
+          <div class="skip-reason" id="skip_q6_box" style="display: none;">
+            ⛔ ПРОПУСТИТЬ: в анкете отмечено только «Сэмплирую только знакомые треки». (Внимание: 6a и 6b ниже задаются ВСЕГДА!)
+          </div>
+
+          <div class="q-script">
+            «Когда вы открываете незнакомый трек на YouTube или Samplette, как именно вы его прослушиваете/сканируете, чтобы найти подходящую для сэмпла часть? Слушаете ли всю песню целиком, перескакиваете по разным местам или у вас свой метод?»
+          </div>
+
+          <!-- Sub 6a (Always asked) -->
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--card-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <span style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
+                • 6a. «Бывало ли недавно такое, что песня вам очень понравилась, но внутри так и не нашлось фрагмента, пригодного для сэмплирования?»
+              </span>
+              <span class="badge badge-ask" style="font-size: 0.65rem;">Задавать всегда</span>
+            </div>
+
+            <!-- In-call branch for 6a -->
+            <div class="interactive-probe">
+              <div class="probe-title">Ответ респондента на 6a:</div>
+              <div class="probe-actions">
+                <button class="probe-btn" id="btn_6a_yes" onclick="setLiveBranch('6a', 'yes')">Да, бывало</button>
+                <button class="probe-btn" id="btn_6a_no" onclick="setLiveBranch('6a', 'no')">Нет, всё подошло</button>
+              </div>
+              <div class="probe-content" id="probe_6a_content">
+                🎯 <strong>Уточните:</strong> «Что именно испортило этот фрагмент (например: поверх играл вокал или барабаны, неподходящий темп/размер, грязный микс)?»
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub 6b (Always asked) -->
+          <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--card-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <span style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
+                • 6b. «Вы целенаправленно ищете в треке изолированные места, где играет только один инструмент (интро, брейк, соло), или прогоняете весь трек через AI-разделение на стемы (stem separation)? Почему выбираете один вариант вместо другого?»
+              </span>
+              <span class="badge badge-ask" style="font-size: 0.65rem;">Задавать всегда</span>
+            </div>
+          </div>
+
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по Q6, 6a (что испортило сэмпл), 6b (изоляты vs AI стемы)..." oninput="saveNotes('q6', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- ================= BLOCK 4 ================= -->
+        <div class="block-divider">
+          <h2>Блок 4: Описание звуков и тегирование (H6, H2)</h2>
+          <div class="line"></div>
+        </div>
+
+        <!-- Q 7 -->
+        <div class="q-card" id="card_q7" data-qid="q7">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">7.</span>
+              <span class="badge" id="badge_q7">🟢 Задать</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_h6')">🏷️ [H6] Текстовый поиск</span>
+            </div>
+          </div>
+
+          <div class="cond-rule" id="rule_q7_box">
+            📋 Задавать ТОЛЬКО если в анкете отмечен «Ввод ключевых слов/названий в поисковую строку».
+          </div>
+          <div class="skip-reason" id="skip_q7_box" style="display: none;">
+            ⛔ ПРОПУСТИТЬ: респондент не отмечал текстовый поиск в анкете.
+          </div>
+
+          <div class="q-script">
+            «Какой последний звук или сэмпл вы искали с помощью текстовых ключевых слов или фильтров по категориям, и как вы его описали? Как часто вам удаётся найти хороший сэмпл с одного поискового запроса?»
+          </div>
+
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по Q7 (текстовый запрос, успешность с 1 раза)..." oninput="saveNotes('q7', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- Q 7a -->
+        <div class="q-card" id="card_q7a" data-qid="q7a">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">7a.</span>
+              <span class="badge" id="badge_q7a">🟢 Задать</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_h2')">🏷️ [H2] Доверие к тегам</span>
+            </div>
+          </div>
+
+          <div class="cond-rule" id="rule_q7a_box">
+            📋 Задавать ТОЛЬКО если респондент указал любые платформы помимо винила/CD.
+          </div>
+          <div class="skip-reason" id="skip_q7a_box" style="display: none;">
+            ⛔ ПРОПУСТИТЬ: респондент использует исключительно винил/CD.
+          </div>
+
+          <div class="q-script">
+            «Когда вы ищете на платформах с тегами или фильтрами (вроде Splice, Tracklib, Samplette или RYM), на какие категории вы больше всего полагаетесь (например: инструменты, BPM, части трека), а какие теги вы избегаете или находите непонятными (например: абстрактные слова о настроении или текстуре)?»
+          </div>
+
+          <!-- Hypo H2 details popup -->
+          <div class="hypo-details" id="hypo_h2">
+            <strong>Гипотеза H2:</strong> Продюсеры доверяют объективным параметрам (Rhodes, drum break, BPM, solo) и не доверяют абстрактным mood-тегам (chill, dark, vintage).
+            <div class="hypo-grid">
+              <div class="hypo-signal-confirm"><strong>✅ Доказано:</strong> Фильтрует по инструментам/секциях, теги вайба называет мусором/обманом.</div>
+              <div class="hypo-signal-refute"><strong>❌ Опровергнуто:</strong> Ищет по слову "грустный", объективные параметры безразличны.</div>
+            </div>
+          </div>
+
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по Q7a (каким тегам доверяет, какие игнорирует)..." oninput="saveNotes('q7a', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- Q 8 & 8a -->
+        <div class="q-card status-ask" id="card_q8" data-qid="q8">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">8, 8a.</span>
+              <span class="badge badge-ask">🟢 Задать обязательно</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_berry')">🏷️ [H6, H2] Berrypicking</span>
+            </div>
+          </div>
+
+          <div class="q-script">
+            «Приходилось ли вам использовать больше одного сэмпла в одном треке?»
+          </div>
+
+          <!-- In-call branch for Q8 -->
+          <div class="interactive-probe">
+            <div class="probe-title">Если респондент ответил «Да»:</div>
+            <div class="probe-actions">
+              <button class="probe-btn" id="btn_q8_yes" onclick="setLiveBranch('q8', 'yes')">Да, использовал >1 сэмпла</button>
+              <button class="probe-btn" id="btn_q8_no" onclick="setLiveBranch('q8', 'no')">Нет, всегда один</button>
+            </div>
+            <div class="probe-content" id="probe_q8_content">
+              🎯 <strong>Задайте вопрос:</strong> «Вспомните последний раз, когда вам понадобился второй сэмпл в дополнение к уже имеющемуся. Как вы его искали? Помогло ли что-то в первом сэмпле определить, как или где искать второй?»
+            </div>
+          </div>
+
+          <!-- Sub 8a -->
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--card-border);">
+            <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
+              • 8a. «Выбирали ли вы когда-нибудь сэмпл или песню чисто из-за категории, в которой она находилась: настроение, жанр или инструмент?»
+            </div>
+            <!-- In-call branch for 8a -->
+            <div class="interactive-probe">
+              <div class="probe-title">Если ответил «Да»:</div>
+              <div class="probe-actions">
+                <button class="probe-btn" id="btn_8a_yes" onclick="setLiveBranch('8a', 'yes')">Да, выбирал по категории</button>
+                <button class="probe-btn" id="btn_8a_no" onclick="setLiveBranch('8a', 'no')">Нет</button>
+              </div>
+              <div class="probe-content" id="probe_8a_content">
+                🎯 <strong>Уточните:</strong> «Оправдались ли ваши ожидания, когда вы её послушали, или реальное звучание оказалось совершенно другим?»
+              </div>
+            </div>
+          </div>
+
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по Q8 (ассоциативный поиск) и Q8a (оправдались ли ожидания)..." oninput="saveNotes('q8', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- ================= BLOCK 5 ================= -->
+        <div class="block-divider">
+          <h2>Блок 5: Сохранение сэмплов (H3)</h2>
+          <div class="line"></div>
+        </div>
+
+        <!-- Q 9 & 9a -->
+        <div class="q-card" id="card_q9" data-qid="q9">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">9, 9a.</span>
+              <span class="badge" id="badge_q9">🟢 Задать</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_h3')">🏷️ [H3] Таймкоды и организация</span>
+            </div>
+          </div>
+
+          <div class="cond-rule" id="rule_q9_box">
+            📋 Задавать ТОЛЬКО если в анкете отмечены плейлисты, онлайн-сэмплеры или личные папки на диске.
+          </div>
+          <div class="skip-reason" id="skip_q9_box" style="display: none;">
+            ⛔ ПРОПУСТИТЬ: респондент вообще не сохраняет сэмплы/песни на потом.
+          </div>
+
+          <div class="q-script">
+            «Ведёте ли вы личную библиотеку, плейлист или папку, куда сохраняете найденные песни или сэмплы для будущих проектов? Вы храните их локально на жёстком диске или онлайн (например: плейлисты на YouTube, закладки в браузере, сайты вроде chop-stop / sampledigging)? Почему именно там?»
+          </div>
+
+          <!-- Sub 9a Part 1 -->
+          <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--card-border);">
+            <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
+              • 9a. «Как вы организуете сохранённый материал? Какие категории или систему используете?»
+            </div>
+
+            <!-- Sub 9a Part 2 (Conditional: whole tracks) -->
+            <div class="interactive-probe" id="probe_9a_wholeTracks_box">
+              <div class="probe-title">Если сохраняет треки целиком (плейлисты в анкете или по Q9):</div>
+              <div style="font-size: 0.92rem; color: var(--text-main); margin-top: 4px;">
+                🎯 <strong>Спросите обязательно:</strong> «Если вы сохранили трек специально ради сэмпла, удавалось ли вам позже вспомнить, какую именно часть вы хотели взять и почему сохранили этот трек? Как вы её находили?»
+              </div>
+            </div>
+
+            <!-- In-call branch: Never go back -->
+            <div class="interactive-probe">
+              <div class="probe-title">Если признаётся, что никогда не возвращается к отложенному:</div>
+              <div class="probe-actions">
+                <button class="probe-btn" id="btn_9a_never_yes" onclick="setLiveBranch('9a_never', 'yes')">Да, не возвращаюсь к сохранённому</button>
+                <button class="probe-btn" id="btn_9a_never_no" onclick="setLiveBranch('9a_never', 'no')">Возвращаюсь регулярно</button>
+              </div>
+              <div class="probe-content" id="probe_9a_never_content">
+                🎯 <strong>Спросите причину:</strong> «Что останавливает вас от возвращения к сохранённым трекам?» (Слишком много хаоса? Забыли секунды?)
+              </div>
+            </div>
+          </div>
+
+          <!-- Hypo H3 details popup -->
+          <div class="hypo-details" id="hypo_h3">
+            <strong>Гипотеза H3:</strong> Продюсеры теряют контекст сохраненных песен и забывают точные таймкоды; персональный воркспейс с закладками решает проблему.
+            <div class="hypo-grid">
+              <div class="hypo-signal-confirm"><strong>✅ Доказано:</strong> Ссылки в Telegram/заметках забываются, точные секунды теряются, треки лежат мертвым грузом.</div>
+              <div class="hypo-signal-refute"><strong>❌ Опровергнуто:</strong> Все помнит наизусть или сразу режет в проект, таймкоды не теряет.</div>
+            </div>
+          </div>
+
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по Q9 и 9a (как хранит, помнит ли секунды, возвращается ли)..." oninput="saveNotes('q9', this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- ================= BLOCK 6 ================= -->
+        <div class="block-divider">
+          <h2>Блок 6: Обмен находками и «Гейткипинг» (H5)</h2>
+          <div class="line"></div>
+        </div>
+
+        <!-- Q 10 -->
+        <div class="q-card status-ask" id="card_q10" data-qid="q10">
+          <div class="card-top">
+            <div class="q-num-title">
+              <span class="q-num">10.</span>
+              <span class="badge badge-ask">🟢 Задать обязательно</span>
+              <span class="badge badge-hypo" onclick="toggleHypoDetails('hypo_h5')">🏷️ [H5] Шеринг vs Гейткипинг</span>
+            </div>
+          </div>
+
+          <div class="q-script">
+            «Делились ли вы когда-нибудь своими сэмплами, плейлистами для диггинга или исходными треками с другими продюсерами, или предпочитаете держать найденные источники в секрете?»
+          </div>
+
+          <!-- Sub 10a Part 1: Online saving -->
+          <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--card-border);">
+            <div class="interactive-probe" id="probe_10a_online_box">
+              <div class="probe-title">Если сохраняет онлайн (плейлисты YouTube / веб-сэмплеры):</div>
+              <div style="font-size: 0.92rem; color: var(--text-main);">
+                🎯 «Если вы сохраняете сэмплы онлайн (например, в плейлисте на YouTube), этот плейлист открытый или приватный? Почему?»
+              </div>
+            </div>
+
+            <!-- In-call probe: Shared sample credit -->
+            <div class="interactive-probe">
+              <div class="probe-title">Если вопрос 10 не дал ответа: делился ли с кем-то сэмплом?</div>
+              <div class="probe-actions">
+                <button class="probe-btn" id="btn_10_shared_yes" onclick="setLiveBranch('10_shared', 'yes')">Да, делился сэмплом</button>
+                <button class="probe-btn" id="btn_10_shared_no" onclick="setLiveBranch('10_shared', 'no')">Никогда не делился</button>
+              </div>
+              <div class="probe-content" id="probe_10_shared_content">
+                🎯 <strong>Спросите про признание авторства находки:</strong> «Было ли для вас важно, чтобы вас указали как человека, нашедшего этот сэмпл (кредит за находку), или вы об этом даже не думали?»
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub 10b: Gatekeeping probe -->
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--card-border);">
+            <div style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">
+              • 10b. (Вопрос о гейткипинге / секретности)
+            </div>
+            <div class="q-script" style="font-size: 0.95rem; margin-top: 4px;">
+              «Бывало ли так, что вы находили крутой, редкий сэмпл и намеренно скрывали название трека до тех пор, пока полностью не закончите свой бит/трек — чтобы никто другой не успел зафлипать его первым и сохранить оригинальность?»
+            </div>
+
+            <!-- In-call branch for Gatekeeping -->
+            <div class="interactive-probe">
+              <div class="probe-title">Фиксация сигнала по гейткипингу:</div>
+              <div class="probe-actions">
+                <button class="probe-btn" id="btn_gate_yes" onclick="setLiveBranch('gate', 'yes')">🛡️ Прячет сэмплы (Гейткипер)</button>
+                <button class="probe-btn" id="btn_gate_no" onclick="setLiveBranch('gate', 'no')">🤝 Делится открыто (Комьюнити)</button>
+              </div>
+              <div class="probe-content" id="probe_gate_content">
+                💡 <em>При высоком проценте гейткипинга проект реализует мягкий пивот на приватный воркспейс.</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hypo H5 details popup -->
+          <div class="hypo-details" id="hypo_h5">
+            <strong>Гипотеза H5:</strong> Проверка баланса открытого комьюнити-каталога vs приватного личного пространства для диггинга.
+            <div class="hypo-grid">
+              <div class="hypo-signal-confirm"><strong>✅ За комьюнити:</strong> Делится открыто, не боится чужих ушей, ценит обмен опытом.</div>
+              <div class="hypo-signal-refute"><strong>🛡️ Гейткипинг (Пивот):</strong> Прячет редкие сэмплы, плейлисты строго приватные, боится, что трек "зафлипают" раньше него.</div>
+            </div>
+          </div>
+
+          <div class="q-notes">
+            <textarea class="notes-input" placeholder="Заметки по Q10, 10a, 10b (шеринг, приватность плейлистов, сокрытие треков)..." oninput="saveNotes('q10', this.value)"></textarea>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- EXPORT MODAL -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📋 Экспорт конспекта интервью (Markdown)</h3>
+        <button class="btn" onclick="closeExportModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;">
+          Текст сформирован с учётом активных/пропущенных вопросов, ваших заметок и сигналов по гипотезам:
+        </p>
+        <textarea class="modal-textarea" id="exportText" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeExportModal()">Закрыть</button>
+        <button class="btn btn-primary" onclick="copyExportText()">Скопировать в буфер</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State management
+    const state = {
+      theme: 'dark',
+      mode: 'live', // 'live' (без анкеты) or 'form' (по анкете)
+      filter: 'all', // 'all' or 'active'
+      timerRunning: false,
+      timerSeconds: 0,
+      timerInterval: null,
+      screeningResult: 'target',
+      conditions: {
+        onlyKnown: false,
+        textSearch: true,
+        digitalPlatforms: true,
+        savesSamples: true,
+        savesWholeTracks: true,
+        savesOnline: true
+      },
+      respondent: {
+        name: '',
+        contact: '',
+        genres: ''
+      },
+      liveBranches: {},
+      notes: {}
+    };
+
+    // Initialize from localStorage
+    function init() {
+      const saved = localStorage.getItem('sb_interview_state');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          Object.assign(state, parsed);
+          // Restore form fields
+          document.getElementById('respName').value = state.respondent.name || '';
+          document.getElementById('respContact').value = state.respondent.contact || '';
+          document.getElementById('respGenres').value = state.respondent.genres || '';
+          // Restore checkboxes
+          document.getElementById('cond_onlyKnown').checked = state.conditions.onlyKnown;
+          document.getElementById('cond_textSearch').checked = state.conditions.textSearch;
+          document.getElementById('cond_digitalPlatforms').checked = state.conditions.digitalPlatforms;
+          document.getElementById('cond_savesSamples').checked = state.conditions.savesSamples;
+          document.getElementById('cond_savesWholeTracks').checked = state.conditions.savesWholeTracks;
+          document.getElementById('cond_savesOnline').checked = state.conditions.savesOnline;
+          // Restore notes
+          for (const [qid, text] of Object.entries(state.notes || {})) {
+            const card = document.querySelector(`.q-card[data-qid="${qid}"]`);
+            if (card) {
+              const ta = card.querySelector('.notes-input');
+              if (ta) ta.value = text;
+            }
+          }
+        } catch (e) {
+          console.error('Error loading saved state', e);
+        }
+      }
+      applyTheme();
+      updateRespondentCues();
+      evaluateConditions();
+      restoreLiveBranches();
+      updateTimerDisplay();
+      setInterviewMode(state.mode || 'live');
+    }
+
+    function setInterviewMode(mode) {
+      state.mode = mode;
+      document.getElementById('btnModeLive').classList.toggle('active', mode === 'live');
+      document.getElementById('btnModeForm').classList.toggle('active', mode === 'form');
+      const b0 = document.getElementById('card_q0');
+      const b0div = document.getElementById('block0_divider');
+      if (b0 && b0div) {
+        b0.style.display = mode === 'live' ? 'block' : 'none';
+        b0div.style.display = mode === 'live' ? 'flex' : 'none';
+      }
+      saveState();
+    }
+
+    function setScreeningResult(res) {
+      state.screeningResult = res;
+      document.getElementById('btn_scr_target').classList.toggle('active', res === 'target');
+      document.getElementById('btn_scr_nontarget').classList.toggle('active', res === 'non_target');
+      const w = document.getElementById('probe_scr_warning');
+      if (w) w.style.display = res === 'non_target' ? 'block' : 'none';
+      saveState();
+    }
+
+    function setDiggingMethod(method) {
+      const isKnownOnly = (method === 'known');
+      document.getElementById('cond_onlyKnown').checked = isKnownOnly;
+      document.getElementById('btn_bridge_internet').classList.toggle('active', !isKnownOnly);
+      document.getElementById('btn_bridge_known').classList.toggle('active', isKnownOnly);
+      evaluateConditions();
+    }
+
+    function saveState() {
+      localStorage.setItem('sb_interview_state', JSON.stringify({
+        conditions: state.conditions,
+        respondent: state.respondent,
+        liveBranches: state.liveBranches,
+        notes: state.notes,
+        timerSeconds: state.timerSeconds
+      }));
+    }
+
+    function saveFormData() {
+      state.respondent.name = document.getElementById('respName').value;
+      state.respondent.contact = document.getElementById('respContact').value;
+      state.respondent.genres = document.getElementById('respGenres').value;
+      updateRespondentCues();
+      saveState();
+    }
+
+    function updateRespondentCues() {
+      const g = state.respondent.genres.trim();
+      document.getElementById('dynGenre').innerText = g ? g : '[жанры из анкеты]';
+      document.getElementById('dynRole').innerText = state.respondent.name ? state.respondent.name : '[проекты]';
+    }
+
+    function saveNotes(qid, text) {
+      state.notes[qid] = text;
+      saveState();
+    }
+
+    // Evaluate Google Form conditions and update Question cards
+    function evaluateConditions() {
+      state.conditions.onlyKnown = document.getElementById('cond_onlyKnown').checked;
+      state.conditions.textSearch = document.getElementById('cond_textSearch').checked;
+      state.conditions.digitalPlatforms = document.getElementById('cond_digitalPlatforms').checked;
+      state.conditions.savesSamples = document.getElementById('cond_savesSamples').checked;
+      state.conditions.savesWholeTracks = document.getElementById('cond_savesWholeTracks').checked;
+      state.conditions.savesOnline = document.getElementById('cond_savesOnline').checked;
+
+      // Rule A: Only known songs ticked -> skip Q5, 5a, 6
+      const skipKnown = state.conditions.onlyKnown;
+      setCardStatus('card_q5', skipKnown ? 'skip' : 'ask', skipKnown ? '⛔ ПРОПУСТИТЬ' : '🟢 ЗАДАТЬ', 'skip_q5_box');
+      setCardStatus('card_q6', skipKnown ? 'skip' : 'ask', skipKnown ? '⛔ ПРОПУСТИТЬ (ч. 1)' : '🟢 ЗАДАТЬ', 'skip_q6_box');
+
+      // Rule B: Text search
+      const askQ7 = state.conditions.textSearch;
+      setCardStatus('card_q7', askQ7 ? 'ask' : 'skip', askQ7 ? '🟢 ЗАДАТЬ' : '⛔ ПРОПУСТИТЬ', 'skip_q7_box', 'rule_q7_box');
+
+      // Rule C: Digital platforms besides vinyl
+      const askQ7a = state.conditions.digitalPlatforms;
+      setCardStatus('card_q7a', askQ7a ? 'ask' : 'skip', askQ7a ? '🟢 ЗАДАТЬ' : '⛔ ПРОПУСТИТЬ', 'skip_q7a_box', 'rule_q7a_box');
+
+      // Rule D: Block 5 (Saving)
+      const askQ9 = state.conditions.savesSamples;
+      setCardStatus('card_q9', askQ9 ? 'ask' : 'skip', askQ9 ? '🟢 ЗАДАТЬ' : '⛔ ПРОПУСТИТЬ', 'skip_q9_box', 'rule_q9_box');
+
+      // Rule E: Whole tracks subprobe in 9a
+      const probe9a = document.getElementById('probe_9a_wholeTracks_box');
+      if (probe9a) {
+        probe9a.style.display = state.conditions.savesWholeTracks ? 'block' : 'none';
+      }
+
+      // Rule F: Online saving in 10a
+      const probe10a = document.getElementById('probe_10a_online_box');
+      if (probe10a) {
+        probe10a.style.display = state.conditions.savesOnline ? 'block' : 'none';
+      }
+
+      updateSummaryCounts();
+      saveState();
+    }
+
+    function setCardStatus(cardId, status, badgeText, skipBoxId, ruleBoxId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+
+      card.classList.remove('status-ask', 'status-skip', 'status-cond');
+      card.classList.add(`status-${status}`);
+
+      const badge = card.querySelector('.q-num-title .badge:not(.badge-hypo)');
+      if (badge) {
+        badge.className = `badge badge-${status}`;
+        badge.innerText = badgeText;
+      }
+
+      const skipBox = document.getElementById(skipBoxId);
+      if (skipBox) {
+        skipBox.style.display = (status === 'skip') ? 'flex' : 'none';
+      }
+
+      const ruleBox = document.getElementById(ruleBoxId);
+      if (ruleBox) {
+        ruleBox.style.display = (status === 'skip') ? 'none' : 'block';
+      }
+
+      // Filter handling
+      if (state.filter === 'active' && status === 'skip') {
+        card.classList.add('hide-skipped');
+      } else {
+        card.classList.remove('hide-skipped');
+      }
+    }
+
+    function updateSummaryCounts() {
+      const allCards = document.querySelectorAll('.q-card');
+      let active = 0;
+      let skipped = 0;
+      allCards.forEach(c => {
+        if (c.classList.contains('status-skip')) skipped++;
+        else active++;
+      });
+      document.getElementById('statActiveCount').innerText = active;
+      document.getElementById('statSkipCount').innerText = skipped;
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      document.getElementById('btnFilterAll').classList.toggle('active', filter === 'all');
+      document.getElementById('btnFilterActive').classList.toggle('active', filter === 'active');
+
+      document.querySelectorAll('.q-card').forEach(card => {
+        if (filter === 'active' && card.classList.contains('status-skip')) {
+          card.classList.add('hide-skipped');
+        } else {
+          card.classList.remove('hide-skipped');
+        }
+      });
+    }
+
+    // In-call live branching handlers
+    function toggleProbeHelp(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('show');
+    }
+
+    function setLiveBranch(branchKey, value) {
+      state.liveBranches[branchKey] = value;
+      updateBranchUI(branchKey, value);
+      saveState();
+    }
+
+    function updateBranchUI(branchKey, value) {
+      if (branchKey === '6a') {
+        document.getElementById('btn_6a_yes').classList.toggle('active', value === 'yes');
+        document.getElementById('btn_6a_no').classList.toggle('active', value === 'no');
+        document.getElementById('probe_6a_content').classList.toggle('show', value === 'yes');
+      } else if (branchKey === 'q8') {
+        document.getElementById('btn_q8_yes').classList.toggle('active', value === 'yes');
+        document.getElementById('btn_q8_no').classList.toggle('active', value === 'no');
+        document.getElementById('probe_q8_content').classList.toggle('show', value === 'yes');
+      } else if (branchKey === '8a') {
+        document.getElementById('btn_8a_yes').classList.toggle('active', value === 'yes');
+        document.getElementById('btn_8a_no').classList.toggle('active', value === 'no');
+        document.getElementById('probe_8a_content').classList.toggle('show', value === 'yes');
+      } else if (branchKey === '9a_never') {
+        document.getElementById('btn_9a_never_yes').classList.toggle('active', value === 'yes');
+        document.getElementById('btn_9a_never_no').classList.toggle('active', value === 'no');
+        document.getElementById('probe_9a_never_content').classList.toggle('show', value === 'yes');
+      } else if (branchKey === '10_shared') {
+        document.getElementById('btn_10_shared_yes').classList.toggle('active', value === 'yes');
+        document.getElementById('btn_10_shared_no').classList.toggle('active', value === 'no');
+        document.getElementById('probe_10_shared_content').classList.toggle('show', value === 'yes');
+      } else if (branchKey === 'gate') {
+        document.getElementById('btn_gate_yes').classList.toggle('active', value === 'yes');
+        document.getElementById('btn_gate_no').classList.toggle('active', value === 'no');
+        document.getElementById('probe_gate_content').classList.toggle('show', true);
+      }
+    }
+
+    function restoreLiveBranches() {
+      for (const [k, v] of Object.entries(state.liveBranches || {})) {
+        updateBranchUI(k, v);
+      }
+    }
+
+    function toggleHypoDetails(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    // Timer functions
+    function toggleTimer() {
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        document.getElementById('timerStartBtn').innerText = 'Старт';
+      } else {
+        state.timerRunning = true;
+        document.getElementById('timerStartBtn').innerText = 'Пауза';
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds++;
+          updateTimerDisplay();
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = 0;
+      document.getElementById('timerStartBtn').innerText = 'Старт';
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.timerSeconds / 60);
+      const secs = state.timerSeconds % 60;
+      const str = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const disp = document.getElementById('timerDisplay');
+      disp.innerText = str;
+
+      disp.classList.remove('warn', 'danger');
+      if (mins >= 20) {
+        disp.classList.add('danger');
+      } else if (mins >= 15) {
+        disp.classList.add('warn');
+      }
+    }
+
+    // Theme toggle
+    function toggleTheme() {
+      const cur = document.body.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+      state.theme = next;
+      document.getElementById('themeToggle').innerText = next === 'dark' ? '🌙' : '☀️';
+    }
+
+    function applyTheme() {
+      if (state.theme) {
+        document.body.setAttribute('data-theme', state.theme);
+        document.getElementById('themeToggle').innerText = state.theme === 'dark' ? '🌙' : '☀️';
+      }
+    }
+
+    // Reset All confirmation
+    function confirmResetAll() {
+      if (confirm('Очистить все ответы, заметки и таймер для нового респондента?')) {
+        localStorage.removeItem('sb_interview_state');
+        state.respondent = { name: '', contact: '', genres: '' };
+        state.notes = {};
+        state.liveBranches = {};
+        state.timerSeconds = 0;
+        resetTimer();
+        location.reload();
+      }
+    }
+
+    // Export Modal & Markdown generation
+    function openExportModal() {
+      const md = generateMarkdownSummary();
+      document.getElementById('exportText').value = md;
+      document.getElementById('exportModal').classList.add('open');
+    }
+
+    function closeExportModal() {
+      document.getElementById('exportModal').classList.remove('open');
+    }
+
+    function copyExportText() {
+      const ta = document.getElementById('exportText');
+      ta.select();
+      navigator.clipboard.writeText(ta.value).then(() => {
+        alert('Конспект скопирован в буфер обмена!');
+      }).catch(() => {
+        alert('Выделите текст и нажмите Ctrl+C');
+      });
+    }
+
+    function generateMarkdownSummary() {
+      const now = new Date().toLocaleString('ru-RU');
+      const mins = Math.floor(state.timerSeconds / 60);
+      const secs = state.timerSeconds % 60;
+
+      let out = `# Интервью Sample Browser: ${state.respondent.name || 'Анонимный продюсер'}\n\n`;
+      out += `* **Дата и время:** ${now}\n`;
+      out += `* **Длительность:** ${mins} мин ${secs} сек\n`;
+      out += `* **Контакты:** ${state.respondent.contact || 'не указаны'}\n`;
+      out += `* **Жанры / Роль:** ${state.respondent.genres || 'не указаны'}\n\n`;
+
+      out += `## Конфигурация развилок (Google Forms):\n`;
+      out += `- Сэмплирует только любимые треки / CD: **${state.conditions.onlyKnown ? 'ДА (Q5, 5a, 6 пропущены)' : 'НЕТ'}**\n`;
+      out += `- Поиск ключевыми словами: **${state.conditions.textSearch ? 'ДА' : 'НЕТ (Q7 пропущен)'}**\n`;
+      out += `- Использовал цифровые платформы кроме винила: **${state.conditions.digitalPlatforms ? 'ДА' : 'НЕТ (Q7a пропущен)'}**\n`;
+      out += `- Сохраняет сэмплы на потом: **${state.conditions.savesSamples ? 'ДА' : 'НЕТ (Блок 5 пропущен)'}**\n`;
+      out += `- Сохраняет треки целиком: **${state.conditions.savesWholeTracks ? 'ДА' : 'НЕТ'}**\n`;
+      out += `- Сохраняет онлайн: **${state.conditions.savesOnline ? 'ДА' : 'НЕТ'}**\n\n`;
+
+      out += `## Конспект вопросов и ответов:\n\n`;
+
+      const cards = document.querySelectorAll('.q-card');
+      cards.forEach(card => {
+        const qid = card.getAttribute('data-qid');
+        const qnum = card.querySelector('.q-num')?.innerText || qid;
+        const isSkipped = card.classList.contains('status-skip');
+        const note = state.notes[qid] || '';
+
+        out += `### Вопрос ${qnum} ${isSkipped ? '[ПРОПУЩЕН]' : ''}\n`;
+        if (isSkipped) {
+          out += `_Вопрос пропущен по условиям анкеты._\n\n`;
+        } else {
+          out += `**Ответ / Заметки:** ${note ? note : '_нет заметок_'}\n\n`;
+        }
+      });
+
+      out += `## Сигналы по гипотезам:\n`;
+      if (state.liveBranches['6a']) out += `- **H1 (Испорченный фрагмент):** ${state.liveBranches['6a'] === 'yes' ? 'Да, сталкивался с наложением вокала/ударных' : 'Нет'}\n`;
+      if (state.liveBranches['q8']) out += `- **H6 (Berrypicking):** ${state.liveBranches['q8'] === 'yes' ? 'Использует >1 сэмпла, ищет ассоциативно' : 'Использует один'}\n`;
+      if (state.liveBranches['gate']) out += `- **H5 (Гейткипинг):** ${state.liveBranches['gate'] === 'yes' ? '🛡️ Сокрыл сэмпл (Гейткипинг подтверждён)' : '🤝 Делится открыто'}\n`;
+
+      return out;
+    }
+
+    // Run on load
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

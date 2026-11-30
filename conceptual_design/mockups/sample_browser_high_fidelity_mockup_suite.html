@@ -6,28 +6,26 @@
   <title>Sample Browser — High-Fidelity Mockup Suite & Prototype</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- html2canvas for 1-click 2x PNG export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: IBM Plex Sans & JetBrains Mono & Instrument Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['IBM Plex Sans', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
-            sbBg: '#0F1115',
-            sbPanel: '#151821',
-            sbCard: '#1A1E29',
-            sbModal: '#181C26',
-            sbAccent: '#7C3AED',
-            sbAccentLight: '#8B5CF6',
+            sbBg: '#121110',
+            sbPanel: '#171512',
+            sbCard: '#1C1A18',
+            sbModal: '#1A1816',
+            sbAccent: '#D97706',
+            sbAccentLight: '#F59E0B',
             sbLoop: '#EF4444',
           }
         }
@@ -39,8 +37,8 @@
     /* Base reset and scrollbar styling */
     * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #090B10;
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      background-color: #0C0B09;
       color: #F8FAFC;
       margin: 0;
       min-height: 100vh;
@@ -52,23 +50,24 @@
       background: linear-gradient(135deg, #98B7F5 0%, #B8CCF8 50%, #9EBDF7 100%);
     }
     .backdrop-studio-dark {
-      background: radial-gradient(circle at 50% 30%, #1B2030 0%, #090B10 75%);
+      background: radial-gradient(circle at 50% 30%, #1D1915 0%, #0C0B09 75%);
     }
     .backdrop-mobile-dark {
-      background: radial-gradient(circle at 50% 35%, #231D38 0%, #11131B 52%, #07080C 100%);
+      background: radial-gradient(circle at 50% 35%, #2A2118 0%, #131110 52%, #0A0908 100%);
     }
 
     /* Unified Tier-1 & Tier-2 Chip Styles */
+    .font-display{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-0.015em;}
     .chip-t1 {
       display: inline-flex;
       align-items: center;
       padding: 3px 9px;
-      border-radius: 7px;
+      border-radius: 6px;
       font-size: 11.5px;
       font-weight: 500;
       line-height: 1.3;
-      background-color: #232838;
-      border: 1px solid #32384D;
+      background-color: #26211C;
+      border: 1px solid #3A342C;
       color: #CBD5E1;
       transition: all 0.15s ease;
       white-space: nowrap;
@@ -79,10 +78,10 @@
       color: #FFFFFF;
     }
     .chip-t1-active {
-      background-color: #7C3AED !important;
-      border-color: #8B5CF6 !important;
+      background-color: #D97706 !important;
+      border-color: #F59E0B !important;
       color: #FFFFFF !important;
-      box-shadow: 0 0 12px rgba(124, 58, 237, 0.35);
+      box-shadow: 0 0 12px rgba(217, 119, 6, 0.30);
     }
 
     /* Tier-2 Contextual Descriptor Pills (Visually Distinct: translucent dashed outline, no brackets) */
@@ -102,13 +101,13 @@
       user-select: none;
     }
     .chip-t2:hover {
-      border-color: rgba(167, 139, 250, 0.55);
+      border-color: rgba(217, 119, 6, 0.50);
       color: #E2E8F0;
     }
     .chip-t2-active {
-      background-color: rgba(124, 58, 237, 0.16) !important;
-      border: 1px dashed rgba(167, 139, 250, 0.8) !important;
-      color: #DDD6FE !important;
+      background-color: rgba(217, 119, 6, 0.16) !important;
+      border: 1px dashed rgba(245, 158, 11, 0.8) !important;
+      color: #FDE68A !important;
     }
 
     /* Strictly Reserved Auto-Loop Red Glow */
@@ -161,44 +160,85 @@
       background: #E2E8F0;
       cursor: pointer;
     }
+  
+    /* v5.2 Colorblind-Safe Dashed Affinity & Hover-Brushing */
+    .timeline-related-ring {
+      border-style: dashed !important;
+      border-color: rgba(245, 158, 11, 0.85) !important;
+      background-color: rgba(217, 119, 6, 0.14) !important;
+      color: #FEF3C7 !important;
+    }
+    .timeline-brush-ring {
+      border-style: dashed !important;
+      border-color: #FBBF24 !important;
+      background-color: rgba(245, 158, 11, 0.24) !important;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.50), 0 0 14px rgba(245, 158, 11, 0.28);
+      color: #FFFFFF !important;
+    }
+
+    /* Interactive chip button refinement */
+    button.chip-t1, button.chip-t2 {
+      cursor: pointer;
+      max-width: 100%;
+    }
+    .chip-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .chip-count {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 9.5px;
+      opacity: 0.72;
+      margin-left: 4px;
+      padding-left: 4px;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+    }
   </style>
 </head>
-<body class="flex flex-col min-h-screen selection:bg-violet-600/40 selection:text-white">
+<body class="flex flex-col min-h-screen selection:bg-amber-600/40 selection:text-white">
 
   <!-- ===================================================================== -->
-  <!-- FLOATING SHOWCASE SWITCHER & EXPORT TOOLBAR (Outside Capture Frame)   -->
+  <!-- FLOATING SHOWCASE SWITCHER TOOLBAR (Outside Capture Frame; PNG export = export_mockups.js) -->
   <!-- ===================================================================== -->
   <header id="showcase-toolbar" class="sticky top-0 z-50 w-full bg-[#0C0E14]/95 backdrop-blur-md border-b border-white/10 px-4 py-2.5 transition-all">
-    <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
       <!-- Brand / Suite Label -->
       <div class="flex items-center gap-2.5">
-        <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-violet-300 bg-violet-500/15 border border-violet-500/30 px-2.5 py-1 rounded-lg">
-          <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
-          Mockup Suite v4
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded-lg">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          Mockup Suite v5.2 · Warm Studio
         </span>
-        <span id="current-filename-badge" class="hidden sm:inline-block font-mono text-[11px] text-slate-400 bg-white/5 border border-white/10 px-2 py-1 rounded-md">
+        <span id="current-filename-badge" class="hidden xl:inline-block font-mono text-[11px] text-slate-400 bg-white/5 border border-white/10 px-2 py-1 rounded-md">
           mockup_s01_landing.png
         </span>
       </div>
 
       <!-- 7 Screen Switcher Tabs -->
-      <nav id="screen-tabs" class="flex flex-wrap items-center gap-1 bg-[#141824] p-1 rounded-xl border border-white/10" aria-label="Mockup Screens">
+      <nav id="screen-tabs" class="flex flex-wrap items-center gap-1 bg-[#161412] p-1 rounded-lg border border-white/10" aria-label="Mockup Screens">
         <!-- Populated dynamically by JS -->
       </nav>
 
       <!-- Export & View Controls -->
       <div class="flex items-center gap-2">
         <!-- S4 Visibility Quick Toggle (only shown on S4) -->
-        <div id="s4-quick-toggle" class="hidden items-center gap-1 bg-[#141824] p-1 rounded-lg border border-white/10 text-[11px]">
+        <div id="s4-quick-toggle" class="hidden items-center gap-1 bg-[#161412] p-1 rounded-lg border border-white/10 text-[11px]">
           <button type="button" onclick="setS4Visibility('private')" id="tb-s4-priv" class="px-2 py-1 rounded-md font-medium transition">Private</button>
           <button type="button" onclick="setS4Visibility('public')" id="tb-s4-pub" class="px-2 py-1 rounded-md font-medium transition">Public</button>
         </div>
 
+        <!-- Dense Data Stress-Test Toggle (shortcut: D) -->
+        <button type="button" id="dense-toggle-btn" onclick="toggleDenseMode()" title="Stress-test with dense ingested catalog (10 passages, 12 tags, extra facets) — shortcut: D"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center gap-1.5">
+          <span id="dense-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span id="dense-label">Data: Standard</span>
+        </button>
+
         <!-- Backdrop Style Toggle -->
         <button type="button" id="backdrop-toggle-btn" onclick="toggleBackdrop()" title="Toggle presentation backdrop"
           class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center gap-1.5">
-          <span id="backdrop-dot" class="w-2.5 h-2.5 rounded-full bg-[#9BB9F6] border border-white/40"></span>
-          <span id="backdrop-label">Studio Blue</span>
+          <span id="backdrop-dot" class="w-2.5 h-2.5 rounded-full bg-[#1A1816] border border-white/40"></span>
+          <span id="backdrop-label">Studio Dark</span>
         </button>
 
         <!-- Hide Bar / Screenshot Mode -->
@@ -206,22 +246,13 @@
           class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition">
           Hide Bar (H)
         </button>
-
-        <!-- 1-Click 2x PNG Download -->
-        <button type="button" id="download-png-btn" onclick="downloadCurrentPNG()"
-          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#7C3AED] hover:bg-[#6D28D9] text-white shadow-lg shadow-violet-600/25 transition flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          <span id="download-btn-text">Download PNG</span>
-        </button>
       </div>
     </div>
   </header>
 
   <!-- Floating Restore Bar Button (Visible only in Screenshot Mode) -->
   <button type="button" id="restore-bar-btn" onclick="toggleScreenshotMode()"
-    class="hidden fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#151821]/90 hover:bg-[#7C3AED] text-slate-200 hover:text-white border border-white/15 shadow-2xl backdrop-blur-md transition">
+    class="hidden fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#171512]/90 hover:bg-[#D97706] text-slate-200 hover:text-white border border-white/15 shadow-2xl backdrop-blur-md transition">
     Show Toolbar (H)
   </button>
 
@@ -229,8 +260,8 @@
   <!-- MAIN MOCKUP PRESENTATION STAGE                                        -->
   <!-- ===================================================================== -->
   <main class="flex-1 flex items-center justify-center p-3 sm:p-5 md:p-6">
-    <!-- #capture-stage is the exact element captured by html2canvas -->
-    <div id="capture-stage" class="w-full max-w-[1320px] rounded-2xl p-4 sm:p-7 md:p-9 transition-all duration-300 backdrop-studio-blue flex items-center justify-center">
+    <!-- #capture-stage — capture target for headless export (export_mockups.js) -->
+    <div id="capture-stage" class="w-full max-w-[1320px] rounded-lg p-4 sm:p-7 md:p-9 transition-all duration-300 backdrop-studio-dark flex items-center justify-center">
       <!-- Dynamic Screen Frame Mounted Here -->
       <div id="mockup-mount" class="w-full flex items-center justify-center"></div>
     </div>
@@ -240,7 +271,7 @@
   <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 items-center"></div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION STATE, SVG ARTWORK & 7-SCREEN PROTOTYPE ENGINE            -->
+  <!-- APPLICATION STATE, SVG ARTWORK & 7-SCREEN PROTOTYPE ENGINE (v5.2)     -->
   <!-- ===================================================================== -->
   <script>
     /* -----------------------------------------------------------------------
@@ -257,22 +288,24 @@
     ];
 
     /* -----------------------------------------------------------------------
-     * 2. UNIFIED PROTOTYPE DATA (100% Consistent Across All 7 Screens)
+     * 2. UNIFIED PROTOTYPE DATA (Standard + Dense Ingested Stress-Test Sets)
      *    - Exact pianist spelling: Ryo Fukui (NEVER "Ryu Fukui")
      *    - Golden Path Segment: Ryo Fukui — Scenery · 2:10–2:18 (8s)
+     *    - Agreement counts power "Most agreed first" ranking truthfully
      * --------------------------------------------------------------------- */
-    const TRACK_SEGMENTS = [
+    const STANDARD_TRACK_SEGMENTS = [
       {
         id: 'seg-0',
         range: '0:00–0:12',
         duration: '12s',
-        shortLabel: 'Intro · Rhodes · No Drums',
+        shortLabel: 'Intro · Rhodes',
         mobileLabel: 'Intro',
         tier1: ['[Intro]', '[Rhodes]', '[No Drums]'],
         tier2: ['Lo-Fi / Dusty'],
+        tagCounts: { '[Intro]': 16, '[Rhodes]': 13, '[No Drums]': 9, 'Lo-Fi / Dusty': 5 },
         widthPct: 23,
-        colorClass: 'bg-[#252D46] border-[#3B476B] text-slate-200',
-        mobileColor: '#3B5BDB'
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-200',
+        mobileColor: '#D97706'
       },
       {
         id: 'seg-1',
@@ -282,9 +315,10 @@
         mobileLabel: 'Chord',
         tier1: ['[Chord Loop]', '[Solo Instrument]'],
         tier2: ['70s Jazz'],
+        tagCounts: { '[Chord Loop]': 11, '[Solo Instrument]': 8, '70s Jazz': 4 },
         widthPct: 20,
-        colorClass: 'bg-[#202432] border-[#31384D] text-slate-300',
-        mobileColor: '#4C5675'
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-300',
+        mobileColor: '#57504A'
       },
       {
         id: 'seg-2',
@@ -294,6 +328,7 @@
         mobileLabel: 'Break',
         tier1: ['[Break]', '[Rhodes]', '[No Drums]', '[No Vocals]'],
         tier2: ['Jazz-Fusion'],
+        tagCounts: { '[Break]': 19, '[Rhodes]': 16, '[No Drums]': 14, '[No Vocals]': 11, 'Jazz-Fusion': 7 },
         widthPct: 33,
         colorClass: 'bg-[#2A171C] border-[#EF4444] text-white',
         mobileColor: '#EF4444'
@@ -306,21 +341,164 @@
         mobileLabel: 'Outro',
         tier1: ['[Outro]', '[No Vocals]'],
         tier2: ['Acoustic Trio'],
+        tagCounts: { '[Outro]': 12, '[No Vocals]': 9, 'Acoustic Trio': 6 },
         widthPct: 24,
-        colorClass: 'bg-[#163036] border-[#245A62] text-teal-100',
+        colorClass: 'bg-[#1D2429] border-[#2E424A] text-slate-200',
         mobileColor: '#1F7A7A'
       }
     ];
 
-    const DISCOVERY_CARDS = [
+    // Dense mode (FR-07 realistic ingested track: 10 passages, up to 12 ranked tags per passage)
+    const DENSE_TRACK_SEGMENTS = [
+      {
+        id: 'seg-0',
+        range: '0:00–0:12',
+        duration: '12s',
+        shortLabel: 'Intro · Rhodes',
+        mobileLabel: 'Intro',
+        tier1: ['[Intro]', '[Rhodes]', '[No Drums]', '[No Vocals]', '[Chord Loop]', '[Acoustic Piano]'],
+        tier2: ['Lo-Fi / Dusty', '70s Jazz', 'Warm / Tape'],
+        tagCounts: { '[Intro]': 24, '[Rhodes]': 19, '[No Drums]': 15, '[No Vocals]': 12, '[Chord Loop]': 7, '[Acoustic Piano]': 4, 'Lo-Fi / Dusty': 9, '70s Jazz': 6, 'Warm / Tape': 3 },
+        widthPct: 12,
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-200',
+        mobileColor: '#D97706'
+      },
+      {
+        id: 'seg-d1',
+        range: '0:18–0:28',
+        duration: '10s',
+        shortLabel: 'Theme A · Bass',
+        mobileLabel: 'Theme A',
+        tier1: ['[Bass]', '[Chord Loop]', '[No Vocals]', '[Solo Instrument]'],
+        tier2: ['Acoustic Trio', 'Swing'],
+        tagCounts: { '[Bass]': 14, '[Chord Loop]': 11, '[No Vocals]': 9, '[Solo Instrument]': 5, 'Acoustic Trio': 7, 'Swing': 3 },
+        widthPct: 10,
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-300',
+        mobileColor: '#57504A'
+      },
+      {
+        id: 'seg-1',
+        range: '0:38–0:47',
+        duration: '9s',
+        shortLabel: 'Chord Loop · Solo',
+        mobileLabel: 'Chord',
+        tier1: ['[Chord Loop]', '[Solo Instrument]', '[Acoustic Piano]', '[No Drums]', '[No Vocals]'],
+        tier2: ['70s Jazz', 'Dark / Minor'],
+        tagCounts: { '[Chord Loop]': 18, '[Solo Instrument]': 13, '[Acoustic Piano]': 10, '[No Drums]': 8, '[No Vocals]': 6, '70s Jazz': 5, 'Dark / Minor': 3 },
+        widthPct: 9,
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-300',
+        mobileColor: '#57504A'
+      },
+      {
+        id: 'seg-d3',
+        range: '1:04–1:16',
+        duration: '12s',
+        shortLabel: 'Drum Break',
+        mobileLabel: 'Drums',
+        tier1: ['[Drum Break]', '[Break]', '[No Vocals]'],
+        tier2: ['Syncopated', 'Live Room'],
+        tagCounts: { '[Drum Break]': 22, '[Break]': 17, '[No Vocals]': 11, 'Syncopated': 8, 'Live Room': 4 },
+        widthPct: 10,
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-300',
+        mobileColor: '#57504A'
+      },
+      {
+        id: 'seg-d4',
+        range: '1:32–1:44',
+        duration: '12s',
+        shortLabel: 'Solo · Bass',
+        mobileLabel: 'Bass',
+        tier1: ['[Solo Section]', '[Bass]', '[No Vocals]', '[Solo Instrument]'],
+        tier2: ['Acoustic Trio', 'Warm / Tape'],
+        tagCounts: { '[Solo Section]': 15, '[Bass]': 14, '[No Vocals]': 10, '[Solo Instrument]': 6, 'Acoustic Trio': 5, 'Warm / Tape': 2 },
+        widthPct: 9,
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-300',
+        mobileColor: '#57504A'
+      },
+      {
+        id: 'seg-2',
+        range: '2:10–2:18',
+        duration: '8s',
+        shortLabel: 'Break · Rhodes',
+        mobileLabel: 'Break',
+        tier1: ['[Break]', '[Rhodes]', '[No Drums]', '[No Vocals]', '[Chord Loop]', '[Solo Instrument]', '[Acoustic Piano]', '[One-Shot]'],
+        tier2: ['Jazz-Fusion', 'Lo-Fi / Dusty', '70s Jazz', 'Warm / Tape'],
+        tagCounts: {
+          '[Break]': 28, '[Rhodes]': 24, '[No Drums]': 21, '[No Vocals]': 18,
+          '[Chord Loop]': 11, '[Solo Instrument]': 8, '[Acoustic Piano]': 5, '[One-Shot]': 3,
+          'Jazz-Fusion': 14, 'Lo-Fi / Dusty': 9, '70s Jazz': 6, 'Warm / Tape': 2
+        },
+        widthPct: 13,
+        colorClass: 'bg-[#2A171C] border-[#EF4444] text-white',
+        mobileColor: '#EF4444'
+      },
+      {
+        id: 'seg-d6',
+        range: '2:45–2:58',
+        duration: '13s',
+        shortLabel: 'Bridge · Strings',
+        mobileLabel: 'Bridge',
+        tier1: ['[Strings]', '[No Drums]', '[No Vocals]', '[Chord Loop]'],
+        tier2: ['Dark / Minor', 'Cinematic'],
+        tagCounts: { '[Strings]': 16, '[No Drums]': 12, '[No Vocals]': 9, '[Chord Loop]': 6, 'Dark / Minor': 7, 'Cinematic': 3 },
+        widthPct: 9,
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-300',
+        mobileColor: '#57504A'
+      },
+      {
+        id: 'seg-d7',
+        range: '3:22–3:34',
+        duration: '12s',
+        shortLabel: 'Solo · Rhodes',
+        mobileLabel: 'Solo',
+        tier1: ['[Solo Section]', '[Rhodes]', '[No Vocals]', '[Chord Loop]', '[Solo Instrument]'],
+        tier2: ['Jazz-Fusion', 'Syncopated'],
+        tagCounts: { '[Solo Section]': 19, '[Rhodes]': 17, '[No Vocals]': 13, '[Chord Loop]': 8, '[Solo Instrument]': 5, 'Jazz-Fusion': 9, 'Syncopated': 4 },
+        widthPct: 10,
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-300',
+        mobileColor: '#57504A'
+      },
+      {
+        id: 'seg-d8',
+        range: '4:02–4:15',
+        duration: '13s',
+        shortLabel: 'Breakdown · Bass',
+        mobileLabel: 'Down',
+        tier1: ['[Break]', '[Bass]', '[No Drums]', '[No Vocals]'],
+        tier2: ['Lo-Fi / Dusty', '70s Jazz'],
+        tagCounts: { '[Break]': 14, '[Bass]': 11, '[No Drums]': 9, '[No Vocals]': 7, 'Lo-Fi / Dusty': 5, '70s Jazz': 3 },
+        widthPct: 9,
+        colorClass: 'bg-[#242019] border-[#3A342C] text-slate-300',
+        mobileColor: '#57504A'
+      },
+      {
+        id: 'seg-3',
+        range: '4:48–5:12',
+        duration: '24s',
+        shortLabel: 'Outro · No Vocals',
+        mobileLabel: 'Outro',
+        tier1: ['[Outro]', '[No Vocals]', '[No Drums]', '[Acoustic Piano]'],
+        tier2: ['Acoustic Trio', 'Warm / Tape'],
+        tagCounts: { '[Outro]': 20, '[No Vocals]': 15, '[No Drums]': 9, '[Acoustic Piano]': 6, 'Acoustic Trio': 10, 'Warm / Tape': 4 },
+        widthPct: 9,
+        colorClass: 'bg-[#1D2429] border-[#2E424A] text-slate-200',
+        mobileColor: '#1F7A7A'
+      }
+    ];
+
+    const DISCOVERY_CATALOG = [
       {
         id: 'd1',
         title: 'Ryo Fukui — Scenery',
         range: '2:10–2:18',
         duration: '8s',
+        durationSec: 8,
+        agreementScore: 96,
+        addedOrder: 1,
         tier1: ['[Rhodes]', '[No Drums]', '[No Vocals]', '[Break]'],
         tier2: 'Jazz-Fusion',
         art: 'ryo',
+        segId: 'seg-2',
         activeLoop: true
       },
       {
@@ -328,9 +506,13 @@
         title: 'Hiroshi Suzuki — Romance',
         range: '1:42–1:54',
         duration: '12s',
+        durationSec: 12,
+        agreementScore: 91,
+        addedOrder: 3,
         tier1: ['[Rhodes]', '[No Drums]', '[No Vocals]', '[Break]'],
         tier2: 'Lo-Fi / Dusty',
         art: 'hiroshi',
+        segId: 'seg-2',
         activeLoop: false
       },
       {
@@ -338,9 +520,13 @@
         title: 'Azymuth — Linha do Horizonte',
         range: '2:04–2:16',
         duration: '12s',
+        durationSec: 12,
+        agreementScore: 88,
+        addedOrder: 2,
         tier1: ['[Rhodes]', '[No Drums]', '[No Vocals]', '[Break]'],
         tier2: 'MPB / Fusion',
         art: 'azymuth',
+        segId: 'seg-2',
         activeLoop: false
       },
       {
@@ -348,9 +534,13 @@
         title: 'Bob James — Nautilus',
         range: '0:42–0:57',
         duration: '15s',
+        durationSec: 15,
+        agreementScore: 94,
+        addedOrder: 5,
         tier1: ['[Rhodes]', '[No Drums]', '[No Vocals]', '[Break]'],
         tier2: '70s Soul',
         art: 'bobjames',
+        segId: 'seg-2',
         activeLoop: false
       },
       {
@@ -358,9 +548,13 @@
         title: 'Placebo — Humpty Dumpty',
         range: '1:18–1:30',
         duration: '12s',
+        durationSec: 12,
+        agreementScore: 85,
+        addedOrder: 4,
         tier1: ['[Rhodes]', '[No Drums]', '[No Vocals]', '[Break]'],
         tier2: 'Jazz-Funk',
         art: 'placebo',
+        segId: 'seg-2',
         activeLoop: false
       },
       {
@@ -368,9 +562,56 @@
         title: 'Jiro Inagaki & Soul Media — Breeze',
         range: '2:35–2:48',
         duration: '13s',
+        durationSec: 13,
+        agreementScore: 89,
+        addedOrder: 6,
         tier1: ['[Rhodes]', '[No Drums]', '[No Vocals]', '[Break]'],
         tier2: 'Japanese Fusion',
         art: 'jiro',
+        segId: 'seg-2',
+        activeLoop: false
+      },
+      // Additional catalog items surfaced when branching by single tag / relaxed filters / dense mode
+      {
+        id: 'd7',
+        title: 'Herbie Hancock — Head Hunters',
+        range: '3:05–3:19',
+        duration: '14s',
+        durationSec: 14,
+        agreementScore: 92,
+        addedOrder: 7,
+        tier1: ['[Rhodes]', '[No Drums]', '[No Vocals]', '[Chord Loop]'],
+        tier2: 'Syncopated',
+        art: 'herbie',
+        segId: 'seg-1',
+        activeLoop: false
+      },
+      {
+        id: 'd8',
+        title: 'Donald Byrd — Wind Parade',
+        range: '4:01–4:15',
+        duration: '14s',
+        durationSec: 14,
+        agreementScore: 87,
+        addedOrder: 8,
+        tier1: ['[Rhodes]', '[No Drums]', '[No Vocals]', '[Outro]'],
+        tier2: 'Lo-Fi / Dusty',
+        art: 'donaldbyrd',
+        segId: 'seg-3',
+        activeLoop: false
+      },
+      {
+        id: 'd9',
+        title: 'Bill Evans — Waltz for Debby',
+        range: '1:12–1:27',
+        duration: '15s',
+        durationSec: 15,
+        agreementScore: 90,
+        addedOrder: 9,
+        tier1: ['[Acoustic Piano]', '[No Drums]', '[No Vocals]', '[Solo Section]'],
+        tier2: 'Dark / Minor',
+        art: 'billevans',
+        segId: 'seg-0',
         activeLoop: false
       }
     ];
@@ -443,12 +684,17 @@
      * --------------------------------------------------------------------- */
     const state = {
       currentScreen: 's1',
-      backdropMode: 'blue', // 'blue' | 'dark'
+      backdropMode: 'dark', // 'dark' | 'blue'
       screenshotMode: false,
+      denseMode: false, // Toggle stress-test: 10 passages, 12 tags, expanded facet tree
 
       // S1 & S2 Filter State
       s1ActiveTags: new Set(['[No Vocals]', '[No Drums]', '[Rhodes]', '[Break]']),
       s2ActiveTags: new Set(['[No Vocals]', '[No Drums]', '[Rhodes]', '[Break]']),
+      s2SearchQuery: 'rhodes no drums',
+      s2FacetQuery: '',
+      s2ExpandedFacetGroups: new Set(),
+      s2Sort: 'Best match',
       s2Tier2Open: false,
       s2ActiveTier2: new Set(),
 
@@ -456,6 +702,7 @@
       activeSegmentId: 'seg-2', // 2:10–2:18 Break · Rhodes · No Drums
       isPlaying: true,
       loopEnabled: true,
+      s3TagsPopoverOpen: false,
 
       // S4 Tagging Modal State
       s4Tier1: new Set(['[No Vocals]', '[No Drums]', '[Rhodes]', '[Break]']),
@@ -475,6 +722,39 @@
       deletedBackup: null
     };
 
+    /* Helper: Active segments list based on Standard vs Dense mode */
+    function getSegments() {
+      return state.denseMode ? DENSE_TRACK_SEGMENTS : STANDARD_TRACK_SEGMENTS;
+    }
+
+    /* Helper: Return ranked list of { tag, count, isTier2 } sorted by agreement descending */
+    function getRankedTags(seg) {
+      const counts = seg.tagCounts || {};
+      const t1 = seg.tier1.map(t => ({ tag: t, count: counts[t] || 1, isTier2: false }));
+      const t2 = seg.tier2.map(d => ({ tag: d, count: counts[d] || 1, isTier2: true }));
+      t1.sort((a, b) => b.count - a.count);
+      t2.sort((a, b) => b.count - a.count);
+      return [...t1, ...t2];
+    }
+
+    /* Helper: Extensible instrument family tags for primary single-anchor timeline affinity */
+    const INSTRUMENT_FAMILY_TAGS = [
+      '[Rhodes]', '[Acoustic Piano]', '[Guitar]', '[Bass]',
+      '[Brass]', '[Strings]', '[Synth]', '[Solo Instrument]'
+    ];
+
+    function getPrimaryInstrumentAnchor(activeSeg) {
+      const counts = activeSeg.tagCounts || {};
+      const candidates = activeSeg.tier1
+        .filter(t => INSTRUMENT_FAMILY_TAGS.includes(t))
+        .sort((a, b) => (counts[b] || 0) - (counts[a] || 0));
+      return candidates[0] || null;
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str).replace(/'/g, "\'").replace(/"/g, '&quot;');
+    }
+
     /* -----------------------------------------------------------------------
      * 4. SINGLE UNIFIED SVG LOGO (Isometric Record Crate)
      *    Used identically on ALL 7 screens — never folder or letter S.
@@ -484,19 +764,19 @@
         <div class="inline-flex items-center gap-2.5 select-none">
           <svg class="${sizeClass} shrink-0" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <!-- Outer isometric crate shell -->
-            <path d="M14 2.5L24.5 8.2V19.8L14 25.5L3.5 19.8V8.2L14 2.5Z" fill="#7C3AED" fill-opacity="0.16" stroke="#A78BFA" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M14 2.5L24.5 8.2V19.8L14 25.5L3.5 19.8V8.2L14 2.5Z" fill="#D97706" fill-opacity="0.16" stroke="#D97706" stroke-width="1.7" stroke-linejoin="round"/>
             <!-- Top inner lip -->
-            <path d="M3.5 8.2L14 13.8L24.5 8.2" stroke="#A78BFA" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M3.5 8.2L14 13.8L24.5 8.2" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/>
             <!-- Center front divider -->
-            <path d="M14 13.8V25.5" stroke="#8B5CF6" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 13.8V25.5" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"/>
             <!-- Vinyl records peeking inside crate -->
-            <path d="M8.5 7.4L14 10.4L19.5 7.4" stroke="#DDD6FE" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M10.8 5.9L14 7.7L17.2 5.9" stroke="#C4B5FD" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8.5 7.4L14 10.4L19.5 7.4" stroke="#FDE68A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.8 5.9L14 7.7L17.2 5.9" stroke="#FDE68A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
             <!-- Front crate slat lines -->
-            <path d="M6.5 14.5L11.2 17.1" stroke="#A78BFA" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M6.5 17.9L11.2 20.5" stroke="#8B5CF6" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M6.5 14.5L11.2 17.1" stroke="#B45309" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M6.5 17.9L11.2 20.5" stroke="#F59E0B" stroke-width="1.3" stroke-linecap="round"/>
             <!-- Subtle waveform accent on right face -->
-            <path d="M17.2 16.5V19.5M19.6 15.1V20.5M22 16.2V18.4" stroke="#C4B5FD" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M17.2 16.5V19.5M19.6 15.1V20.5M22 16.2V18.4" stroke="#F59E0B" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
           <span class="${textClass} font-semibold tracking-tight text-white">Sample Browser</span>
         </div>
@@ -505,7 +785,7 @@
 
     /* -----------------------------------------------------------------------
      * 5. ZERO-CORS ATMOSPHERIC STUDIO SVG ARTWORK GENERATORS
-     *    Crisp, vintage 1970s Rhodes/jazz visuals that export cleanly via html2canvas
+     *    Crisp, vintage 1970s Rhodes/jazz visuals that export cleanly at any resolution
      * --------------------------------------------------------------------- */
     function renderArtwork(key, variant = 'card') {
       const uid = `${key}_${variant}_${Math.random().toString(36).slice(2, 6)}`;
@@ -523,8 +803,8 @@
               </linearGradient>
               <radialGradient id="spot_${uid}" cx="52%" cy="22%" r="65%">
                 <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.48"/>
-                <stop offset="48%" stop-color="#B45309" stop-opacity="0.16"/>
-                <stop offset="100%" stop-color="#0F1115" stop-opacity="0"/>
+                <stop offset="48%" stop-color="#B45309" stop-opacity="0.10"/>
+                <stop offset="100%" stop-color="#121110" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="wood_${uid}" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#5C341E"/>
@@ -640,7 +920,7 @@
             <path d="M40 156 Q120 148 200 156 T360 156" stroke="#F59E0B" stroke-width="1.5" stroke-opacity="0.45" fill="none"/>
             <path d="M80 170 Q150 164 220 170 T340 170" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.35" fill="none"/>
             <!-- Electric Piano Overlay Silhouette -->
-            <rect x="76" y="178" width="248" height="32" rx="4" fill="#181C26" stroke="#64748B" stroke-width="1"/>
+            <rect x="76" y="178" width="248" height="32" rx="4" fill="#1A1816" stroke="#64748B" stroke-width="1"/>
             <rect x="86" y="184" width="228" height="20" rx="2" fill="#E2E8F0" opacity="0.85"/>
             <g fill="#0F172A">
               <rect x="102" y="184" width="9" height="12"/>
@@ -701,7 +981,7 @@
             <defs>
               <linearGradient id="bg_${uid}" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#22171D"/>
-                <stop offset="100%" stop-color="#11131B"/>
+                <stop offset="100%" stop-color="#131110"/>
               </linearGradient>
             </defs>
             <rect width="400" height="225" fill="url(#bg_${uid})"/>
@@ -723,8 +1003,8 @@
             <path d="M316 64 L298 140 L248 158" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <rect x="236" y="152" width="18" height="10" rx="2" fill="#94A3B8" transform="rotate(-18 245 157)"/>
             <!-- Pitch fader -->
-            <rect x="310" y="128" width="12" height="54" rx="4" fill="#0F1115" stroke="#475569"/>
-            <rect x="307" y="148" width="18" height="10" rx="2" fill="#8B5CF6"/>
+            <rect x="310" y="128" width="12" height="54" rx="4" fill="#121110" stroke="#475569"/>
+            <rect x="307" y="148" width="18" height="10" rx="2" fill="#F59E0B"/>
           </svg>
         `,
 
@@ -740,11 +1020,11 @@
             </defs>
             <rect width="400" height="225" fill="url(#bg_${uid})"/>
             <!-- Reel-to-reel chassis -->
-            <rect x="44" y="18" width="312" height="189" rx="12" fill="#181C26" stroke="#334155" stroke-width="1.5"/>
+            <rect x="44" y="18" width="312" height="189" rx="12" fill="#1A1816" stroke="#334155" stroke-width="1.5"/>
             <!-- Left & Right Tape Reels -->
             <g transform="translate(132, 92)">
               <circle r="52" fill="#0E1117" stroke="#64748B" stroke-width="2"/>
-              <circle r="44" fill="none" stroke="#7C3AED" stroke-width="10" opacity="0.22"/>
+              <circle r="44" fill="none" stroke="#D97706" stroke-width="10" opacity="0.22"/>
               <circle r="14" fill="#CBD5E1"/>
               <path d="M-36 -18 L-16 -8 M36 -18 L16 -8 M0 40 L0 18" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
             </g>
@@ -771,7 +1051,7 @@
             <rect x="40" y="46" width="14" height="10" rx="5" fill="#18181B"/>
             <rect x="66" y="46" width="14" height="10" rx="5" fill="#18181B"/>
             <path d="M46 74 Q60 84 74 74" stroke="#18181B" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <circle cx="60" cy="24" r="7" fill="#7C3AED"/>
+            <circle cx="60" cy="24" r="7" fill="#D97706"/>
           </svg>
         `,
 
@@ -796,10 +1076,10 @@
         donaldbyrd: `
           <svg viewBox="0 0 120 120" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
             <rect width="120" height="120" fill="#161922"/>
-            <circle cx="60" cy="60" r="42" fill="#0F1115" stroke="#475569" stroke-width="2"/>
+            <circle cx="60" cy="60" r="42" fill="#121110" stroke="#475569" stroke-width="2"/>
             <circle cx="60" cy="60" r="26" fill="none" stroke="#F59E0B" stroke-width="2" opacity="0.6"/>
-            <circle cx="60" cy="60" r="14" fill="#8B5CF6" opacity="0.85"/>
-            <circle cx="60" cy="60" r="4" fill="#0F1115"/>
+            <circle cx="60" cy="60" r="14" fill="#F59E0B" opacity="0.85"/>
+            <circle cx="60" cy="60" r="4" fill="#121110"/>
           </svg>
         `
       };
@@ -807,12 +1087,13 @@
       return artworks[key] || artworks.ryo;
     }
 
+
     /* -----------------------------------------------------------------------
      * 6. SHARED UI BUILDING BLOCKS
      * --------------------------------------------------------------------- */
     function renderMacBrowserFrame(innerHTML, urlLabel = 'Sample Browser') {
       return `
-        <div class="w-full max-w-[1220px] rounded-[16px] overflow-hidden bg-[#0F1115] mac-window-shadow border border-white/10 flex flex-col">
+        <div class="w-full max-w-[1220px] rounded-[16px] overflow-hidden bg-[#121110] mac-window-shadow border border-white/10 flex flex-col">
           <!-- macOS Dark Window Chrome -->
           <div class="h-10 bg-[#181B23] border-b border-white/[0.08] px-4 flex items-center justify-between shrink-0 select-none">
             <!-- Left: Traffic lights & nav arrows -->
@@ -844,8 +1125,8 @@
             </div>
           </div>
 
-          <!-- Inner 16:9 Viewport (692px high on desktop so 1220x732 total) -->
-          <div class="relative w-full min-h-[688px] bg-[#0F1115] flex flex-col overflow-hidden">
+          <!-- Inner 16:9 Viewport (fixed 688px on lg+ to verify above-the-fold laptop fit) -->
+          <div class="relative w-full min-h-[688px] lg:h-[688px] bg-[#121110] flex flex-col overflow-hidden">
             ${innerHTML}
           </div>
         </div>
@@ -856,7 +1137,7 @@
      * 7. SCREEN S1: LANDING / HOME
      * --------------------------------------------------------------------- */
     function renderS1() {
-      const isoTags = ['[No Vocals]', '[No Drums]', '[Isolated Drum Break]', '[Solo Instrument]'];
+      const isoTags = ['[No Vocals]', '[No Drums]', '[Drum Break]', '[Solo Instrument]'];
       const instTags = ['[Rhodes]', '[Guitar]', '[Bass]', '[Brass]', '[Strings]', '[Synth]'];
       const roleTags = ['[Intro]', '[Break]', '[Solo Section]', '[Outro]', '[Chord Loop]', '[One-Shot]'];
 
@@ -865,9 +1146,9 @@
           <span class="w-28 text-left sm:text-right text-[12px] font-medium text-slate-400 shrink-0">${label}</span>
           <div class="flex flex-wrap items-center gap-2">
             ${tags.map(t => `
-              <button type="button" onclick="toggleS1Tag('${t}')"
+              <button type="button" onclick="toggleS1Tag('${t}')" title="${t}"
                 class="chip-t1 ${state.s1ActiveTags.has(t) ? 'chip-t1-active' : ''}">
-                ${t}
+                <span class="chip-label">${t}</span>
               </button>
             `).join('')}
           </div>
@@ -881,9 +1162,9 @@
       ];
 
       const inner = `
-        <div class="flex-1 flex flex-col justify-between bg-[#0F1115] relative overflow-hidden">
+        <div class="flex-1 flex flex-col justify-between bg-[#121110] relative overflow-hidden">
           <!-- Subtle ambient radial glow -->
-          <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[300px] rounded-full bg-violet-600/10 blur-3xl"></div>
+          <svg class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[300px]" viewBox="0 0 680 300" aria-hidden="true"><defs><radialGradient id="ambientGlow1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D97706" stop-opacity="0.10"/><stop offset="100%" stop-color="#D97706" stop-opacity="0"/></radialGradient></defs><ellipse cx="340" cy="150" rx="340" ry="150" fill="url(#ambientGlow1)"/></svg>
 
           <!-- Top Header Bar -->
           <div class="relative z-10 flex items-center justify-between px-8 pt-6 pb-2">
@@ -892,9 +1173,9 @@
             </button>
             <div class="flex items-center gap-2.5">
               <button type="button" onclick="goToScreen('s6')"
-                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#1A1E29] hover:bg-[#232838] border border-white/10 text-xs font-medium text-slate-200 transition">
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#1C1A18] hover:bg-[#26211C] border border-white/10 text-xs font-medium text-slate-200 transition">
                 <span>My Crate</span>
-                <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">${state.crateItems.length}</span>
+                <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">${state.crateItems.length}</span>
               </button>
               <button type="button" onclick="goToScreen('s5')"
                 class="px-3.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-white transition">
@@ -905,20 +1186,20 @@
 
           <!-- Center Hero + Search + Tier-1 Presets -->
           <div class="relative z-10 max-w-[740px] w-full mx-auto px-6 py-3 flex flex-col items-center text-center">
-            <h1 class="text-4xl sm:text-[42px] font-extrabold tracking-tight text-white leading-[1.1]">
+            <h1 class="text-4xl sm:text-[46px] font-display tracking-tight text-white leading-[1.1]">
               Dig straight to the passage.
             </h1>
             <p class="mt-3 text-[15px] text-slate-400 max-w-[540px] leading-relaxed">
-              Passage-level discovery for music producers — jump straight to the <span class="text-slate-200 font-medium">4–30 second</span> section that matters.
+              Passage-level discovery for music producers — jump straight to the <span class="text-slate-200 font-medium whitespace-nowrap">4–30 second</span> section that matters.
             </p>
 
             <!-- Search Bar -->
-            <div class="mt-5 w-full max-w-[630px] flex items-center bg-[#181C26] border border-white/12 focus-within:border-violet-500 rounded-xl p-1.5 pl-4 shadow-xl shadow-black/30">
+            <div class="mt-5 w-full max-w-[630px] flex items-center bg-[#1A1816] border border-white/12 focus-within:border-amber-500 rounded-lg p-1.5 pl-4 shadow-xl shadow-black/30">
               <input type="text" value="" placeholder="Search passages (e.g. rhodes no drums, 1970s jazz break)..."
-                onkeydown="if(event.key==='Enter') goToScreen('s2')"
+                onkeydown="if(event.key==='Enter') launchDiscoveryFromS1(this.value)"
                 class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 outline-none" />
-              <button type="button" onclick="goToScreen('s2')"
-                class="w-10 h-10 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white flex items-center justify-center transition shadow-md shadow-violet-600/30 shrink-0"
+              <button type="button" onclick="launchDiscoveryFromS1()"
+                class="w-10 h-10 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white flex items-center justify-center transition shadow-md shadow-black/40 shrink-0"
                 title="Search passages">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
@@ -926,7 +1207,7 @@
               </button>
             </div>
 
-            <!-- 3 Tier-1 Preset Rows (All active tags unified in #7C3AED purple) -->
+            <!-- 3 Tier-1 Preset Rows (All active tags unified in #D97706 amber) -->
             <div class="mt-5 w-full max-w-[650px] flex flex-col gap-2.5">
               ${renderRow('Isolation', isoTags)}
               ${renderRow('Instrumentation', instTags)}
@@ -939,16 +1220,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               ${peekCards.map(c => `
                 <button type="button" onclick="openTrackSegment('${c.segId}')"
-                  class="text-left rounded-xl bg-[#181C26] hover:bg-[#1E2331] border ${c.highlight ? 'border-violet-500/50' : 'border-white/10'} px-4 pt-3 pb-3.5 transition group">
+                  class="text-left rounded-lg bg-[#1A1816] hover:bg-[#221F1B] border ${c.highlight ? 'border-amber-500/50' : 'border-white/10'} px-4 pt-3 pb-3.5 transition group">
                   <div class="flex items-center justify-between">
                     <span class="font-mono text-[15px] font-semibold text-white">${c.range}</span>
-                    <span class="w-8 h-8 rounded-full bg-violet-600/20 group-hover:bg-[#7C3AED] text-violet-300 group-hover:text-white flex items-center justify-center transition">
+                    <span class="w-8 h-8 rounded-full bg-amber-600/20 group-hover:bg-[#D97706] text-amber-300 group-hover:text-white flex items-center justify-center transition">
                       <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                     </span>
                   </div>
                   <div class="mt-1 text-xs font-medium text-slate-300 truncate">${c.title}</div>
                   <div class="mt-1.5 flex flex-wrap gap-1">
-                    ${c.tags.map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#232838] text-slate-300 border border-white/[0.07]">${t}</span>`).join('')}
+                    ${c.tags.map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#26211C] text-slate-300 border border-white/[0.07]">${t}</span>`).join('')}
                   </div>
                 </button>
               `).join('')}
@@ -961,142 +1242,298 @@
     }
 
     /* -----------------------------------------------------------------------
-     * 8. SCREEN S2: DISCOVERY RESULTS
-     *    - Full-width grid (no wasted right column)
-     *    - ALL 6 cards strictly match [Rhodes] + [No Vocals] + [No Drums] + [Break]
+     * 8. SCREEN S2: DISCOVERY RESULTS (v5.2 Scalable Facet Panel + Sorting + Breadcrumbs)
      * --------------------------------------------------------------------- */
     function renderS2() {
-      const iso = ['[No Vocals]', '[No Drums]', '[Isolated Drum Break]'];
-      const inst = ['[Rhodes]', '[Guitar]', '[Bass]', '[Brass]'];
-      const role = ['[Intro]', '[Break]', '[Solo Section]', '[Outro]'];
-      const tier2List = ['Lo-Fi / Dusty', 'Jazz-Fusion', 'Syncopated', 'Dark / Minor'];
+      const facetGroups = state.denseMode
+        ? [
+            { id: 'iso', title: 'Isolation', items: ['[No Vocals]', '[No Drums]', '[Drum Break]', '[Solo Instrument]', '[Clean Tail]', '[Acapella]'] },
+            { id: 'inst', title: 'Instrumentation', items: ['[Rhodes]', '[Acoustic Piano]', '[Guitar]', '[Bass]', '[Brass]', '[Strings]', '[Synth]', '[Flute]'] },
+            { id: 'role', title: 'Section Role', items: ['[Break]', '[Intro]', '[Chord Loop]', '[Solo Section]', '[Outro]', '[One-Shot]', '[Turnaround]'] }
+          ]
+        : [
+            { id: 'iso', title: 'Isolation', items: ['[No Vocals]', '[No Drums]', '[Drum Break]', '[Solo Instrument]'] },
+            { id: 'inst', title: 'Instrumentation', items: ['[Rhodes]', '[Acoustic Piano]', '[Guitar]', '[Bass]', '[Brass]'] },
+            { id: 'role', title: 'Section Role', items: ['[Break]', '[Intro]', '[Chord Loop]', '[Solo Section]', '[Outro]'] }
+          ];
 
-      const renderFilterGroup = (title, items) => `
-        <div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">${title}</div>
-          <div class="flex flex-wrap gap-1.5">
-            ${items.map(t => `
-              <button type="button" onclick="toggleS2Tag('${t}')"
-                class="chip-t1 ${state.s2ActiveTags.has(t) ? 'chip-t1-active' : ''}">
-                ${t}
-              </button>
-            `).join('')}
+      const tier2List = state.denseMode
+        ? ['Lo-Fi / Dusty', 'Jazz-Fusion', 'Syncopated', 'Dark / Minor', '70s Soul', 'Jazz-Funk', 'MPB / Fusion', 'Japanese Fusion']
+        : ['Lo-Fi / Dusty', 'Jazz-Fusion', 'Syncopated', 'Dark / Minor', '70s Soul'];
+
+      // Dynamic catalog counts per preset
+      const countForTag = (tag, isTier2 = false) => {
+        if (isTier2) return DISCOVERY_CATALOG.filter(c => c.tier2 === tag).length;
+        return DISCOVERY_CATALOG.filter(c => c.tier1.includes(tag)).length;
+      };
+
+      const fq = state.s2FacetQuery.trim().toLowerCase();
+
+      const renderFilterGroup = (group) => {
+        const matched = group.items.filter(t => !fq || t.toLowerCase().includes(fq));
+        if (matched.length === 0) return '';
+        const isExpanded = state.s2ExpandedFacetGroups.has(group.id) || Boolean(fq);
+        const CAP = 4;
+        const visible = isExpanded ? matched : matched.slice(0, CAP);
+        const hiddenCount = matched.length - visible.length;
+
+        return `
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">${group.title}</span>
+              ${hiddenCount > 0 ? `
+                <button type="button" onclick="toggleS2FacetGroup('${group.id}')" class="text-[10px] text-amber-400 hover:text-amber-300 font-medium">+${hiddenCount} more</button>
+              ` : (isExpanded && !fq && matched.length > CAP ? `
+                <button type="button" onclick="toggleS2FacetGroup('${group.id}')" class="text-[10px] text-slate-400 hover:text-slate-200 font-medium">Less</button>
+              ` : '')}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${visible.map(t => {
+                const cnt = countForTag(t, false);
+                const active = state.s2ActiveTags.has(t);
+                return `
+                  <button type="button" onclick="toggleS2Tag('${escapeHtmlAttr(t)}')" title="${t} (${cnt} passages)"
+                    class="chip-t1 text-[11px] py-0.5 px-2 ${active ? 'chip-t1-active' : ''}">
+                    <span class="chip-label">${t}</span>
+                    <span class="chip-count">${cnt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
           </div>
-        </div>
-      `;
+        `;
+      };
+
+      // Filter catalog dynamically based on active Tier-1, Tier-2, and optional search text
+      const activeT1 = [...state.s2ActiveTags];
+      const activeT2 = [...state.s2ActiveTier2];
+      const sq = state.s2SearchQuery.trim().toLowerCase();
+      // Only treat search box as extra text filter when it isn't the default demo placeholder phrase
+      const applyTextFilter = sq && sq !== 'rhodes no drums';
+
+      const filteredCards = DISCOVERY_CATALOG
+        .map(card => {
+          const t1Matched = activeT1.filter(t => card.tier1.includes(t)).length;
+          const t2Matched = activeT2.length === 0 || activeT2.includes(card.tier2);
+          const allT1Match = activeT1.length === 0 || t1Matched === activeT1.length;
+          const textMatch = !applyTextFilter ||
+            card.title.toLowerCase().includes(sq) ||
+            card.tier2.toLowerCase().includes(sq) ||
+            card.tier1.some(t => t.toLowerCase().includes(sq));
+          return { ...card, t1Matched, passes: allT1Match && t2Matched && textMatch };
+        })
+        .filter(c => c.passes);
+
+      // Dynamic sorting
+      if (state.s2Sort === 'Most agreed') {
+        filteredCards.sort((a, b) => b.agreementScore - a.agreementScore);
+      } else if (state.s2Sort === 'Shortest loop') {
+        filteredCards.sort((a, b) => a.durationSec - b.durationSec);
+      } else if (state.s2Sort === 'Recently added') {
+        filteredCards.sort((a, b) => b.addedOrder - a.addedOrder);
+      } else {
+        // Best match: activeLoop first, then highest agreement
+        filteredCards.sort((a, b) => (b.activeLoop ? 1 : 0) - (a.activeLoop ? 1 : 0) || b.agreementScore - a.agreementScore);
+      }
+
+      // D31 fix 1: honest badge numerator — count active presets actually matched by surviving cards (0/N on empty result)
+      const matchedPresets = activeT1.filter(t => filteredCards.some(c => c.tier1.includes(t))).length;
+      const totalActiveFilters = activeT1.length + activeT2.length;
+      const filteredTier2 = tier2List.filter(d => !fq || d.toLowerCase().includes(fq));
+      const showTier2List = state.s2Tier2Open || (Boolean(fq) && filteredTier2.length > 0);
 
       const inner = `
-        <div class="flex-1 flex flex-col md:flex-row min-h-[688px] bg-[#0F1115]">
-          <!-- Left Sidebar -->
-          <aside class="w-full md:w-[232px] shrink-0 bg-[#151821] border-b md:border-b-0 md:border-r border-white/[0.08] p-4 flex flex-col justify-between">
-            <div class="space-y-5">
+        <div class="flex-1 flex flex-col md:flex-row h-full bg-[#121110] overflow-hidden">
+          <!-- Left Sidebar: Searchable Facet Tree with Counts -->
+          <aside class="w-full md:w-[244px] shrink-0 bg-[#171512] border-b md:border-b-0 md:border-r border-white/[0.08] p-4 flex flex-col justify-between overflow-y-auto sb-scroll">
+            <div class="space-y-4">
               <button type="button" onclick="goToScreen('s1')" class="hover:opacity-90 transition">
                 ${renderUnifiedLogo('w-5 h-5', 'text-[14.5px]')}
               </button>
 
-              ${renderFilterGroup('Isolation', iso)}
-              ${renderFilterGroup('Instrumentation', inst)}
-              ${renderFilterGroup('Section Role', role)}
+              <!-- Facet Search Input (Scales cleanly as catalog presets grow) -->
+              <div class="flex items-center gap-2 bg-[#121110] border border-white/10 focus-within:border-amber-500 rounded-lg px-2.5 py-1.5">
+                <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input id="s2-facet-search" type="text" value="${escapeHtmlAttr(state.s2FacetQuery)}"
+                  oninput="updateS2FacetQuery(this.value)"
+                  placeholder="Filter presets..."
+                  class="flex-1 min-w-0 bg-transparent text-[11.5px] text-white placeholder-slate-500 outline-none" />
+                ${state.s2FacetQuery ? `
+                  <button type="button" onclick="updateS2FacetQuery('')" class="text-[11px] text-slate-400 hover:text-white">✕</button>
+                ` : ''}
+              </div>
+
+              ${facetGroups.map(renderFilterGroup).join('')}
             </div>
 
             <!-- Collapsible Tier-2 Descriptors -->
-            <div class="pt-4 mt-4 border-t border-white/[0.08]">
+            <div class="pt-3.5 mt-4 border-t border-white/[0.08]">
               <button type="button" onclick="toggleS2Tier2()"
                 class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-[#1D2230] hover:bg-[#252B3D] border border-white/10 text-xs font-medium text-slate-300 transition">
-                <span>Tier-2 descriptors</span>
-                <svg class="w-3.5 h-3.5 transition-transform ${state.s2Tier2Open ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <span>Tier-2 descriptors <span class="font-mono text-[10px] text-slate-400">(${tier2List.length})</span></span>
+                <svg class="w-3.5 h-3.5 transition-transform ${showTier2List ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                 </svg>
               </button>
-              ${state.s2Tier2Open ? `
-                <div class="mt-2.5 flex flex-wrap gap-1.5">
-                  ${tier2List.map(d => `
-                    <button type="button" onclick="toggleS2Tier2Chip('${d}')"
-                      class="chip-t2 ${state.s2ActiveTier2.has(d) ? 'chip-t2-active' : ''}">
-                      ${d}
-                    </button>
-                  `).join('')}
+              ${showTier2List ? `
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  ${filteredTier2.map(d => {
+                    const cnt = countForTag(d, true);
+                    return `
+                      <button type="button" onclick="toggleS2Tier2Chip('${escapeHtmlAttr(d)}')"
+                        class="chip-t2 text-[10.5px] ${state.s2ActiveTier2.has(d) ? 'chip-t2-active' : ''}">
+                        <span class="chip-label">${d}</span>
+                        <span class="chip-count">${cnt}</span>
+                      </button>
+                    `;
+                  }).join('')}
                 </div>
               ` : ''}
             </div>
           </aside>
 
-          <!-- Main Full-Width Content Area (NO empty right column) -->
-          <section class="flex-1 flex flex-col p-5 overflow-y-auto sb-scroll">
+          <!-- Main Full-Width Content Area -->
+          <section class="flex-1 flex flex-col p-5 overflow-y-auto sb-scroll min-w-0">
             <!-- Top Search & Navigation Row -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.07]">
-              <div class="flex-1 min-w-[240px] max-w-[540px] flex items-center gap-2.5 bg-[#181C26] border border-white/10 rounded-xl px-3.5 py-2">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-white/[0.07] shrink-0">
+              <div class="flex-1 min-w-[240px] max-w-[540px] flex items-center gap-2.5 bg-[#1A1816] border border-white/10 focus-within:border-amber-500 rounded-lg px-3.5 py-2">
                 <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
                 </svg>
-                <input type="text" value="rhodes no drums"
-                  class="flex-1 bg-transparent text-sm text-white outline-none" />
-                <span class="text-[10.5px] font-mono text-violet-300 bg-violet-500/15 border border-violet-500/30 px-2 py-0.5 rounded">4 presets</span>
+                <input id="s2-main-search" type="text" value="${escapeHtmlAttr(state.s2SearchQuery)}"
+                  oninput="updateS2SearchQuery(this.value)"
+                  placeholder="Search artist, track, or preset..."
+                  class="flex-1 bg-transparent text-sm text-white placeholder-slate-500 outline-none" />
+                <span class="text-[10.5px] font-mono text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded whitespace-nowrap">
+                  ${totalActiveFilters} ${totalActiveFilters === 1 ? 'preset' : 'presets'}
+                </span>
               </div>
 
               <!-- Right Header Controls: My Crate + Avatar -->
               <div class="flex items-center gap-2.5">
                 <button type="button" onclick="goToScreen('s6')"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1A1E29] hover:bg-[#232838] border border-white/10 text-xs font-medium text-slate-200 transition">
-                  <svg class="w-3.5 h-3.5 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#1C1A18] hover:bg-[#26211C] border border-white/10 text-xs font-medium text-slate-200 transition">
+                  <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                   <span>My Crate</span>
-                  <span class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-violet-600/25 text-violet-200">${state.crateItems.length}</span>
+                  <span class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-amber-600/25 text-amber-200">${state.crateItems.length}</span>
                 </button>
                 <button type="button" onclick="goToScreen('s5')" title="Alex 'Kaelo' Miller — Account"
-                  class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 border border-white/20 text-xs font-bold text-white flex items-center justify-center shadow-md">
+                  class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-600 to-orange-700 border border-white/20 text-xs font-bold text-white flex items-center justify-center shadow-md">
                   AK
                 </button>
               </div>
             </div>
 
-            <!-- Grid Header Directly Above Cards -->
-            <div class="flex flex-wrap items-baseline justify-between gap-2 mt-4 mb-3.5">
-              <div class="flex items-center gap-2.5">
-                <h2 class="text-[17px] font-bold text-white tracking-tight">Discovery Results</h2>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/25">4/4 Preset Match</span>
+            <!-- Active Filter Breadcrumbs Bar -->
+            ${totalActiveFilters > 0 ? `
+              <div class="flex flex-wrap items-center gap-1.5 mt-3 shrink-0">
+                <span class="text-[10.5px] font-medium text-slate-500 mr-1">Active:</span>
+                ${activeT1.map(t => `
+                  <button type="button" onclick="toggleS2Tag('${escapeHtmlAttr(t)}')" title="Remove ${t}"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-[11px] font-medium text-amber-200 transition">
+                    <span>${t}</span>
+                    <span class="text-amber-300/80 text-[10px]">✕</span>
+                  </button>
+                `).join('')}
+                ${activeT2.map(d => `
+                  <button type="button" onclick="toggleS2Tier2Chip('${escapeHtmlAttr(d)}')" title="Remove ${d}"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-dashed border-amber-400/60 text-[10.5px] font-medium text-amber-200 transition">
+                    <span>${d}</span>
+                    <span class="text-amber-300/80 text-[10px]">✕</span>
+                  </button>
+                `).join('')}
+                <button type="button" onclick="clearAllS2Filters()"
+                  class="ml-1 text-[11px] text-slate-400 hover:text-white underline underline-offset-2 transition">
+                  Clear all
+                </button>
               </div>
-              <span class="text-xs font-mono text-slate-400">6 matching passages · 4–30 s cue points</span>
+            ` : ''}
+
+            <!-- Grid Header Directly Above Cards (Dynamic Count + Sort) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3 mb-3 shrink-0">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 class="text-[16.5px] font-bold text-white tracking-tight">Discovery Results</h2>
+                ${activeT1.length > 0 ? `
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                    ${matchedPresets}/${activeT1.length} Preset Match
+                  </span>
+                ` : `
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/10">
+                    All Catalog Passages
+                  </span>
+                `}
+                <span class="text-xs font-mono text-slate-400">${filteredCards.length} matching ${filteredCards.length === 1 ? 'passage' : 'passages'}</span>
+              </div>
+
+              <!-- Sort Control -->
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-400">Sort:</span>
+                <div class="relative">
+                  <select onchange="setS2Sort(this.value)"
+                    class="appearance-none rounded-lg bg-[#1A1816] border border-white/10 focus:border-amber-500 pl-2.5 pr-7 py-1 text-[11.5px] font-medium text-slate-200 outline-none cursor-pointer">
+                    ${['Best match', 'Most agreed', 'Shortest loop', 'Recently added'].map(opt => `
+                      <option value="${opt}" ${state.s2Sort === opt ? 'selected' : ''}>${opt}</option>
+                    `).join('')}
+                  </select>
+                  <svg class="w-3 h-3 text-slate-400 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+              </div>
             </div>
 
-            <!-- 3x2 Passage Cards Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 flex-1">
-              ${DISCOVERY_CARDS.map(card => `
-                <article onclick="openTrackSegment('seg-2')"
-                  class="cursor-pointer group relative rounded-xl bg-[#1A1E29] hover:bg-[#1F2433] border ${card.activeLoop ? 'loop-active-ring' : 'border-white/[0.08] hover:border-violet-500/45'} overflow-hidden flex flex-col transition">
-                  <!-- Top-left Red Auto-Loop Badge (Strictly for active looping card) -->
-                  ${card.activeLoop ? `
-                    <div class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-semibold shadow-lg shadow-red-600/40">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg>
-                      <span>Auto-Loop</span>
-                    </div>
-                  ` : ''}
+            <!-- Passage Cards Grid -->
+            ${filteredCards.length === 0 ? `
+              <div class="flex-1 rounded-lg border border-dashed border-white/15 flex flex-col items-center justify-center text-center p-8">
+                <p class="text-sm font-semibold text-slate-200">No passages match this exact filter combination</p>
+                <p class="mt-1 text-xs text-slate-400">Try removing one preset from the breadcrumbs above or clearing filters.</p>
+                <button type="button" onclick="clearAllS2Filters()" class="mt-4 px-4 py-2 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-xs font-semibold text-white transition">Reset all filters</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                ${filteredCards.map(card => `
+                  <article onclick="openTrackSegment('${card.segId || 'seg-2'}')"
+                    class="cursor-pointer group relative rounded-lg bg-[#1C1A18] hover:bg-[#221F1B] border ${card.activeLoop ? 'loop-active-ring' : 'border-white/[0.08] hover:border-amber-500/45'} overflow-hidden flex flex-col transition">
+                    <!-- Top-left Red Auto-Loop Badge (Strictly for active looping card) -->
+                    ${card.activeLoop ? `
+                      <div class="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-semibold shadow-lg shadow-red-600/40">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg>
+                        <span>Auto-Loop</span>
+                      </div>
+                    ` : ''}
 
-                  <!-- Artwork Thumbnail -->
-                  <div class="relative aspect-[16/9] w-full overflow-hidden bg-[#12151E]">
-                    ${renderArtwork(card.art, 'card')}
-                    <div class="absolute bottom-2 right-2 font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-black/75 text-white border border-white/15 backdrop-blur-sm">
-                      ${card.range} <span class="text-slate-300 font-normal">(${card.duration})</span>
+                    <!-- Agreement Badge Top-Right -->
+                    <div class="absolute top-2 right-2 z-10 font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/70 text-slate-200 border border-white/15 backdrop-blur-sm" title="Community tag agreement score">
+                      ${card.agreementScore}% agree
                     </div>
-                  </div>
 
-                  <!-- Card Metadata & Tags -->
-                  <div class="p-3 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 class="text-[13.5px] font-semibold text-white group-hover:text-violet-200 transition truncate">${card.title}</h3>
-                      <div class="mt-2 flex flex-wrap gap-1">
-                        ${card.tier1.map(t => `<span class="text-[10.5px] px-1.5 py-0.5 rounded bg-[#232838] text-slate-200 border border-[#32384D]">${t}</span>`).join('')}
+                    <!-- Artwork Thumbnail -->
+                    <div class="relative aspect-[16/9] w-full overflow-hidden bg-[#12151E]">
+                      ${renderArtwork(card.art, 'card')}
+                      <div class="absolute bottom-2 right-2 font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-black/75 text-white border border-white/15 backdrop-blur-sm">
+                        ${card.range} <span class="text-slate-300 font-normal">(${card.duration})</span>
                       </div>
                     </div>
-                    <div class="mt-2.5 pt-2 border-t border-white/[0.06] flex items-center justify-between">
-                      <span class="chip-t2 text-[10px]">${card.tier2}</span>
-                      <span class="text-[11px] font-medium text-violet-400 group-hover:text-violet-300 flex items-center gap-1">
-                        Audition →
-                      </span>
+
+                    <!-- Card Metadata & Tags -->
+                    <div class="p-3 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 class="text-[13px] font-semibold text-white group-hover:text-amber-200 transition truncate">${card.title}</h3>
+                        <div class="mt-1.5 flex flex-wrap gap-1">
+                          ${card.tier1.slice(0, 4).map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#26211C] text-slate-200 border border-[#3A342C]">${t}</span>`).join('')}
+                        </div>
+                      </div>
+                      <div class="mt-2 pt-2 border-t border-white/[0.06] flex items-center justify-between">
+                        <span class="chip-t2 text-[10px]">${card.tier2}</span>
+                        <span class="text-[11px] font-medium text-amber-400 group-hover:text-amber-300 flex items-center gap-1">
+                          Audition →
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              `).join('')}
-            </div>
+                  </article>
+                `).join('')}
+              </div>
+            `}
           </section>
         </div>
       `;
@@ -1105,19 +1542,42 @@
     }
 
     /* -----------------------------------------------------------------------
-     * 9. REUSABLE TRACK VIEW ENGINE (Used for S3 AND Clean Background of S4 & S5)
-     *    Guarantees 100% synchronization & ZERO background artifacts in modals!
+     * 9. REUSABLE TRACK VIEW ENGINE (v5.2: Fits 1366x768 Above Fold, Compact
+     *    Docked Tag Bar with Cap+Popover & Agreement Counts, Interactive Chips,
+     *    Hover-Brushing, Colorblind-Safe Dashed Channel, Non-Duplicate Drawer)
      * --------------------------------------------------------------------- */
     function renderS3Inner({ interactive = true } = {}) {
-      const activeSeg = TRACK_SEGMENTS.find(s => s.id === state.activeSegmentId) || TRACK_SEGMENTS[2];
+      const segments = getSegments();
+      const activeSeg = segments.find(s => s.id === state.activeSegmentId) || segments[0];
+      const primaryAnchor = getPrimaryInstrumentAnchor(activeSeg);
       const clickAttr = (fn) => interactive ? `onclick="${fn}"` : '';
 
+      // Ranked tags (Most agreed first) with cap of 5 visible chips + "+N more" popover
+      const rankedTags = getRankedTags(activeSeg);
+      const VISIBLE_CAP = 5;
+      const visibleTags = rankedTags.slice(0, VISIBLE_CAP);
+      const overflowTags = rankedTags.slice(VISIBLE_CAP);
+
+      const renderInteractiveChip = (item, inPopover = false) => {
+        const cls = item.isTier2 ? 'chip-t2 text-[10.5px]' : 'chip-t1 chip-t1-active text-[11px]';
+        const brushOn = interactive ? `onmouseenter="applyTimelineBrushing('${escapeHtmlAttr(item.tag)}')" onmouseleave="applyTimelineBrushing(null)"` : '';
+        const clickAction = interactive ? `onclick="branchByTag('${escapeHtmlAttr(item.tag)}', ${item.isTier2})"` : '';
+        return `
+          <button type="button" ${clickAction} ${brushOn}
+            title="Click to dig passages with ${item.tag} · Hover to highlight on timeline (${item.count} agreements)"
+            class="${cls} ${inPopover ? 'py-1 px-2.5' : ''}">
+            <span class="chip-label">${item.tag}</span>
+            <span class="chip-count">${item.count}</span>
+          </button>
+        `;
+      };
+
       return `
-        <div class="flex-1 flex flex-col min-h-[688px] bg-[#0F1115]">
-          <!-- Main 3-Column Workspace -->
-          <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-            <!-- Left Sidebar: Navigation + Berrypicking Active Tags -->
-            <aside class="w-full lg:w-[224px] shrink-0 bg-[#151821] border-b lg:border-b-0 lg:border-r border-white/[0.08] p-4 flex flex-col justify-between">
+        <div class="flex-1 flex flex-col h-full bg-[#121110] overflow-hidden">
+          <!-- Main 3-Column Workspace (fills remaining height above fixed 52px transport) -->
+          <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
+            <!-- Left Sidebar: Navigation -->
+            <aside class="w-full lg:w-[214px] shrink-0 bg-[#171512] border-b lg:border-b-0 lg:border-r border-white/[0.08] p-4 flex flex-col justify-between">
               <div class="space-y-4">
                 <button type="button" ${clickAttr("goToScreen('s1')")} class="hover:opacity-90 transition">
                   ${renderUnifiedLogo('w-5 h-5', 'text-[14.5px]')}
@@ -1126,30 +1586,30 @@
                 <!-- Explicit Back to Results & Crate Navigation -->
                 <div class="space-y-2 pt-1">
                   <button type="button" ${clickAttr("goToScreen('s2')")}
-                    class="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1E2331] hover:bg-[#262C3D] border border-white/10 text-xs font-medium text-slate-200 transition">
+                    class="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-[#221F1B] hover:bg-[#2A2620] border border-white/10 text-xs font-medium text-slate-200 transition">
                     <span>← Back to results</span>
                   </button>
                   <button type="button" ${clickAttr("goToScreen('s6')")}
                     class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.07] text-xs font-medium text-slate-300 transition">
                     <span>My Crate</span>
-                    <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300">${state.crateItems.length}</span>
+                    <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">${state.crateItems.length}</span>
                   </button>
                 </div>
 
-                <!-- Berrypicking Active Tags Panel (Aligned with H2 & F0) -->
-                <div class="pt-4 border-t border-white/[0.08]">
-                  <div class="text-[10.5px] font-semibold uppercase tracking-wider text-violet-300 mb-1">Berrypicking · Active Tags</div>
-                  <p class="text-[11px] text-slate-400 leading-snug mb-3">Branch from this segment's presets to matching passages across catalog.</p>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${activeSeg.tier1.map(t => `<span class="chip-t1 chip-t1-active text-[11px]">${t}</span>`).join('')}
+                <!-- Track Context Meta (compact, non-duplicated) -->
+                <div class="pt-3 border-t border-white/[0.06] space-y-1.5 text-[11px] text-slate-400">
+                  <div class="flex items-center justify-between">
+                    <span>Total passages</span>
+                    <span class="font-mono text-slate-200">${segments.length}</span>
                   </div>
-                  <div class="mt-2 flex flex-wrap gap-1.5">
-                    ${activeSeg.tier2.map(d => `<span class="chip-t2 text-[10.5px]">${d}</span>`).join('')}
+                  <div class="flex items-center justify-between">
+                    <span>Active loop</span>
+                    <span class="font-mono text-red-300">${activeSeg.duration}</span>
                   </div>
-                  <button type="button" ${clickAttr("goToScreen('s2')")}
-                    class="mt-3.5 w-full py-2 px-3 rounded-lg bg-violet-600/15 hover:bg-violet-600/25 border border-violet-500/35 text-[11.5px] font-semibold text-violet-200 transition text-center">
-                    Find similar passages →
-                  </button>
+                  <div class="flex items-center justify-between">
+                    <span>Tag agreement</span>
+                    <span class="font-mono text-amber-300">${rankedTags[0]?.count || 0} votes top</span>
+                  </div>
                 </div>
               </div>
 
@@ -1160,139 +1620,209 @@
               </div>
             </aside>
 
-            <!-- Center Stage: Track Header + YouTube IFrame + Interactive Segmented Timeline -->
-            <main class="flex-1 flex flex-col p-5 justify-between min-w-0">
-              <!-- Track Header + Prominent Save Passage CTA -->
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <h1 class="text-[17px] font-bold text-white tracking-tight">Ryo Fukui — Scenery</h1>
-                    <span class="text-slate-500">·</span>
-                    <span class="text-xs font-medium text-slate-400">YouTube</span>
-                    <span class="text-slate-500">·</span>
-                    <span class="font-mono text-xs text-slate-300">5:12</span>
-                  </div>
-                </div>
-                <button type="button" ${clickAttr("goToScreen('s4')")}
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-xs font-semibold text-white shadow-lg shadow-violet-600/30 transition shrink-0">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
-                  <span>Save passage</span>
-                </button>
-              </div>
-
-              <!-- Embedded YouTube IFrame Player (NFR-01 Compliant Visuals) -->
-              <div class="relative w-full aspect-[16/9] max-h-[385px] rounded-xl overflow-hidden bg-black border border-white/10 shadow-2xl">
-                ${renderArtwork('ryo', 'player')}
-
-                <!-- Top-left YouTube IFrame Title Overlay -->
-                <div class="absolute top-0 inset-x-0 bg-gradient-to-b from-black/80 via-black/35 to-transparent px-4 py-3 flex items-center justify-between">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-7 h-7 rounded-full bg-amber-700/80 border border-white/25 flex items-center justify-center text-[10px] font-bold text-amber-100 shrink-0">TR</div>
-                    <span class="text-xs font-medium text-white/95 truncate drop-shadow">Ryo Fukui - Scenery (1976) [Full Album Track]</span>
-                  </div>
-                  <span class="hidden sm:inline-flex items-center gap-1 text-[10.5px] font-mono px-2 py-0.5 rounded bg-black/65 text-red-300 border border-red-500/40">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#EF4444]"></span>
-                    LOOP ${activeSeg.range}
-                  </span>
-                </div>
-
-                <!-- Center subtle play/pause indicator on hover -->
-                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  ${!state.isPlaying ? `
-                    <div class="w-14 h-10 rounded-xl bg-[#FF0000]/90 flex items-center justify-center shadow-xl">
-                      <svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <!-- Center Stage: Track Header + Player (sized for 1366x768) + Timeline + Docked Tag Bar -->
+            <main class="flex-1 flex flex-col justify-between px-5 py-3.5 min-w-0 overflow-hidden">
+              <!-- Top Section: Header + Player -->
+              <div class="flex flex-col min-h-0">
+                <!-- Track Header + Prominent Save Passage CTA -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 shrink-0">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h1 class="text-[16.5px] font-bold text-white tracking-tight">Ryo Fukui — Scenery</h1>
+                      <span class="text-slate-500">·</span>
+                      <span class="text-xs font-medium text-slate-400">YouTube</span>
+                      <span class="text-slate-500">·</span>
+                      <span class="font-mono text-xs text-slate-300">5:12</span>
                     </div>
-                  ` : ''}
+                  </div>
+                  <button type="button" ${clickAttr("goToScreen('s4')")}
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-xs font-semibold text-white shadow-lg shadow-black/40 transition shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                    <span>Save passage</span>
+                  </button>
                 </div>
 
-                <!-- Bottom YouTube IFrame Bar & Official-Style Watch on YouTube Badge (NFR-01) -->
-                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3.5 pt-6 pb-2.5">
-                  <!-- Thin YouTube timeline bar with red active loop zone -->
-                  <div class="relative w-full h-1 bg-white/25 rounded-full mb-2.5 overflow-hidden">
-                    <div class="absolute left-0 top-0 bottom-0 w-[44%] bg-white/40"></div>
-                    <div class="absolute left-[41%] top-0 bottom-0 w-[6%] bg-[#EF4444]"></div>
-                  </div>
-                  <div class="flex items-center justify-between text-[11px] text-white/90">
-                    <div class="flex items-center gap-3 font-mono text-[10.5px]">
-                      <span>2:13 / 5:12</span>
-                      <span class="text-slate-300 hidden sm:inline">seekTo() cue-locked</span>
+                <!-- Embedded YouTube IFrame Player (Calibrated height: fits 1366x768 above fold!) -->
+                <div class="relative w-full h-[270px] sm:h-[304px] rounded-lg overflow-hidden bg-black border border-white/10 shadow-2xl shrink-0">
+                  ${renderArtwork('ryo', 'player')}
+
+                  <!-- Top-left YouTube IFrame Title Overlay -->
+                  <div class="absolute top-0 inset-x-0 bg-gradient-to-b from-black/80 via-black/35 to-transparent px-4 py-2.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-6 h-6 rounded-full bg-amber-700/80 border border-white/25 flex items-center justify-center text-[10px] font-bold text-amber-100 shrink-0">TR</div>
+                      <span class="text-xs font-medium text-white/95 truncate drop-shadow">Ryo Fukui - Scenery (1976) [Full Album Track]</span>
                     </div>
-                    <!-- NFR-01 YouTube Watermark / Pill -->
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-black/75 border border-white/15">
-                      <span class="text-[10px] text-slate-300">Watch on</span>
-                      <span class="inline-flex items-center gap-1 font-sans font-bold tracking-tight text-white text-[11.5px]">
-                        <span class="w-4 h-3 rounded-[3px] bg-[#FF0000] inline-flex items-center justify-center">
-                          <svg class="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span class="hidden sm:inline-flex items-center gap-1 text-[10.5px] font-mono px-2 py-0.5 rounded bg-black/65 text-red-300 border border-red-500/40">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#EF4444]"></span>
+                      LOOP ${activeSeg.range}
+                    </span>
+                  </div>
+
+                  <!-- Center play indicator when paused -->
+                  <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    ${!state.isPlaying ? `
+                      <div class="w-14 h-10 rounded-lg bg-[#FF0000]/90 flex items-center justify-center shadow-xl">
+                        <svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <!-- Bottom YouTube IFrame Bar & Official-Style Watch on YouTube Badge (NFR-01) -->
+                  <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3.5 pt-5 pb-2">
+                    <div class="relative w-full h-1 bg-white/25 rounded-full mb-2 overflow-hidden">
+                      <div class="absolute left-0 top-0 bottom-0 w-[44%] bg-white/40"></div>
+                      <div class="absolute left-[41%] top-0 bottom-0 w-[6%] bg-[#EF4444]"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-white/90">
+                      <div class="flex items-center gap-3 font-mono text-[10.5px]">
+                        <span>2:13 / 5:12</span>
+                        <span class="text-slate-300 hidden sm:inline">seekTo() cue-locked</span>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-black/75 border border-white/15">
+                        <span class="text-[10px] text-slate-300">Watch on</span>
+                        <span class="inline-flex items-center gap-1 font-sans font-bold tracking-tight text-white text-[11px]">
+                          <span class="w-4 h-3 rounded-[3px] bg-[#FF0000] inline-flex items-center justify-center">
+                            <svg class="w-2 h-2 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                          </span>
+                          YouTube
                         </span>
-                        YouTube
-                      </span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Interactive Segmented Timeline (0:00 — 5:12) -->
-              <div class="mt-4">
-                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
+              <!-- Middle Section: Interactive Segmented Timeline (Colorblind-Safe Dashed Channel + Hover-Brushing) -->
+              <div class="mt-3 shrink-0">
+                <div class="flex items-center justify-between text-[10.5px] font-mono text-slate-400 mb-1">
                   <span>0:00</span>
-                  <span class="font-sans text-[11px] text-slate-400">Interactive Segmented Timeline · Click any cue block to audition</span>
+                  <span class="font-sans text-[10.5px] text-slate-400">Segmented Timeline · Click cue to audition · Hover tag chip below to brush</span>
                   <span>5:12</span>
                 </div>
-                <div class="w-full bg-[#151821] border border-white/[0.08] rounded-xl p-1.5 flex items-stretch gap-1.5">
-                  ${TRACK_SEGMENTS.map(seg => {
-                    const isAct = seg.id === state.activeSegmentId;
+                <div class="w-full bg-[#171512] border border-white/[0.08] rounded-lg p-1.5 flex items-stretch gap-1.5 overflow-x-auto sb-scroll">
+                  ${segments.map(seg => {
+                    const isAct = seg.id === activeSeg.id;
+                    const isRel = !isAct && primaryAnchor && seg.tier1.includes(primaryAnchor);
+                    const allSegTags = [...seg.tier1, ...seg.tier2].join('|');
                     return `
-                      <button type="button" ${clickAttr(`selectSegment('${seg.id}')`)}
+                      <button type="button"
+                        data-timeline-seg="1"
+                        data-seg-id="${seg.id}"
+                        data-active="${isAct ? '1' : '0'}"
+                        data-default-rel="${isRel ? '1' : '0'}"
+                        data-tags="${escapeHtmlAttr(allSegTags)}"
+                        ${clickAttr(`selectSegment('${seg.id}')`)}
                         style="flex-basis:${seg.widthPct}%"
-                        class="flex-1 min-w-0 text-left rounded-lg px-2.5 py-2 border transition relative overflow-hidden ${isAct ? 'bg-[#2B151A] loop-active-ring text-white' : seg.colorClass + ' hover:brightness-125'}">
+                        class="flex-1 ${segments.length > 5 ? 'min-w-[92px]' : 'min-w-0'} text-left rounded-lg px-2.5 py-1.5 border transition relative overflow-hidden ${isAct ? 'bg-[#2B151A] loop-active-ring text-white' : isRel ? 'timeline-related-ring hover:brightness-125' : seg.colorClass + ' hover:brightness-125'}">
                         <div class="flex items-center justify-between gap-1">
                           <span class="text-[11px] font-semibold truncate">${seg.shortLabel}</span>
                           ${isAct ? `
                             <svg class="w-3.5 h-3.5 text-[#EF4444] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg>
-                          ` : ''}
+                          ` : `
+                            <span data-rel-badge="1" class="${isRel ? 'inline-flex' : 'hidden'} items-center justify-center font-mono text-[9.5px] leading-none px-1 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/40 shrink-0" title="Matches ${primaryAnchor || 'hovered tag'}">≈</span>
+                          `}
                         </div>
-                        <div class="font-mono text-[10.5px] mt-0.5 ${isAct ? 'text-red-200' : 'text-slate-400'}">${seg.range}</div>
+                        <div class="font-mono text-[10px] mt-0.5 ${isAct ? 'text-red-200' : 'text-slate-400'}">${seg.range}</div>
                       </button>
                     `;
                   }).join('')}
                 </div>
+                <!-- Dynamic, Colorblind-Safe Legend -->
+                <div class="flex flex-wrap items-center gap-4 mt-1.5 text-[10px] text-slate-400">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-4 h-2 rounded-sm bg-[#2A171C] border border-[#EF4444]"></span>
+                    <span>Selected · Auto-Loop</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-4 h-2 rounded-sm bg-amber-600/20 border border-dashed border-[#F59E0B]"></span>
+                    <span id="timeline-legend-rel" data-default-label="${primaryAnchor ? `Also has ${escapeHtmlAttr(primaryAnchor)} (≈)` : 'No shared instrument'}">${primaryAnchor ? `Also has ${primaryAnchor} (≈)` : 'No shared instrument'}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-4 h-2 rounded-sm bg-[#242019] border border-[#3A342C]"></span>
+                    <span>Other sections</span>
+                  </span>
+                </div>
               </div>
+
+              <!-- Bottom Section: Compact Docked Tag Bar (Always Above Fold, Cap=5 + Popover, Clickable Chips) -->
+              <section class="relative mt-2.5 bg-[#1A1816] border border-white/[0.09] rounded-lg px-3.5 py-2.5 shrink-0">
+                <!-- Single compact header row with inline Find Similar CTA -->
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <h3 class="text-[12.5px] font-semibold text-white whitespace-nowrap">
+                      Tags for <span class="font-mono text-amber-300">${activeSeg.range}</span>
+                    </h3>
+                    <span class="text-slate-600">·</span>
+                    <span class="text-[10.5px] text-slate-400 truncate">Most agreed first · click chip to dig, hover to brush</span>
+                  </div>
+                  <button type="button" ${clickAttr("findSimilarBundle()")}
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-600/15 hover:bg-amber-600/25 border border-amber-500/35 text-[11px] font-semibold text-amber-200 transition shrink-0">
+                    <span>Find similar (${activeSeg.tier1.length}) →</span>
+                  </button>
+                </div>
+
+                <!-- Single-row capped chip strip (max 5 + "+N more" popover trigger) -->
+                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                  ${visibleTags.map(item => renderInteractiveChip(item, false)).join('')}
+                  ${overflowTags.length > 0 ? `
+                    <button type="button" ${clickAttr("toggleS3TagsPopover()")}
+                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold transition border ${state.s3TagsPopoverOpen ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-[#26211C] hover:bg-[#322B24] border-white/15 text-slate-200'}">
+                      <span>+${overflowTags.length} more</span>
+                    </button>
+                  ` : ''}
+                </div>
+
+                <!-- Floating Overflow Popover (opens upward so transport bar never shifts!) -->
+                ${overflowTags.length > 0 && state.s3TagsPopoverOpen ? `
+                  <div class="absolute bottom-full right-0 mb-2 w-[360px] max-w-[92%] rounded-lg bg-[#1F1C19] border border-amber-500/40 shadow-[0_16px_44px_rgba(0,0,0,0.8)] p-3 z-30">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[11px] font-semibold text-white">More tags for <span class="font-mono text-amber-300">${activeSeg.range}</span> <span class="text-slate-400 font-normal">(${overflowTags.length})</span></span>
+                      <button type="button" ${clickAttr("toggleS3TagsPopover()")} class="w-5 h-5 rounded hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center text-xs">✕</button>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${overflowTags.map(item => renderInteractiveChip(item, true)).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </section>
             </main>
 
-            <!-- Right Drawer: Passages (100% Synchronized with Timeline) -->
-            <aside class="w-full lg:w-[264px] shrink-0 bg-[#151821] border-t lg:border-t-0 lg:border-l border-white/[0.08] p-4 flex flex-col">
-              <div class="flex items-center justify-between mb-3">
-                <h2 class="text-[14px] font-bold text-white">Passages <span class="text-slate-400 font-normal">· 4</span></h2>
+            <!-- Right Drawer: Structural Passage Index (NO full tag duplication!) -->
+            <aside class="w-full lg:w-[258px] shrink-0 bg-[#171512] border-t lg:border-t-0 lg:border-l border-white/[0.08] p-3.5 flex flex-col min-h-0 overflow-hidden">
+              <div class="flex items-center justify-between mb-2.5 shrink-0">
+                <h2 class="text-[13.5px] font-bold text-white">Passages <span class="text-slate-400 font-normal">· ${segments.length}</span></h2>
                 <span class="text-[10.5px] font-mono text-slate-400">4–30 s</span>
               </div>
 
-              <div class="space-y-2.5 flex-1 overflow-y-auto sb-scroll pr-0.5">
-                ${TRACK_SEGMENTS.map(seg => {
-                  const isAct = seg.id === state.activeSegmentId;
+              <div class="space-y-2 flex-1 min-h-0 overflow-y-auto sb-scroll pr-0.5">
+                ${segments.map(seg => {
+                  const isAct = seg.id === activeSeg.id;
+                  const segRanked = getRankedTags(seg);
+                  const topTwo = segRanked.filter(x => !x.isTier2).slice(0, 2);
+                  const remainingCount = Math.max(0, segRanked.length - topTwo.length);
                   return `
                     <div ${clickAttr(`selectSegment('${seg.id}')`)}
-                      class="cursor-pointer rounded-xl p-3 border transition ${isAct ? 'bg-[#21161C] loop-active-ring' : 'bg-[#1A1E29] border-white/[0.08] hover:border-white/20'}">
-                      <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                          <span class="font-mono text-[13.5px] font-semibold text-white">${seg.range}</span>
+                      class="cursor-pointer rounded-lg px-3 py-2.5 border transition ${isAct ? 'bg-[#21161C] loop-active-ring' : 'bg-[#1C1A18] border-white/[0.08] hover:border-white/20'}">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <span class="font-mono text-[13px] font-semibold text-white">${seg.range}</span>
                           <span class="font-mono text-[10px] text-slate-400">(${seg.duration})</span>
                         </div>
                         ${isAct ? `
-                          <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#EF4444]/20 border border-[#EF4444]/50 text-[10px] font-semibold text-red-300">
-                            <svg class="w-3 h-3 text-[#EF4444]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg>
+                          <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#EF4444]/20 border border-[#EF4444]/50 text-[9.5px] font-semibold text-red-300 shrink-0">
+                            <svg class="w-2.5 h-2.5 text-[#EF4444]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg>
                             Loop
                           </span>
                         ` : `
-                          <span class="w-6 h-6 rounded-full bg-white/5 text-slate-300 flex items-center justify-center">
-                            <svg class="w-3 h-3 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                          <span class="w-5 h-5 rounded-full bg-white/5 text-slate-300 flex items-center justify-center shrink-0">
+                            <svg class="w-2.5 h-2.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                           </span>
                         `}
                       </div>
-                      <div class="mt-2 flex flex-wrap gap-1">
-                        ${seg.tier1.map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#232838] text-slate-200 border border-[#32384D]">${t}</span>`).join('')}
-                      </div>
-                      <div class="mt-1.5 flex flex-wrap gap-1">
-                        ${seg.tier2.map(d => `<span class="chip-t2 text-[9.5px] py-0.5">${d}</span>`).join('')}
+                      <!-- Compact 1-line structural summary: top 2 Tier-1 tags + overflow count -->
+                      <div class="mt-1.5 flex items-center gap-1 overflow-hidden">
+                        ${topTwo.map(item => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#26211C] text-slate-200 border border-[#3A342C] truncate">${item.tag}</span>`).join('')}
+                        ${remainingCount > 0 ? `<span class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-white/[0.05] text-slate-400 border border-white/10 shrink-0">+${remainingCount}</span>` : ''}
                       </div>
                     </div>
                   `;
@@ -1301,18 +1831,18 @@
             </aside>
           </div>
 
-          <!-- Clean Bottom Transport Bar (NO ambiguous red toggle next to volume!) -->
-          <footer class="h-14 shrink-0 bg-[#13161E] border-t border-white/[0.08] px-5 flex items-center justify-between gap-4">
+          <!-- Clean Pinned Bottom Transport Bar (52px, always visible above fold) -->
+          <footer class="h-[52px] shrink-0 bg-[#13161E] border-t border-white/[0.08] px-5 flex items-center justify-between gap-4">
             <div class="flex items-center gap-2.5">
               <button type="button" ${clickAttr('stepSegment(-1)')} title="Previous passage"
                 class="w-8 h-8 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
               </button>
               <button type="button" ${clickAttr('togglePlay()')} title="Play / Pause"
-                class="w-9 h-9 rounded-full bg-white text-[#0F1115] hover:bg-slate-200 flex items-center justify-center transition shadow">
+                class="w-8 h-8 rounded-full bg-white text-[#121110] hover:bg-slate-200 flex items-center justify-center transition shadow">
                 ${state.isPlaying
-                  ? `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`
-                  : `<svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
+                  ? `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`
+                  : `<svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
                 }
               </button>
               <button type="button" ${clickAttr('stepSegment(1)')} title="Next passage"
@@ -1323,13 +1853,13 @@
               <!-- Red Glowing Auto-Loop Button + Clear Status Pill -->
               <div class="h-5 w-px bg-white/10 mx-1"></div>
               <button type="button" ${clickAttr('toggleLoop()')}
-                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition ${state.loopEnabled ? 'loop-btn-glow text-white' : 'bg-[#232838] text-slate-300 border border-white/10'}">
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold transition ${state.loopEnabled ? 'loop-btn-glow text-white' : 'bg-[#26211C] text-slate-300 border border-white/10'}">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg>
-                <span class="font-mono text-[11.5px]">Looping ${activeSeg.range}</span>
+                <span class="font-mono text-[11px]">Looping ${activeSeg.range}</span>
               </button>
             </div>
 
-            <!-- Right: ONLY Clean Speaker Icon + Volume Slider -->
+            <!-- Right: Clean Speaker Icon + Volume Slider -->
             <div class="flex items-center gap-2.5">
               <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/>
@@ -1346,26 +1876,26 @@
     }
 
     /* -----------------------------------------------------------------------
-     * 10. SCREEN S3 MOBILE: TRACK VIEW (iPhone Pro Frame)
-     *     - Back arrow in top-left header (NOT in bottom controls)
-     *     - Save bookmark button in top-right header
-     *     - Timeline highlight == Active card directly below (2:10–2:18)
+     * 10. SCREEN S3 MOBILE: TRACK VIEW (iPhone Pro Frame, synced with Dense mode)
      * --------------------------------------------------------------------- */
     function renderS3Mobile() {
-      const activeIdx = TRACK_SEGMENTS.findIndex(s => s.id === state.activeSegmentId);
-      const activeSeg = TRACK_SEGMENTS[activeIdx] || TRACK_SEGMENTS[2];
-      const nextSeg = TRACK_SEGMENTS[(activeIdx + 1) % TRACK_SEGMENTS.length];
+      const segments = getSegments();
+      const activeIdx = Math.max(0, segments.findIndex(s => s.id === state.activeSegmentId));
+      const activeSeg = segments[activeIdx] || segments[0];
+      const nextSeg = segments[(activeIdx + 1) % segments.length];
+      const ranked = getRankedTags(activeSeg);
+      const mobileVisible = ranked.slice(0, 4);
+      const mobileOverflow = Math.max(0, ranked.length - mobileVisible.length);
 
       return `
         <div class="py-2 flex items-center justify-center">
           <!-- Realistic Dark iPhone Pro Frame -->
           <div class="w-[378px] rounded-[50px] bg-[#0B0D12] p-[11px] iphone-shadow relative">
             <!-- Inner Screen -->
-            <div class="w-full h-[760px] rounded-[40px] bg-[#0F1115] overflow-hidden flex flex-col justify-between relative border border-white/[0.06]">
+            <div class="w-full h-[760px] rounded-[40px] bg-[#121110] overflow-hidden flex flex-col justify-between relative border border-white/[0.06]">
               <!-- iOS Status Bar + Dynamic Island -->
               <div class="px-6 pt-3.5 pb-2 flex items-center justify-between text-[12px] font-semibold text-white shrink-0">
                 <span>9:41</span>
-                <!-- Dynamic Island -->
                 <div class="w-[104px] h-[27px] bg-black rounded-full border border-white/[0.06] flex items-center justify-end pr-2.5">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#141826] border border-white/10"></span>
                 </div>
@@ -1376,18 +1906,18 @@
                 </div>
               </div>
 
-              <!-- Mobile Header: Back Arrow Left, Track Title Center, Save Button Right -->
+              <!-- Mobile Header -->
               <div class="px-4 py-2 flex items-center justify-between gap-2 border-b border-white/[0.07]">
                 <button type="button" onclick="goToScreen('s2')" title="Back to Discovery"
-                  class="w-9 h-9 rounded-xl bg-[#1A1E29] hover:bg-[#242A3B] border border-white/10 text-slate-200 flex items-center justify-center transition shrink-0">
+                  class="w-9 h-9 rounded-lg bg-[#1C1A18] hover:bg-[#242A3B] border border-white/10 text-slate-200 flex items-center justify-center transition shrink-0">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
                 <div class="text-center min-w-0">
                   <div class="text-[13.5px] font-bold text-white truncate">Ryo Fukui — Scenery</div>
-                  <div class="text-[10.5px] font-mono text-slate-400">YouTube · 5:12</div>
+                  <div class="text-[10.5px] font-mono text-slate-400">YouTube · 5:12 · ${segments.length} passages</div>
                 </div>
                 <button type="button" onclick="goToScreen('s4')"
-                  class="inline-flex items-center gap-1 px-2.5 h-9 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-[11.5px] font-semibold text-white shadow-md shadow-violet-600/30 transition shrink-0">
+                  class="inline-flex items-center gap-1 px-2.5 h-9 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-[11.5px] font-semibold text-white shadow-md shadow-black/40 transition shrink-0">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-4-7 4V5z"/></svg>
                   <span>Save</span>
                 </button>
@@ -1399,9 +1929,9 @@
                 <span class="font-mono text-[10px] text-red-300 bg-red-500/15 border border-red-500/30 px-2 py-0.5 rounded-full">Auto-Loop ON</span>
               </div>
 
-              <!-- Embedded YouTube Video Player (NFR-01 Compliant Badge) -->
+              <!-- Embedded YouTube Video Player -->
               <div class="px-4 pt-2.5">
-                <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-black border border-white/10 shadow-xl">
+                <div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-black border border-white/10 shadow-xl">
                   ${renderArtwork('ryo', 'player')}
                   <div class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/75 border border-white/15">
                     <span class="w-3.5 h-2.5 rounded-[2px] bg-[#FF0000] inline-flex items-center justify-center">
@@ -1415,20 +1945,20 @@
                 </div>
               </div>
 
-              <!-- Compact Segmented Timeline (Active segment red-highlighted) -->
+              <!-- Compact Segmented Timeline -->
               <div class="px-4 pt-3.5">
                 <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1.5">
                   <span>0:00</span>
                   <span class="font-sans text-slate-400">Tap segment</span>
                   <span>5:12</span>
                 </div>
-                <div class="flex items-stretch gap-1.5 bg-[#151821] p-1.5 rounded-xl border border-white/[0.08]">
-                  ${TRACK_SEGMENTS.map(seg => {
-                    const isAct = seg.id === state.activeSegmentId;
+                <div class="flex items-stretch gap-1.5 bg-[#171512] p-1.5 rounded-lg border border-white/[0.08] overflow-x-auto sb-scroll">
+                  ${segments.map(seg => {
+                    const isAct = seg.id === activeSeg.id;
                     return `
                       <button type="button" onclick="selectSegment('${seg.id}')"
                         style="flex-basis:${seg.widthPct}%"
-                        class="flex-1 min-w-0 rounded-lg px-1.5 py-2 text-center border transition ${isAct ? 'bg-[#2B151A] loop-active-ring text-white' : 'bg-[#212636] border-white/[0.08] text-slate-300'}">
+                        class="flex-1 ${segments.length > 5 ? 'min-w-[66px]' : 'min-w-0'} rounded-lg px-1.5 py-2 text-center border transition ${isAct ? 'bg-[#2B151A] loop-active-ring text-white' : 'bg-[#212636] border-white/[0.08] text-slate-300'}">
                         <div class="text-[10px] font-semibold truncate">${seg.mobileLabel}</div>
                         <div class="font-mono text-[9px] mt-0.5 truncate ${isAct ? 'text-red-200' : 'text-slate-400'}">${seg.range}</div>
                       </button>
@@ -1437,25 +1967,25 @@
                 </div>
               </div>
 
-              <!-- Active Passage Card (100% Synced with Timeline) + Next Card Peek -->
+              <!-- Active Passage Card (Capped tags + counts) + Next Card Peek -->
               <div class="pl-4 pt-3.5 overflow-hidden">
                 <div class="flex items-stretch gap-2.5">
-                  <!-- Active Card -->
-                  <div class="w-[296px] shrink-0 rounded-2xl bg-[#1A1E29] border border-white/12 p-3.5 flex items-center justify-between gap-3">
+                  <div class="w-[296px] shrink-0 rounded-lg bg-[#1C1A18] border border-white/12 p-3.5 flex items-center justify-between gap-3">
                     <div class="min-w-0">
                       <div class="flex items-center gap-2">
                         <span class="font-mono text-[17px] font-bold text-white">${activeSeg.range}</span>
                         <span class="font-mono text-[10.5px] text-slate-400">(${activeSeg.duration})</span>
                       </div>
                       <div class="mt-2 flex flex-wrap gap-1">
-                        ${activeSeg.tier1.map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#232838] text-slate-200 border border-[#32384D]">${t}</span>`).join('')}
-                      </div>
-                      <div class="mt-1.5">
-                        ${activeSeg.tier2.map(d => `<span class="chip-t2 text-[9.5px] py-0.5">${d}</span>`).join('')}
+                        ${mobileVisible.map(item => item.isTier2
+                          ? `<span class="chip-t2 text-[9.5px] py-0.5">${item.tag} <span class="font-mono opacity-65">${item.count}</span></span>`
+                          : `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#26211C] text-slate-200 border border-[#3A342C]">${item.tag} <span class="font-mono text-[9px] opacity-65">${item.count}</span></span>`
+                        ).join('')}
+                        ${mobileOverflow > 0 ? `<span class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-white/[0.06] text-amber-300 border border-amber-500/30">+${mobileOverflow}</span>` : ''}
                       </div>
                     </div>
                     <button type="button" onclick="togglePlay()"
-                      class="w-12 h-12 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white flex items-center justify-center shadow-lg shadow-violet-600/35 shrink-0 transition">
+                      class="w-12 h-12 rounded-full bg-[#D97706] hover:bg-[#B45309] text-white flex items-center justify-center shadow-lg shadow-amber-600/35 shrink-0 transition">
                       ${state.isPlaying
                         ? `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`
                         : `<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`
@@ -1464,7 +1994,7 @@
                   </div>
 
                   <!-- Next Passage Card Peek -->
-                  <div onclick="stepSegment(1)" class="cursor-pointer w-[84px] shrink-0 rounded-l-2xl bg-[#151821] border border-r-0 border-white/[0.08] p-3 opacity-65">
+                  <div onclick="stepSegment(1)" class="cursor-pointer w-[84px] shrink-0 rounded-l-2xl bg-[#171512] border border-r-0 border-white/[0.08] p-3 opacity-65">
                     <div class="font-mono text-[12px] font-semibold text-slate-300 truncate">${nextSeg.range}</div>
                     <div class="mt-2 text-[10px] text-slate-400 truncate">${nextSeg.tier1[0]}</div>
                     <div class="mt-1 text-[10px] text-slate-500 truncate">${nextSeg.tier1[1] || ''}</div>
@@ -1472,7 +2002,7 @@
                 </div>
               </div>
 
-              <!-- Clean Bottom Transport Bar (NO back arrow in controls!) -->
+              <!-- Clean Bottom Transport Bar -->
               <div class="mt-3 px-6 pt-3 pb-4 bg-[#141720] border-t border-white/[0.08]">
                 <div class="flex items-center justify-between">
                   <button type="button" onclick="stepSegment(-1)" title="Previous segment"
@@ -1481,7 +2011,7 @@
                   </button>
 
                   <button type="button" onclick="toggleLoop()" title="Auto-Loop active"
-                    class="w-12 h-12 rounded-full flex items-center justify-center transition ${state.loopEnabled ? 'loop-btn-glow text-white' : 'bg-[#232838] text-slate-300'}">
+                    class="w-12 h-12 rounded-full flex items-center justify-center transition ${state.loopEnabled ? 'loop-btn-glow text-white' : 'bg-[#26211C] text-slate-300'}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg>
                   </button>
 
@@ -1495,7 +2025,6 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7"/></svg>
                   </button>
                 </div>
-                <!-- Home Indicator -->
                 <div class="mt-3.5 mx-auto w-32 h-1 rounded-full bg-white/30"></div>
               </div>
             </div>
@@ -1512,14 +2041,14 @@
       const isPublic = state.s4Visibility === 'public';
 
       const t1Rows = [
-        { label: 'Isolation', tags: ['[No Vocals]', '[No Drums]', '[Isolated Drum Break]', '[Solo Instrument]'] },
+        { label: 'Isolation', tags: ['[No Vocals]', '[No Drums]', '[Drum Break]', '[Solo Instrument]'] },
         { label: 'Instrumentation', tags: ['[Rhodes]', '[Guitar]', '[Bass]', '[Brass]', '[Synth]'] },
         { label: 'Section Role', tags: ['[Intro]', '[Break]', '[Solo Section]', '[Outro]', '[Chord Loop]'] },
       ];
       const t2Tags = ['Lo-Fi / Dusty', 'Jazz-Fusion', 'Syncopated', 'Dark / Minor'];
 
       return `
-        <div class="w-full max-w-[548px] rounded-2xl bg-[#181C26] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.75)] overflow-hidden">
+        <div class="w-full max-w-[548px] rounded-lg bg-[#1A1816] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.75)] overflow-hidden">
           <!-- Modal Header -->
           <div class="px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
             <div class="flex items-center gap-2.5">
@@ -1533,7 +2062,7 @@
 
           <div class="p-5 space-y-3.5">
             <!-- Track Metadata Row -->
-            <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#12151E] border border-white/[0.08]">
+            <div class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-[#12151E] border border-white/[0.08]">
               <span class="text-[13px] font-semibold text-white">Ryo Fukui — Scenery (1976)</span>
               <span class="font-mono text-[11px] text-slate-400">YouTube · 5:12</span>
             </div>
@@ -1554,8 +2083,8 @@
                   <div class="w-full flex justify-between opacity-25">
                     ${Array.from({ length: 18 }).map(() => `<span class="w-px h-2 bg-slate-400"></span>`).join('')}
                   </div>
-                  <!-- Selected Purple Range Handle -->
-                  <div class="absolute left-[32%] right-[24%] top-0.5 bottom-0.5 rounded-md bg-violet-600/35 border-2 border-[#8B5CF6] flex items-center justify-between px-0.5">
+                  <!-- Selected Range Handle -->
+                  <div class="absolute left-[32%] right-[24%] top-0.5 bottom-0.5 rounded-md bg-amber-600/35 border-2 border-[#F59E0B] flex items-center justify-between px-0.5">
                     <span class="w-1.5 h-4 rounded-sm bg-white shadow"></span>
                     <span class="w-1.5 h-4 rounded-sm bg-white shadow"></span>
                   </div>
@@ -1566,7 +2095,7 @@
             <!-- Tier-1 Tags Grouped Into 3 Clean Categories (Required) -->
             <div class="pt-1 border-t border-white/[0.07]">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-[11.5px] font-semibold text-slate-200">Tier-1 tags <span class="text-violet-400 font-normal">(required)</span></span>
+                <span class="text-[11.5px] font-semibold text-slate-200">Tier-1 tags <span class="text-amber-400 font-normal">(required)</span></span>
                 <span class="text-[10.5px] text-emerald-400 font-medium">✓ All 3 categories selected</span>
               </div>
               <div class="space-y-2">
@@ -1601,20 +2130,20 @@
             <div>
               <input type="text" value="${state.s4Note}" ${interactive ? `oninput="state.s4Note=this.value"` : 'readonly'}
                 placeholder="Private note (only visible in your crate)..."
-                class="w-full rounded-xl bg-[#12151E] border border-white/10 focus:border-violet-500 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 outline-none" />
+                class="w-full rounded-lg bg-[#12151E] border border-white/10 focus:border-amber-500 px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 outline-none" />
             </div>
 
             <!-- Visibility Segmented Control + Credit/Anonymous Attribution (H3 + F6) -->
-            <div class="rounded-xl bg-[#12151E] border border-white/[0.08] p-2.5 space-y-2">
+            <div class="rounded-lg bg-[#12151E] border border-white/[0.08] p-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <div class="inline-flex bg-[#0C0E14] p-0.5 rounded-lg border border-white/10">
                   <button type="button" ${clickAttr("setS4Visibility('private')")}
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11.5px] font-semibold transition ${!isPublic ? 'bg-[#7C3AED] text-white shadow' : 'text-slate-400 hover:text-white'}">
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11.5px] font-semibold transition ${!isPublic ? 'bg-[#D97706] text-white shadow' : 'text-slate-400 hover:text-white'}">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
                     <span>Private ✓</span>
                   </button>
                   <button type="button" ${clickAttr("setS4Visibility('public')")}
-                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11.5px] font-semibold transition ${isPublic ? 'bg-[#7C3AED] text-white shadow' : 'text-slate-400 hover:text-white'}">
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11.5px] font-semibold transition ${isPublic ? 'bg-[#D97706] text-white shadow' : 'text-slate-400 hover:text-white'}">
                     <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 000 18M12 3a14 14 0 010 18"/></svg>
                     <span>Public</span>
                   </button>
@@ -1625,18 +2154,18 @@
               </div>
 
               <!-- Attribution Row (Always visible so F6 credit/anonymous choice is clear; highlighted when Public) -->
-              <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border transition ${isPublic ? 'bg-violet-500/12 border-violet-500/40 text-violet-100' : 'bg-white/[0.02] border-white/[0.06] text-slate-400'}">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border transition ${isPublic ? 'bg-amber-500/12 border-amber-500/40 text-amber-100' : 'bg-white/[0.02] border-white/[0.06] text-slate-400'}">
                 <span class="text-[10.5px] font-medium">${isPublic ? 'Publish attribution:' : 'If published publicly:'}</span>
                 <div class="flex items-center gap-3 text-[11px]">
                   <button type="button" ${clickAttr("setS4Attribution('credit')")} class="inline-flex items-center gap-1.5">
-                    <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center ${state.s4Attribution === 'credit' ? 'border-violet-400' : 'border-slate-500'}">
-                      ${state.s4Attribution === 'credit' ? '<span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>' : ''}
+                    <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center ${state.s4Attribution === 'credit' ? 'border-amber-400' : 'border-slate-500'}">
+                      ${state.s4Attribution === 'credit' ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>' : ''}
                     </span>
                     <span class="${state.s4Attribution === 'credit' ? 'text-white font-medium' : ''}">Profile credit</span>
                   </button>
                   <button type="button" ${clickAttr("setS4Attribution('anonymous')")} class="inline-flex items-center gap-1.5">
-                    <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center ${state.s4Attribution === 'anonymous' ? 'border-violet-400' : 'border-slate-500'}">
-                      ${state.s4Attribution === 'anonymous' ? '<span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>' : ''}
+                    <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center ${state.s4Attribution === 'anonymous' ? 'border-amber-400' : 'border-slate-500'}">
+                      ${state.s4Attribution === 'anonymous' ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>' : ''}
                     </span>
                     <span class="${state.s4Attribution === 'anonymous' ? 'text-white font-medium' : ''}">Anonymous</span>
                   </button>
@@ -1647,11 +2176,11 @@
             <!-- Footer CTAs -->
             <div class="flex items-center gap-2.5 pt-1">
               <button type="button" ${clickAttr("goToScreen('s5')")}
-                class="flex-1 py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-xs font-semibold text-white shadow-lg shadow-violet-600/30 transition">
+                class="flex-1 py-2.5 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-xs font-semibold text-white shadow-lg shadow-black/40 transition">
                 ${isPublic ? 'Publish & Save to Crate' : 'Save to Crate'}
               </button>
               <button type="button" ${clickAttr("goToScreen('s3')")}
-                class="px-5 py-2.5 rounded-xl bg-[#232838] hover:bg-[#2D3347] border border-white/10 text-xs font-semibold text-slate-200 transition">
+                class="px-5 py-2.5 rounded-lg bg-[#26211C] hover:bg-[#37312A] border border-white/10 text-xs font-semibold text-slate-200 transition">
                 Cancel
               </button>
             </div>
@@ -1668,7 +2197,7 @@
             ${renderS3Inner({ interactive: false })}
           </div>
           <!-- Dim Scrim + Centered Tagging Modal -->
-          <div class="absolute inset-0 bg-[#090B10]/55 backdrop-blur-[2px] flex items-center justify-center p-4 z-20">
+          <div class="absolute inset-0 bg-[#0C0B09]/55 backdrop-blur-[2px] flex items-center justify-center p-4 z-20">
             ${renderS4ModalCard({ interactive: true })}
           </div>
         </div>
@@ -1690,7 +2219,7 @@
           </div>
 
           <!-- Layer 2: Dimmed S4 Tagging Modal Behind Auth Modal -->
-          <div class="absolute inset-0 bg-[#090B10]/55 flex items-center justify-center p-4 z-10 pointer-events-none select-none">
+          <div class="absolute inset-0 bg-[#0C0B09]/55 flex items-center justify-center p-4 z-10 pointer-events-none select-none">
             <div class="opacity-45 scale-[0.97]">
               ${renderS4ModalCard({ interactive: false })}
             </div>
@@ -1698,7 +2227,7 @@
 
           <!-- Layer 3: Elevated S5 Auth Modal -->
           <div class="absolute inset-0 bg-[#07090E]/55 backdrop-blur-[2px] flex items-center justify-center p-4 z-20">
-            <div class="w-full max-w-[404px] rounded-2xl bg-[#181C26] border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.85)] p-6 space-y-5">
+            <div class="w-full max-w-[404px] rounded-lg bg-[#1A1816] border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.85)] p-6 space-y-5">
               <!-- Top Centered Unified Crate Logo -->
               <div class="flex flex-col items-center text-center">
                 ${renderUnifiedLogo('w-7 h-7', 'text-[17px]')}
@@ -1708,24 +2237,24 @@
               </div>
 
               <!-- Sign up / Log in Segmented Tabs -->
-              <div class="grid grid-cols-2 p-1 rounded-xl bg-[#11141C] border border-white/[0.08]">
+              <div class="grid grid-cols-2 p-1 rounded-lg bg-[#11141C] border border-white/[0.08]">
                 <button type="button" onclick="setS5Tab('signup')"
-                  class="py-2 rounded-lg text-xs font-semibold transition ${isSignup ? 'bg-[#7C3AED] text-white shadow' : 'text-slate-400 hover:text-white'}">
+                  class="py-2 rounded-lg text-xs font-semibold transition ${isSignup ? 'bg-[#D97706] text-white shadow' : 'text-slate-400 hover:text-white'}">
                   Sign up
                 </button>
                 <button type="button" onclick="setS5Tab('login')"
-                  class="py-2 rounded-lg text-xs font-semibold transition ${!isSignup ? 'bg-[#7C3AED] text-white shadow' : 'text-slate-400 hover:text-white'}">
+                  class="py-2 rounded-lg text-xs font-semibold transition ${!isSignup ? 'bg-[#D97706] text-white shadow' : 'text-slate-400 hover:text-white'}">
                   Log in
                 </button>
               </div>
 
               <!-- Guest Context Helper Banner -->
-              <div class="rounded-xl bg-violet-500/10 border border-violet-500/25 px-3.5 py-2.5 flex items-start gap-2.5">
-                <svg class="w-4 h-4 text-violet-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <div class="rounded-lg bg-amber-500/10 border border-amber-500/25 px-3.5 py-2.5 flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v4m0 4h.01"/>
                 </svg>
-                <p class="text-[11.5px] leading-relaxed text-violet-100/90">
-                  You're browsing as a <span class="font-semibold text-white">Guest</span>. Sign in to save passages to your Personal Cloud Crate or publish tags — your draft (<span class="font-mono text-violet-200">Ryo Fukui · 2:10–2:18</span>) will be kept.
+                <p class="text-[11.5px] leading-relaxed text-amber-100/90">
+                  You're browsing as a <span class="font-semibold text-white">Guest</span>. Sign in to save passages to your Personal Cloud Crate or publish tags — your draft (<span class="font-mono text-amber-200">Ryo Fukui · 2:10–2:18</span>) will be kept.
                 </p>
               </div>
 
@@ -1734,23 +2263,23 @@
                 <div>
                   <label class="block text-[11px] font-medium text-slate-300 mb-1">Email</label>
                   <input type="email" value="alex.kaelo@studio.fm"
-                    class="w-full rounded-xl bg-[#11141C] border border-white/12 focus:border-violet-500 px-3.5 py-2.5 text-xs text-white outline-none" />
+                    class="w-full rounded-lg bg-[#11141C] border border-white/12 focus:border-amber-500 px-3.5 py-2.5 text-xs text-white outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-medium text-slate-300 mb-1">Password</label>
                   <input type="password" value="studio2026pass"
-                    class="w-full rounded-xl bg-[#11141C] border border-white/12 focus:border-violet-500 px-3.5 py-2.5 text-xs text-white outline-none" />
+                    class="w-full rounded-lg bg-[#11141C] border border-white/12 focus:border-amber-500 px-3.5 py-2.5 text-xs text-white outline-none" />
                 </div>
               </div>
 
               <!-- Primary & Cancel Actions -->
               <div class="space-y-2.5 pt-1">
                 <button type="button" onclick="completeAuthAndOpenCrate()"
-                  class="w-full py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-xs font-semibold text-white shadow-lg shadow-violet-600/35 transition">
+                  class="w-full py-2.5 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-xs font-semibold text-white shadow-lg shadow-amber-600/35 transition">
                   Continue
                 </button>
                 <button type="button" onclick="goToScreen('s4')"
-                  class="w-full py-2 rounded-xl bg-transparent hover:bg-white/[0.06] border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition">
+                  class="w-full py-2 rounded-lg bg-transparent hover:bg-white/[0.06] border border-white/10 text-xs font-medium text-slate-300 hover:text-white transition">
                   Cancel — stay as Guest
                 </button>
               </div>
@@ -1785,9 +2314,9 @@
       });
 
       const inner = `
-        <div class="flex-1 flex flex-col md:flex-row min-h-[688px] bg-[#0F1115]">
+        <div class="flex-1 flex flex-col md:flex-row min-h-[688px] bg-[#121110]">
           <!-- Left Sidebar -->
-          <aside class="w-full md:w-[232px] shrink-0 bg-[#151821] border-b md:border-b-0 md:border-r border-white/[0.08] p-4 flex flex-col justify-between">
+          <aside class="w-full md:w-[232px] shrink-0 bg-[#171512] border-b md:border-b-0 md:border-r border-white/[0.08] p-4 flex flex-col justify-between">
             <div class="space-y-5">
               <button type="button" onclick="goToScreen('s1')" class="hover:opacity-90 transition">
                 ${renderUnifiedLogo('w-5 h-5', 'text-[14.5px]')}
@@ -1800,7 +2329,7 @@
                   ${presetOptions.map(p => `
                     <button type="button" onclick="toggleCrateFilter('${p}')"
                       class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium border transition ${state.crateFilterTags.has(p)
-                        ? 'bg-[#7C3AED] border-[#8B5CF6] text-white shadow-md shadow-violet-600/25'
+                        ? 'bg-[#D97706] border-[#F59E0B] text-white shadow-md shadow-black/40'
                         : 'bg-[#1D2230] border-white/[0.08] text-slate-300 hover:text-white hover:border-white/20'}">
                       ${p}
                     </button>
@@ -1813,7 +2342,7 @@
                 <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Sort</label>
                 <div class="relative">
                   <select onchange="state.crateSort=this.value"
-                    class="w-full appearance-none rounded-lg bg-[#1D2230] border border-white/10 px-3 py-2 text-xs text-slate-200 outline-none focus:border-violet-500">
+                    class="w-full appearance-none rounded-lg bg-[#1D2230] border border-white/10 px-3 py-2 text-xs text-slate-200 outline-none focus:border-amber-500">
                     <option ${state.crateSort === 'Recently saved' ? 'selected' : ''}>Recently saved</option>
                     <option ${state.crateSort === 'Last auditioned' ? 'selected' : ''}>Last auditioned</option>
                     <option ${state.crateSort === 'Shortest loop' ? 'selected' : ''}>Shortest loop</option>
@@ -1826,7 +2355,7 @@
             <!-- Explicit Return to Discovery (F4 → F1) -->
             <div class="pt-4 mt-4 border-t border-white/[0.08]">
               <button type="button" onclick="goToScreen('s2')"
-                class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-violet-600/15 hover:bg-violet-600/25 border border-violet-500/35 text-xs font-semibold text-violet-200 transition">
+                class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-amber-600/15 hover:bg-amber-600/25 border border-amber-500/35 text-xs font-semibold text-amber-200 transition">
                 <span>← New dig</span>
               </button>
             </div>
@@ -1842,15 +2371,15 @@
               </div>
 
               <div class="flex items-center gap-3">
-                <div class="flex items-center gap-2 bg-[#181C26] border border-white/10 focus-within:border-violet-500 rounded-xl px-3.5 py-2 w-[230px] sm:w-[270px]">
+                <div class="flex items-center gap-2 bg-[#1A1816] border border-white/10 focus-within:border-amber-500 rounded-lg px-3.5 py-2 w-[230px] sm:w-[270px]">
                   <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
                   </svg>
-                  <input type="text" value="${state.crateSearch}" oninput="updateCrateSearch(this.value)" placeholder="Search crate..."
+                  <input type="text" value="${state.crateSearch}" oninput="updateCrateSearch(this.value)" id="crate-search-input" placeholder="Search crate..."
                     class="flex-1 bg-transparent text-xs text-white placeholder-slate-500 outline-none" />
                 </div>
                 <button type="button" onclick="goToScreen('s5')" title="Alex 'Kaelo' Miller"
-                  class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 border border-white/20 text-xs font-bold text-white flex items-center justify-center">
+                  class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-600 to-orange-700 border border-white/20 text-xs font-bold text-white flex items-center justify-center">
                   AK
                 </button>
               </div>
@@ -1859,15 +2388,15 @@
             <!-- Saved Passage Rows -->
             <div class="mt-5 space-y-3 flex-1">
               ${filtered.length === 0 ? `
-                <div class="h-64 rounded-2xl border border-dashed border-white/15 flex flex-col items-center justify-center text-center p-6">
+                <div class="h-64 rounded-lg border border-dashed border-white/15 flex flex-col items-center justify-center text-center p-6">
                   <p class="text-sm font-semibold text-slate-200">No passages match your current crate filters</p>
                   <p class="mt-1 text-xs text-slate-400">Clear filters or start a new digging session.</p>
-                  <button type="button" onclick="resetCrateFilters()" class="mt-4 px-4 py-2 rounded-lg bg-[#7C3AED] text-xs font-semibold text-white">Reset filters</button>
+                  <button type="button" onclick="resetCrateFilters()" class="mt-4 px-4 py-2 rounded-lg bg-[#D97706] text-xs font-semibold text-white">Reset filters</button>
                 </div>
               ` : filtered.map(item => `
-                <div class="rounded-xl px-4 py-3.5 border transition flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${item.highlighted
-                  ? 'bg-[#1D1B2E] border-[#7C3AED] shadow-[0_0_24px_rgba(124,58,237,0.22)]'
-                  : 'bg-[#1A1E29] border-white/[0.08] hover:border-white/20'}">
+                <div class="rounded-lg px-4 py-3.5 border transition flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${item.highlighted
+                  ? 'bg-[#1D1B2E] border-[#D97706] shadow-[0_0_24px_rgba(124,58,237,0.22)]'
+                  : 'bg-[#1C1A18] border-white/[0.08] hover:border-white/20'}">
                   <!-- Left: Cover + Title + Timestamps & Tags -->
                   <div class="flex items-center gap-3.5 min-w-0 lg:w-[44%]">
                     <div class="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-white/10 bg-[#12151E]">
@@ -1877,7 +2406,7 @@
                       <div class="text-[14px] font-semibold text-white truncate">${item.title}</div>
                       <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                         <span class="font-mono text-[11.5px] font-semibold text-slate-300 mr-0.5">${item.range}</span>
-                        ${item.tier1.map(t => `<span class="text-[10.5px] px-1.5 py-0.5 rounded bg-[#232838] text-slate-200 border border-[#32384D]">${t}</span>`).join('')}
+                        ${item.tier1.map(t => `<span class="text-[10.5px] px-1.5 py-0.5 rounded bg-[#26211C] text-slate-200 border border-[#3A342C]">${t}</span>`).join('')}
                         <!-- Visually distinct Tier-2 descriptor pill -->
                         <span class="chip-t2 text-[10px] py-0.5">${item.tier2}</span>
                       </div>
@@ -1893,14 +2422,14 @@
                   <!-- Right: Recency + Action Buttons (Play / Edit / Delete) -->
                   <div class="flex items-center justify-between lg:justify-end gap-4 lg:w-[29%] shrink-0">
                     <div class="text-left lg:text-right">
-                      ${item.badge ? `<div class="text-[10.5px] font-semibold text-violet-300 mb-0.5">${item.badge}</div>` : ''}
+                      ${item.badge ? `<div class="text-[10.5px] font-semibold text-amber-300 mb-0.5">${item.badge}</div>` : ''}
                       <div class="text-[10px] text-slate-500">last auditioned</div>
                       <div class="text-xs font-medium text-slate-200">${item.lastAuditioned}</div>
                     </div>
 
                     <div class="flex items-center gap-1.5">
                       <button type="button" onclick="openTrackSegment('seg-2')" title="Re-audition in Track View (F2)"
-                        class="w-8 h-8 rounded-full ${item.highlighted ? 'bg-[#7C3AED] hover:bg-[#6D28D9] text-white shadow-md shadow-violet-600/35' : 'bg-white/[0.06] hover:bg-[#7C3AED] text-slate-200 hover:text-white'} flex items-center justify-center transition">
+                        class="w-8 h-8 rounded-full ${item.highlighted ? 'bg-[#D97706] hover:bg-[#B45309] text-white shadow-md shadow-amber-600/35' : 'bg-white/[0.06] hover:bg-[#D97706] text-slate-200 hover:text-white'} flex items-center justify-center transition">
                         <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                       </button>
                       <button type="button" onclick="goToScreen('s4')" title="Edit tags & boundaries (F3)"
@@ -1923,17 +2452,18 @@
       return renderMacBrowserFrame(inner, 'Sample Browser — Personal Crate');
     }
 
+
     /* -----------------------------------------------------------------------
-     * 14. RENDER CONTROLLER & INTERACTION HANDLERS
+     * 14. RENDER CONTROLLER & INTERACTION HANDLERS (v5.2)
      * --------------------------------------------------------------------- */
     function renderTabs() {
       const container = document.getElementById('screen-tabs');
-      container.innerHTML = SCREENS.map((sc, idx) => {
+      container.innerHTML = SCREENS.map((sc) => {
         const active = sc.id === state.currentScreen;
         return `
           <button type="button" onclick="goToScreen('${sc.id}')"
             class="px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium transition whitespace-nowrap ${active
-              ? 'bg-[#7C3AED] text-white shadow-sm shadow-violet-600/30'
+              ? 'bg-[#D97706] text-white shadow-sm shadow-black/40'
               : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'}">
             ${sc.label}
           </button>
@@ -1960,8 +2490,24 @@
         dot.style.backgroundColor = '#9BB9F6';
         label.textContent = 'Studio Blue';
       } else {
-        dot.style.backgroundColor = '#181C26';
+        dot.style.backgroundColor = '#1A1816';
         label.textContent = 'Studio Dark';
+      }
+    }
+
+    function updateDenseToolbarButton() {
+      const btn = document.getElementById('dense-toggle-btn');
+      const dot = document.getElementById('dense-dot');
+      const label = document.getElementById('dense-label');
+      if (!btn) return;
+      if (state.denseMode) {
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 transition flex items-center gap-1.5';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'Dense: 10p · 12t';
+      } else {
+        btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center gap-1.5';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        label.textContent = 'Data: Standard';
       }
     }
 
@@ -1978,13 +2524,14 @@
         wrap.classList.remove('flex');
       }
 
-      btnPriv.className = `px-2 py-1 rounded-md font-medium transition ${state.s4Visibility === 'private' ? 'bg-[#7C3AED] text-white' : 'text-slate-400 hover:text-white'}`;
-      btnPub.className = `px-2 py-1 rounded-md font-medium transition ${state.s4Visibility === 'public' ? 'bg-[#7C3AED] text-white' : 'text-slate-400 hover:text-white'}`;
+      btnPriv.className = `px-2 py-1 rounded-md font-medium transition ${state.s4Visibility === 'private' ? 'bg-[#D97706] text-white' : 'text-slate-400 hover:text-white'}`;
+      btnPub.className = `px-2 py-1 rounded-md font-medium transition ${state.s4Visibility === 'public' ? 'bg-[#D97706] text-white' : 'text-slate-400 hover:text-white'}`;
     }
 
-    function renderApp() {
+    function renderApp(focusInputId = null, cursorPos = null) {
       renderTabs();
       updateStageBackdrop();
+      updateDenseToolbarButton();
       updateS4ToolbarToggle();
 
       const screenObj = SCREENS.find(s => s.id === state.currentScreen);
@@ -2000,29 +2547,160 @@
         case 's5': mount.innerHTML = renderS5(); break;
         case 's6': mount.innerHTML = renderS6(); break;
       }
+
+      if (focusInputId) {
+        const el = document.getElementById(focusInputId);
+        if (el) {
+          el.focus();
+          if (typeof cursorPos === 'number') {
+            el.setSelectionRange(cursorPos, cursorPos);
+          }
+        }
+      }
     }
 
     function goToScreen(id) {
       state.currentScreen = id;
+      state.s3TagsPopoverOpen = false;
+      renderApp();
+    }
+
+    function toggleDenseMode() {
+      state.denseMode = !state.denseMode;
+      state.s3TagsPopoverOpen = false;
+      const segs = getSegments();
+      if (!segs.some(s => s.id === state.activeSegmentId)) {
+        state.activeSegmentId = 'seg-2';
+      }
+      renderApp();
+      showToast(state.denseMode
+        ? 'Dense stress-test ON: 10 passages, up to 12 ranked tags/passage, expanded facets'
+        : 'Standard dataset restored (4 passages, Golden Path)');
+    }
+
+    /* S1 -> S2 launch keeping selected presets */
+    function launchDiscoveryFromS1(queryVal = null) {
+      state.s2ActiveTags = new Set(state.s1ActiveTags);
+      state.s2ActiveTier2.clear();
+      if (queryVal && queryVal.trim()) {
+        state.s2SearchQuery = queryVal.trim();
+      }
+      goToScreen('s2');
+    }
+
+    /* S3 -> S2 granular berrypicking (single tag click) */
+    function branchByTag(tag, isTier2 = false) {
+      state.s3TagsPopoverOpen = false;
+      state.s2SearchQuery = '';
+      state.s2FacetQuery = '';
+      if (isTier2) {
+        state.s2ActiveTags.clear();
+        state.s2ActiveTier2 = new Set([tag]);
+        state.s2Tier2Open = true;
+      } else {
+        state.s2ActiveTags = new Set([tag]);
+        state.s2ActiveTier2.clear();
+      }
+      goToScreen('s2');
+      showToast(`Branched by ${tag} — showing matching catalog passages`);
+    }
+
+    /* S3 -> S2 bundled berrypicking ("Find similar (N)") */
+    function findSimilarBundle() {
+      const segs = getSegments();
+      const activeSeg = segs.find(s => s.id === state.activeSegmentId) || segs[0];
+      state.s3TagsPopoverOpen = false;
+      state.s2SearchQuery = '';
+      state.s2FacetQuery = '';
+      state.s2ActiveTags = new Set(activeSeg.tier1.slice());
+      state.s2ActiveTier2.clear();
+      goToScreen('s2');
+      showToast(`Find similar: applied ${state.s2ActiveTags.size} presets from ${activeSeg.range}`);
+    }
+
+    /* Lightweight DOM hover-brushing on S3 timeline (zero re-render flicker!) */
+    function applyTimelineBrushing(tag) {
+      const segButtons = document.querySelectorAll('[data-timeline-seg="1"]');
+      const legendEl = document.getElementById('timeline-legend-rel');
+
+      segButtons.forEach(btn => {
+        const isAct = btn.getAttribute('data-active') === '1';
+        const defaultRel = btn.getAttribute('data-default-rel') === '1';
+        const tags = (btn.getAttribute('data-tags') || '').split('|');
+        const badge = btn.querySelector('[data-rel-badge="1"]');
+
+        if (isAct) return; // Active loop segment stays solid red
+
+        btn.classList.remove('timeline-brush-ring', 'timeline-related-ring');
+
+        if (tag) {
+          const matchesBrush = tags.includes(tag);
+          if (matchesBrush) {
+            btn.classList.add('timeline-brush-ring');
+            if (badge) {
+              badge.classList.remove('hidden');
+              badge.classList.add('inline-flex');
+            }
+          } else {
+            if (badge) {
+              badge.classList.add('hidden');
+              badge.classList.remove('inline-flex');
+            }
+          }
+        } else {
+          // Restore default primary-instrument affinity
+          if (defaultRel) {
+            btn.classList.add('timeline-related-ring');
+            if (badge) {
+              badge.classList.remove('hidden');
+              badge.classList.add('inline-flex');
+            }
+          } else {
+            if (badge) {
+              badge.classList.add('hidden');
+              badge.classList.remove('inline-flex');
+            }
+          }
+        }
+      });
+
+      if (legendEl) {
+        if (tag) {
+          legendEl.textContent = `Brushing: ${tag} (≈)`;
+          legendEl.className = 'text-amber-300 font-medium';
+        } else {
+          legendEl.textContent = legendEl.getAttribute('data-default-label') || '';
+          legendEl.className = '';
+        }
+      }
+    }
+
+    function toggleS3TagsPopover() {
+      state.s3TagsPopoverOpen = !state.s3TagsPopoverOpen;
       renderApp();
     }
 
     function openTrackSegment(segId) {
-      state.activeSegmentId = segId;
+      const segs = getSegments();
+      state.activeSegmentId = segs.some(s => s.id === segId) ? segId : segs[0].id;
       state.isPlaying = true;
       state.loopEnabled = true;
+      state.s3TagsPopoverOpen = false;
       goToScreen('s3');
     }
 
     function selectSegment(segId) {
       state.activeSegmentId = segId;
+      state.s3TagsPopoverOpen = false;
       renderApp();
     }
 
     function stepSegment(delta) {
-      const idx = TRACK_SEGMENTS.findIndex(s => s.id === state.activeSegmentId);
-      const nextIdx = (idx + delta + TRACK_SEGMENTS.length) % TRACK_SEGMENTS.length;
-      state.activeSegmentId = TRACK_SEGMENTS[nextIdx].id;
+      const segs = getSegments();
+      const idx = Math.max(0, segs.findIndex(s => s.id === state.activeSegmentId));
+      const nextIdx = (idx + delta + segs.length) % segs.length;
+      state.activeSegmentId = segs[nextIdx].id;
+      state.s3TagsPopoverOpen = false;
       renderApp();
     }
 
@@ -2043,6 +2721,39 @@
 
     function toggleS2Tag(tag) {
       state.s2ActiveTags.has(tag) ? state.s2ActiveTags.delete(tag) : state.s2ActiveTags.add(tag);
+      renderApp();
+    }
+
+    function toggleS2FacetGroup(groupId) {
+      state.s2ExpandedFacetGroups.has(groupId)
+        ? state.s2ExpandedFacetGroups.delete(groupId)
+        : state.s2ExpandedFacetGroups.add(groupId);
+      renderApp();
+    }
+
+    function updateS2FacetQuery(val) {
+      const el = document.getElementById('s2-facet-search');
+      const pos = el ? el.selectionStart : val.length;
+      state.s2FacetQuery = val;
+      renderApp('s2-facet-search', pos);
+    }
+
+    function updateS2SearchQuery(val) {
+      const el = document.getElementById('s2-main-search');
+      const pos = el ? el.selectionStart : val.length;
+      state.s2SearchQuery = val;
+      renderApp('s2-main-search', pos);
+    }
+
+    function setS2Sort(val) {
+      state.s2Sort = val;
+      renderApp();
+    }
+
+    function clearAllS2Filters() {
+      state.s2ActiveTags.clear();
+      state.s2ActiveTier2.clear();
+      state.s2SearchQuery = '';
       renderApp();
     }
 
@@ -2092,8 +2803,10 @@
     }
 
     function updateCrateSearch(val) {
+      const el = document.getElementById('crate-search-input');
+      const pos = el ? el.selectionStart : val.length;
       state.crateSearch = val;
-      renderApp();
+      renderApp('crate-search-input', pos);
     }
 
     function resetCrateFilters() {
@@ -2142,10 +2855,10 @@
     function showToast(message, withUndo = false) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#181C26]/95 border border-violet-500/35 text-xs text-white shadow-2xl backdrop-blur-md';
+      toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#1A1816]/95 border border-amber-500/35 text-xs text-white shadow-2xl backdrop-blur-md';
       toast.innerHTML = `
         <span>${message}</span>
-        ${withUndo ? `<button type="button" onclick="undoDeleteCrateItem(); this.parentElement.remove();" class="text-violet-300 hover:text-white font-semibold underline">Undo</button>` : ''}
+        ${withUndo ? `<button type="button" onclick="undoDeleteCrateItem(); this.parentElement.remove();" class="text-amber-300 hover:text-white font-semibold underline">Undo</button>` : ''}
       `;
       container.appendChild(toast);
       setTimeout(() => {
@@ -2156,52 +2869,17 @@
     }
 
     /* -----------------------------------------------------------------------
-     * 16. 2X PNG EXPORT ENGINE (html2canvas)
-     * --------------------------------------------------------------------- */
-    async function downloadCurrentPNG() {
-      const screenObj = SCREENS.find(s => s.id === state.currentScreen);
-      const btn = document.getElementById('download-png-btn');
-      const txt = document.getElementById('download-btn-text');
-
-      if (typeof html2canvas === 'undefined') {
-        showToast('Export library still loading — please retry in a moment.');
-        return;
-      }
-
-      try {
-        btn.disabled = true;
-        txt.textContent = 'Rendering 2x…';
-        const target = document.getElementById('capture-stage');
-        const canvas = await html2canvas(target, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: null,
-          logging: false
-        });
-
-        const link = document.createElement('a');
-        link.download = screenObj.filename;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        showToast(`Downloaded ${screenObj.filename} (2x PNG)`);
-      } catch (err) {
-        console.error('PNG export failed:', err);
-        showToast('Export error — try Screenshot Mode (H) for native capture.');
-      } finally {
-        btn.disabled = false;
-        txt.textContent = 'Download PNG';
-      }
-    }
-
-    /* -----------------------------------------------------------------------
-     * 17. KEYBOARD SHORTCUTS (1–7 switch screens, H toggles screenshot mode)
+     * 16. KEYBOARD SHORTCUTS (1–7 screens, H screenshot mode, D dense mode)
      * --------------------------------------------------------------------- */
     window.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
-      if (e.key.toLowerCase() === 'h') {
+      const k = e.key.toLowerCase();
+      if (k === 'h') {
         toggleScreenshotMode();
+      } else if (k === 'd') {
+        toggleDenseMode();
       } else if (e.key >= '1' && e.key <= '7') {
         const idx = parseInt(e.key, 10) - 1;
         if (SCREENS[idx]) goToScreen(SCREENS[idx].id);
@@ -2211,5 +2889,6 @@
     // Initial render
     renderApp();
   </script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62aa96f4e985e2e',t:'MTc5NjA1MDE5OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62aa96f4e985e2e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
