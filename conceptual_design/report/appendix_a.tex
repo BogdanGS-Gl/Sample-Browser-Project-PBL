@@ -5,24 +5,36 @@
 \renewcommand{\thefigure}{A.\arabic{figure}}
 \setcounter{figure}{0}
 
-\section*{A.1. Acoustic Search Query Lifecycle}
-Figure~\ref{fig:seq_search} formalizes the end-to-end asynchronous query lifecycle for passage discovery. The sequence models the interaction between the Music Producer, the Discovery React UI (S-02), the FastAPI backend service, and the PostgreSQL metadata store. Producers formulate search intent through combined text query strings and objective Tier-1 preset toggles. The API executes an indexed tag-intersection query against the pre-seeded passage database. To adhere strictly to non-functional latency targets (NFR-03), query execution and payload packaging are bounded by a target $p95 \le 200$~ms response SLA. If matching passage candidates are retrieved, a \texttt{200 OK} response delivers structured JSON cards containing temporal cue boundaries (4--30 seconds). In the event of zero matches, an empty array triggers contextual empty-state guidance in the client UI to assist query refinement.
+\section*{A.1. Passage Search and Filtering}
+Figure~\ref{fig:seq_search} formalizes the end-to-end asynchronous query lifecycle for passage discovery. The sequence models the interaction between the User, the Discovery UI, the Backend API, and the Database. Producers formulate search intent through query strings, objective/contextual tags, and sort options. To adhere strictly to non-functional latency targets (NFR-03), query execution and payload packaging target a $p95 \le 200$~ms response SLA. If matching passages are retrieved, a \texttt{200 OK} response delivers structured passage cards (4--30 seconds); otherwise, an empty list triggers contextual empty-state guidance.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/95_sequence_search.png}
-    \caption{Sequence diagram: Acoustic Search Query Lifecycle}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/06_uml_sequence_1_search.png}
+    \caption{Sequence diagram: Passage Search and Filtering}
     \label{fig:seq_search}
 \end{figure}
 
 \vspace{0.8cm}
 
-\section*{A.2. Cue Seeking and Auto-Loop Handshake}
-Figure~\ref{fig:seq_cue_loop} details the client-side communication handshake between the Track View UI (S-03), the backend API, the official YouTube IFrame Player sandbox, and the client Loop Listener timer. When a user selects a passage card from the discovery feed, the UI retrieves the specific segment pointer metadata (\texttt{video\_id}, \texttt{start\_time}, \texttt{end\_time}) and commands the IFrame player via \texttt{loadVideoById}. Upon player readiness (\texttt{onReady}), the playhead seeks directly to \texttt{start\_time} with keyframe alignment drift constrained to $\le 1.5$--$2.0$~seconds (NFR-02). Concurrently, the Loop Listener initiates active temporal polling via \texttt{getCurrentTime()}. As the playhead reaches or exceeds \texttt{end\_time}, the listener triggers an immediate \texttt{seekTo(start\_time, true)}, achieving continuous boundary looping with an empirical turnaround latency of approximately 100--300~ms. In the event of third-party stream unavailability (geoblocking, takedown, or copyright removal), the player emits an \texttt{onError} signal, prompting the UI to present informative error guidance and return the user safely to the discovery feed (FR-08).
+\section*{A.2. Cue Seeking and Auto-Loop}
+Figure~\ref{fig:seq_cue_loop} details client-side communication between the Track View UI, the Backend API, and the official YouTube IFrame Player sandbox. When a user selects a passage card, the UI retrieves segment metadata (\texttt{video}, \texttt{start}, \texttt{end}) and invokes \texttt{loadVideoById}. Upon player readiness (\texttt{onReady}), the playhead seeks to \texttt{startTime} (with keyframe drift $\le 1.5$--$2.0$~seconds per NFR-02) and polls \texttt{getCurrentTime()} while auto-loop is enabled, issuing \texttt{seekTo(startTime, true)} upon reaching \texttt{endTime} (~100--300~ms turnaround). If the stream is unavailable (\texttt{onError}), the UI displays an unavailability notice and returns the user safely.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/97_sequence_cue_loop.png}
-    \caption{Sequence diagram: Cue Seeking and Auto-Loop Handshake}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/07_uml_sequence_2_playback.png}
+    \caption{Sequence diagram: Cue Seeking and Auto-Loop}
     \label{fig:seq_cue_loop}
+\end{figure}
+
+\clearpage
+
+\section*{A.3. Save and Publish Passage}
+Figure~\ref{fig:seq_save_publish} models authenticated Model A passage persistence. The Tagging UI submits timestamps, tags, optional private note, and the publish flag via \texttt{POST /passages}. The Backend API saves the passage and private note to the user's Personal Crate in the Database first; only if the optional public publishing flag is enabled does it index the passage in the Public Catalog (strictly excluding the private note) before returning \texttt{201 Created}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/08_uml_sequence_3_save_publish.png}
+    \caption{Sequence diagram: Save and Publish Passage (Model A)}
+    \label{fig:seq_save_publish}
 \end{figure}

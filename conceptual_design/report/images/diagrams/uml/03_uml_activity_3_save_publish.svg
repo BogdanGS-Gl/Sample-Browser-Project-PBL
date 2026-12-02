@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1050" width="980" height="1050" role="img" aria-label="UML Activity-3: Save &amp; Publish Passage">
+<defs>
+<marker id="arrowDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/></marker>
+<marker id="arrowDark_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/></marker>
+<marker id="arrowMuted_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#16A34A"/></marker>
+<marker id="arrowGreen_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626"/></marker>
+<marker id="arrowRed_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4F46E5"/></marker>
+<marker id="arrowIndigo_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/></marker>
+<marker id="arrowBlue_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="980" height="1050" fill="#FFFFFF" rx="12"/>
+<rect width="980" height="60" fill="#F8FAFC"/>
+<line x1="0" y1="60" x2="980" y2="60" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="28" y="38" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">UML Activity-3: Save &amp; Publish Passage</text>
+<rect x="766.9" y="16" width="189.1" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+<text x="861.4" y="34.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">M3 · System Only · Model A</text>
+<path d="M 450.0 112.0 L 450.0 150.5" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 450.0 209.5 L 450.0 246.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 349.1 290.0 L 185.0 290.0 Q 175.0 290.0 175.0 300.0 L 175.0 396.0" fill="none" stroke="#DC2626" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrowRed)"/>
+<path d="M 175.0 444.0 L 175.0 905.0 Q 175.0 915.0 185.0 915.0 L 433.0 915.0" fill="none" stroke="#DC2626" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrowRed)"/>
+<path d="M 550.9 290.0 L 630.0 290.0 Q 640.0 290.0 640.0 300.0 L 640.0 381.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 640.0 429.0 L 640.0 468.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 560.0 512.0 L 465.0 512.0 Q 455.0 512.0 455.0 522.0 L 455.0 738.0 Q 455.0 748.0 465.0 748.0 L 623.0 748.0" fill="none" stroke="#64748B" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrowMuted)"/>
+<path d="M 720.0 512.0 L 780.0 512.0 Q 790.0 512.0 790.0 522.0 L 790.0 615.5" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 790.0 674.5 L 790.0 738.0 Q 790.0 748.0 780.0 748.0 L 657.0 748.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 640.0 765.0 L 640.0 806.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 640.0 854.0 L 640.0 905.0 Q 640.0 915.0 630.0 915.0 L 467.0 915.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 450.0 932.0 L 450.0 979.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<circle cx="450.0" cy="98.0" r="14.0" fill="#0F172A"/>
+<rect x="290.0" y="150.5" width="320.0" height="59.0" rx="10.0" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="450.0" y="175.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#312E81">Receive &amp; validate passage data</text>
+<text x="450.0" y="194.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#312E81">(4–30 s bounds, tags &amp; private note)</text>
+<polygon points="450.0,246.0 550.9,290.0 450.0,334.0 349.1,290.0" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2" stroke-linejoin="round"/>
+<text x="450.0" y="294.7" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">Authenticated?</text>
+<rect x="47.3" y="396.0" width="255.4" height="48.0" rx="10.0" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="175.0" y="424.9" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#312E81">Reject unauthenticated request</text>
+<rect x="508.8" y="381.0" width="262.4" height="48.0" rx="10.0" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="640.0" y="409.9" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#312E81">Save passage to Personal Crate</text>
+<polygon points="640.0,468.0 720.0,512.0 640.0,556.0 560.0,512.0" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2" stroke-linejoin="round"/>
+<text x="640.0" y="508.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">Publish</text>
+<text x="640.0" y="525.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">publicly?</text>
+<rect x="645.0" y="615.5" width="290.0" height="59.0" rx="10.0" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="790.0" y="640.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#312E81">Add to Public Catalog (without note)</text>
+<text x="790.0" y="659.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#312E81">&amp; update search index</text>
+<polygon points="640.0,731.0 657.0,748.0 640.0,765.0 623.0,748.0" fill="#FFFFFF" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+<rect x="530.0" y="806.0" width="220.0" height="48.0" rx="10.0" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="640.0" y="834.9" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#312E81">Return confirmation</text>
+<polygon points="450.0,898.0 467.0,915.0 450.0,932.0 433.0,915.0" fill="#FFFFFF" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="450.0" cy="995.0" r="16.0" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+<circle cx="450.0" cy="995.0" r="9.0" fill="#0F172A"/>
+<rect x="261.2" y="279.0" width="37.6" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="280.0" y="294.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#DC2626">[no]</text>
+<rect x="572.7" y="279.0" width="44.5" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="595.0" y="294.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">[yes]</text>
+<rect x="436.2" y="624.0" width="37.6" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="455.0" y="639.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#64748B">[no]</text>
+<rect x="732.7" y="501.0" width="44.5" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="755.0" y="516.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">[yes]</text>
+</svg>

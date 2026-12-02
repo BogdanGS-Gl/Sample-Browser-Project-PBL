@@ -139,45 +139,65 @@ The operational constraints and compliance boundaries for the planned system imp
 \section{Structural and Behavioral UML Modeling}
 
 \subsection{UML Activity Diagrams}
-The behavioral processes of Sample Browser are formalized through UML activity diagrams illustrating the sequential and branching logic across Discovery and Curation. Figure~\ref{fig:activity_discovery} depicts the core Discovery and Audition Flow, and Figure~\ref{fig:activity_curation} presents the Community Curation Pipeline. In both models, green nodes denote direct user interactions, indigo nodes signify automated system or player actions, and decision diamonds specify control branches governed by standard UML guard expressions (\texttt{[guard]}). The diagrams explicitly formalize system recovery branches, such as empty-state guidance upon zero query matches and immediate error notifications upon stream unavailability.
-
-The Discovery Flow (Figure~\ref{fig:activity_discovery}) models the progression from query formulation and preset tag intersection to segment card rendering, playhead seeking, and continuous boundary looping. When an embedded stream is restricted by copyright or geoblocking, the system gracefully notifies the producer and returns to the feed. The Curation Pipeline (Figure~\ref{fig:activity_curation}) formalizes passage boundary selection, mandatory Tier-1 tag assignment, automated authentication verification, and the catalog moderation filter which checks for profanity and duplicate entries before publishing.
+The behavioral system workflows of Sample Browser are formalized across four UML activity diagrams covering three core system processes (M1--M3) and one secondary administrative process (S3):
+\begin{enumerate}
+    \item \textbf{M1 --- Passage Discovery and Filtering (Figure~\ref{fig:activity_discovery}):} Models query validation, Tier-1 objective and Tier-2 contextual tag intersection, relevance sorting, and empty-state recovery.
+    \item \textbf{M2 --- Sub-Track Playback and Auto-Looping (Figure~\ref{fig:activity_playback}):} Details metadata retrieval, YouTube IFrame Player initialization, unavailability notice handling, and continuous segment boundary looping.
+    \item \textbf{M3 --- Save and Publish Passage (Figure~\ref{fig:activity_save_publish}):} Captures 4--30 second bound validation, authentication gating, Model A Personal Crate persistence with private notes, and optional Public Catalog indexing (explicitly excluding private notes).
+    \item \textbf{S3 --- Tag Moderation (Figure~\ref{fig:activity_moderation}):} Separates valid tagging/bound fixes from spam/broken-source removal and false-report dismissal before resolving queued moderation items.
+\end{enumerate}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/uml/80_activity_discovery.png}
-    \caption{Activity diagram: Discovery and Audition Flow}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/01_uml_activity_1_discovery.png}
+    \caption{Activity diagram: M1 Passage Discovery and Filtering}
     \label{fig:activity_discovery}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/uml/85_activity_curation.png}
-    \caption{Activity diagram: Curation Pipeline}
-    \label{fig:activity_curation}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/02_uml_activity_2_playback.png}
+    \caption{Activity diagram: M2 Sub-Track Playback and Auto-Looping}
+    \label{fig:activity_playback}
 \end{figure}
-
-\subsection{UML Use Case Modeling}
-The operational interaction boundaries of Sample Browser are formalized in the Use Case model depicted in Figure~\ref{fig:use_case}. The model defines three primary actors:
-\begin{itemize}
-    \item \textbf{Guest:} An unauthenticated visitor who can search passages by acoustic and structural tags, audit contextual playback loops in the embedded player, and initiate authentication (precondition for producer capabilities).
-    \item \textbf{Authenticated Producer:} An authenticated creator who inherits all capabilities of the Guest through actor generalization. The Producer creates and manages personal cloud crates, marks passage boundaries, assigns objective Tier-1 presets and optional Tier-2 descriptors, and submits passages for public catalog indexing (incorporating the role of Community Contributor).
-    \item \textbf{System Moderator / Admin:} An administrative actor responsible for auditing reported tags (FR-06), resolving taxonomic collisions, and monitoring ingestion health across automated catalog seeding feeds (FR-07).
-\end{itemize}
-The system encompasses nine core Use Cases structured around strict relationship semantics: saving a passage to a personal crate (UC-4) includes mandatory tagging (UC-5 via \texttt{«include»}), while publishing a passage to the community catalog (UC-6) extends crate saving (UC-4 via \texttt{«extend»}) to enforce the private-first architectural principle (H5). Authentication (UC-3) serves as a prerequisite role gate for all persistent crate and publishing interactions.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/uml/90_use_case.png}
-    \caption{Use case diagram of Sample Browser}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/03_uml_activity_3_save_publish.png}
+    \caption{Activity diagram: M3 Save and Publish Passage (Model A)}
+    \label{fig:activity_save_publish}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/04_uml_activity_4_moderation.png}
+    \caption{Activity diagram: S3 Tag Moderation}
+    \label{fig:activity_moderation}
+\end{figure}
+
+\subsection{UML Use Case Modeling}
+The operational interaction boundaries of Sample Browser are formalized in the Use Case model depicted in Figure~\ref{fig:use_case}. The model defines three human actors on the left and one external system actor on the right:
+\begin{itemize}
+    \item \textbf{Unauthorized User:} An unauthenticated visitor who can discover and filter passages, audition auto-looped passages via the embedded player, and authenticate.
+    \item \textbf{Authorized User:} An authenticated producer who discovers and auditions passages, saves passages to a Personal Crate, optionally publishes passages to the Public Catalog, manages crate contents, and reports erroneous tags or spam.
+    \item \textbf{Moderator:} An administrative actor responsible for auditing reported tags (FR-06) and seeding the initial catalog (FR-07).
+    \item \textbf{YouTube IFrame API (\texttt{«system»}):} The external client-side playback boundary connected to passage auditioning and auto-looping.
+\end{itemize}
+The system encompasses ten core Use Cases structured around Model A semantics: saving a passage to a personal crate, publishing a passage, and seeding the initial catalog all include mandatory tagging (\texttt{Tag passage}) via \texttt{«include»} dependencies.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/uml/05_uml_use_case.png}
+    \caption{Use case diagram of Sample Browser (Model A)}
     \label{fig:use_case}
 \end{figure}
 
 \subsection{UML Sequence Diagrams}
-The asynchronous message lifecycles and component interactions governing audio retrieval and playback are modeled across two formal UML sequence diagrams detailed in Appendix~\ref{sec:appendix_a}:
+The asynchronous message lifecycles and component interactions governing retrieval, playback, and curation are modeled across three formal UML sequence diagrams detailed in Appendix~\ref{sec:appendix_a}:
 \begin{enumerate}
-    \item \textbf{Acoustic Search Query Lifecycle (Figure~\ref{fig:seq_search}):} Details the end-to-end traversal of a filtered discovery request from the React frontend, through the FastAPI backend and indexed PostgreSQL tag-intersection query, validating compliance with the target $p95 \le 200$~ms latency SLA (NFR-03).
-    \item \textbf{Cue Seeking and Auto-Loop Handshake (Figure~\ref{fig:seq_cue_loop}):} Documents the client-side synchronization between the Track View UI, the YouTube IFrame player sandbox, and the boundary loop watcher, capturing keyframe seek drift bounds ($\le 1.5$--$2.0$~s per NFR-02) and error recovery upon video unavailability.
+    \item \textbf{Passage Search and Filtering (Figure~\ref{fig:seq_search}):} Details the end-to-end traversal of a filtered discovery request from the Discovery UI, through the Backend API and Database, validating compliance with the target $p95 \le 200$~ms latency SLA (NFR-03) and empty-state recovery.
+    \item \textbf{Cue Seeking and Auto-Loop (Figure~\ref{fig:seq_cue_loop}):} Documents client-side synchronization between Track View UI, Backend API, and the YouTube IFrame Player sandbox, capturing keyframe seek drift bounds ($\le 1.5$--$2.0$~s per NFR-02), polling loop (~100--300~ms), and error recovery on unavailable streams.
+    \item \textbf{Save and Publish Passage (Figure~\ref{fig:seq_save_publish}):} Models authenticated Model A persistence (\texttt{POST /passages}), storing the passage and private note in the Personal Crate first with optional Public Catalog publication excluding private notes.
 \end{enumerate}
 
 % =========================================================================
@@ -259,21 +279,21 @@ User Flow Diagrams (UFD) model the interaction architecture from a strictly user
     \label{fig:ufd_legend}
 \end{figure}
 
-The overarching system architecture forms a unified flat navigation network centered on six interconnected functional flows: \textbf{F1 Discovery \& Filtering}, \textbf{F2 Auditioning}, \textbf{F3 Curation}, \textbf{F4 Crate Management}, \textbf{F5 Guest to Auth Boundary}, and \textbf{F6 Publish Passage}. Figure~\ref{fig:ufd_f0_master} illustrates the Master Navigation Map (F0), delineating transition edges between the primary interface screens (S-01, S-02, S-03, S-06) and modal overlays (S-04, S-05).
+The overarching system architecture forms a unified flat navigation network centered on seven interconnected user flows: \textbf{UFD-1 Discovery \& Search (S1)}, \textbf{UFD-2 Track Audition \& Auto-Loop (S2)}, \textbf{UFD-3 Tagging, Crate Save \& Publishing (S4 $\rightarrow$ S5)}, \textbf{UFD-4 Auth Modal \& Draft Preservation}, \textbf{UFD-5 Issue Reporting (S2 $\rightarrow$ S3)}, \textbf{UFD-6 Issue Moderation (S6)}, and \textbf{UFD-7 Personal Crate Management (S5)}. Figure~\ref{fig:ufd_f0_master} illustrates the End-to-End Product Wireflow (UFD-0), delineating screen cards and transitions across \texttt{S1}, \texttt{S2}, \texttt{S4}, \texttt{Auth Modal}, and \texttt{S5}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/ufd/10_master_map.png}
-    \caption{User flow diagram: Master Map (F0)}
+    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/ufd/09_ufd_0_wireflow.png}
+    \caption{User flow diagram: End-to-End Product Wireflow (UFD-0)}
     \label{fig:ufd_f0_master}
 \end{figure}
 
 The user flow network embodies key human-computer interaction principles established in customer discovery:
 \begin{enumerate}
-    \item \textbf{Search-First Associative Berrypicking (H3, H6):} Producers enter primarily via discovery and can cycle continuously between auditioning a candidate in Track View (S-03) and exploring complementary passages in Discovery Results (S-02) without losing search context.
-    \item \textbf{Context-Preserving Auth Gate (FR-05):} Discovery, filtering, and auditioning remain open to unauthenticated guests; gated actions (crate bookmarking and community catalog publishing) prompt the Auth Modal (S-05), returning creators directly to their interrupted workflow upon sign-in.
-    \item \textbf{Private-First Curation \& Granular Privacy (H5):} Personal Cloud Crates default to private visibility; producers choose explicitly before publishing curated segments, with support for temporary pin locks and consensus-based public tag promotion.
-    \item \textbf{Action Simplicity:} Each sub-flow follows a "one trigger, one success, a few ways out" paradigm, preventing circular traps. (Note on system scope: pasting arbitrary external YouTube URLs for manual track seeding, automated licensing badge extraction per FR-09, and deep algorithmic seed recommendations represent post-MVP extensions outside the core diagrammed set.)
+    \item \textbf{Search-First Associative Berrypicking (H3, H6):} Producers enter directly into Discovery \& Search (S1) and can cycle between auditioning 4--30~second passages in Track View (S2) and exploring similar tags back in S1 without losing search context.
+    \item \textbf{Context-Preserving Auth Gate (FR-05):} Discovery, filtering, and auditioning remain open to unauthenticated guests; gated actions (Crate saving and Issue reporting) trigger the Auth Modal while preserving drafts across sign-in or sign-up.
+    \item \textbf{Model A Private-First Curation (H5):} Saving to Personal Crate is primary and publishing to the Public Catalog is optional, ensuring private notes remain strictly inside Personal Crates.
+    \item \textbf{Action Simplicity (No Octopus):} Every decision diamond enforces at most three outgoing branches with clear start triggers, single success outcomes, and explicit way-out paths.
 \end{enumerate}
 
-Detailed breakdown diagrams for sub-flows F1 through F6 are documented in Figures B.1 through B.7 of Appendix~\ref{sec:appendix_b}. Finally, hypothesis $H4$ (evaluating creator preference for public video catalogs versus pre-curated loop packs and licensing transparency needs) is governed by empirical validation (Section~\ref{sec:empirical_validation}) rather than interface state diagrams.
+Detailed breakdown diagrams for UFD-0 through UFD-7 are documented in Figures B.1 through B.8 of Appendix~\ref{sec:appendix_b}. Finally, hypothesis $H4$ (evaluating creator preference for public video catalogs versus pre-curated loop packs and licensing transparency needs) is governed by empirical validation (Section~\ref{sec:empirical_validation}) rather than interface state diagrams.

@@ -1,0 +1,1 @@
+../conceptual_design/scripts/build_normalized_diagrams.py

@@ -1,7 +1,6 @@
 \documentclass{tum_report}
 
-% --- MANDATORY Template 2026 baseline (D16) ---
-\usepackage[a4paper,top=20mm,bottom=20mm,left=20mm,right=10mm]{geometry}
+% --- MANDATORY Template 2026 baseline (D16; geometry is loaded by tum_report.cls) ---
 \usepackage{newtxtext,newtxmath}          % Times Roman
 \usepackage{setspace}\onehalfspacing
 \setlength{\parindent}{1.25cm}
@@ -784,45 +783,65 @@ The operational constraints and compliance boundaries for the planned system imp
 \section{Structural and Behavioral UML Modeling}
 
 \subsection{UML Activity Diagrams}
-The behavioral processes of Sample Browser are formalized through UML activity diagrams illustrating the sequential and branching logic across Discovery and Curation. Figure~\ref{fig:activity_discovery} depicts the core Discovery and Audition Flow, and Figure~\ref{fig:activity_curation} presents the Community Curation Pipeline. In both models, green nodes denote direct user interactions, indigo nodes signify automated system or player actions, and decision diamonds specify control branches governed by standard UML guard expressions (\texttt{[guard]}). The diagrams explicitly formalize system recovery branches, such as empty-state guidance upon zero query matches and immediate error notifications upon stream unavailability.
-
-The Discovery Flow (Figure~\ref{fig:activity_discovery}) models the progression from query formulation and preset tag intersection to segment card rendering, playhead seeking, and continuous boundary looping. When an embedded stream is restricted by copyright or geoblocking, the system gracefully notifies the producer and returns to the feed. The Curation Pipeline (Figure~\ref{fig:activity_curation}) formalizes passage boundary selection, mandatory Tier-1 tag assignment, automated authentication verification, and the catalog moderation filter which checks for profanity and duplicate entries before publishing.
+The behavioral system workflows of Sample Browser are formalized across four UML activity diagrams covering three core system processes (M1--M3) and one secondary administrative process (S3):
+\begin{enumerate}
+    \item \textbf{M1 --- Passage Discovery and Filtering (Figure~\ref{fig:activity_discovery}):} Models query validation, Tier-1 objective and Tier-2 contextual tag intersection, relevance sorting, and empty-state recovery.
+    \item \textbf{M2 --- Sub-Track Playback and Auto-Looping (Figure~\ref{fig:activity_playback}):} Details metadata retrieval, YouTube IFrame Player initialization, unavailability notice handling, and continuous segment boundary looping.
+    \item \textbf{M3 --- Save and Publish Passage (Figure~\ref{fig:activity_save_publish}):} Captures 4--30 second bound validation, authentication gating, Model A Personal Crate persistence with private notes, and optional Public Catalog indexing (explicitly excluding private notes).
+    \item \textbf{S3 --- Tag Moderation (Figure~\ref{fig:activity_moderation}):} Separates valid tagging/bound fixes from spam/broken-source removal and false-report dismissal before resolving queued moderation items.
+\end{enumerate}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/uml/80_activity_discovery.png}
-    \caption{Activity diagram: Discovery and Audition Flow}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/01_uml_activity_1_discovery.png}
+    \caption{Activity diagram: M1 Passage Discovery and Filtering}
     \label{fig:activity_discovery}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/uml/85_activity_curation.png}
-    \caption{Activity diagram: Curation Pipeline}
-    \label{fig:activity_curation}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/02_uml_activity_2_playback.png}
+    \caption{Activity diagram: M2 Sub-Track Playback and Auto-Looping}
+    \label{fig:activity_playback}
 \end{figure}
-
-\subsection{UML Use Case Modeling}
-The operational interaction boundaries of Sample Browser are formalized in the Use Case model depicted in Figure~\ref{fig:use_case}. The model defines three primary actors:
-\begin{itemize}
-    \item \textbf{Guest:} An unauthenticated visitor who can search passages by acoustic and structural tags, audit contextual playback loops in the embedded player, and initiate authentication (precondition for producer capabilities).
-    \item \textbf{Authenticated Producer:} An authenticated creator who inherits all capabilities of the Guest through actor generalization. The Producer creates and manages personal cloud crates, marks passage boundaries, assigns objective Tier-1 presets and optional Tier-2 descriptors, and submits passages for public catalog indexing (incorporating the role of Community Contributor).
-    \item \textbf{System Moderator / Admin:} An administrative actor responsible for auditing reported tags (FR-06), resolving taxonomic collisions, and monitoring ingestion health across automated catalog seeding feeds (FR-07).
-\end{itemize}
-The system encompasses nine core Use Cases structured around strict relationship semantics: saving a passage to a personal crate (UC-4) includes mandatory tagging (UC-5 via \texttt{«include»}), while publishing a passage to the community catalog (UC-6) extends crate saving (UC-4 via \texttt{«extend»}) to enforce the private-first architectural principle (H5). Authentication (UC-3) serves as a prerequisite role gate for all persistent crate and publishing interactions.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/uml/90_use_case.png}
-    \caption{Use case diagram of Sample Browser}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/03_uml_activity_3_save_publish.png}
+    \caption{Activity diagram: M3 Save and Publish Passage (Model A)}
+    \label{fig:activity_save_publish}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/04_uml_activity_4_moderation.png}
+    \caption{Activity diagram: S3 Tag Moderation}
+    \label{fig:activity_moderation}
+\end{figure}
+
+\subsection{UML Use Case Modeling}
+The operational interaction boundaries of Sample Browser are formalized in the Use Case model depicted in Figure~\ref{fig:use_case}. The model defines three human actors on the left and one external system actor on the right:
+\begin{itemize}
+    \item \textbf{Unauthorized User:} An unauthenticated visitor who can discover and filter passages, audition auto-looped passages via the embedded player, and authenticate.
+    \item \textbf{Authorized User:} An authenticated producer who discovers and auditions passages, saves passages to a Personal Crate, optionally publishes passages to the Public Catalog, manages crate contents, and reports erroneous tags or spam.
+    \item \textbf{Moderator:} An administrative actor responsible for auditing reported tags (FR-06) and seeding the initial catalog (FR-07).
+    \item \textbf{YouTube IFrame API (\texttt{«system»}):} The external client-side playback boundary connected to passage auditioning and auto-looping.
+\end{itemize}
+The system encompasses ten core Use Cases structured around Model A semantics: saving a passage to a personal crate, publishing a passage, and seeding the initial catalog all include mandatory tagging (\texttt{Tag passage}) via \texttt{«include»} dependencies.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/uml/05_uml_use_case.png}
+    \caption{Use case diagram of Sample Browser (Model A)}
     \label{fig:use_case}
 \end{figure}
 
 \subsection{UML Sequence Diagrams}
-The asynchronous message lifecycles and component interactions governing audio retrieval and playback are modeled across two formal UML sequence diagrams detailed in Appendix~\ref{sec:appendix_a}:
+The asynchronous message lifecycles and component interactions governing retrieval, playback, and curation are modeled across three formal UML sequence diagrams detailed in Appendix~\ref{sec:appendix_a}:
 \begin{enumerate}
-    \item \textbf{Acoustic Search Query Lifecycle (Figure~\ref{fig:seq_search}):} Details the end-to-end traversal of a filtered discovery request from the React frontend, through the FastAPI backend and indexed PostgreSQL tag-intersection query, validating compliance with the target $p95 \le 200$~ms latency SLA (NFR-03).
-    \item \textbf{Cue Seeking and Auto-Loop Handshake (Figure~\ref{fig:seq_cue_loop}):} Documents the client-side synchronization between the Track View UI, the YouTube IFrame player sandbox, and the boundary loop watcher, capturing keyframe seek drift bounds ($\le 1.5$--$2.0$~s per NFR-02) and error recovery upon video unavailability.
+    \item \textbf{Passage Search and Filtering (Figure~\ref{fig:seq_search}):} Details the end-to-end traversal of a filtered discovery request from the Discovery UI, through the Backend API and Database, validating compliance with the target $p95 \le 200$~ms latency SLA (NFR-03) and empty-state recovery.
+    \item \textbf{Cue Seeking and Auto-Loop (Figure~\ref{fig:seq_cue_loop}):} Documents client-side synchronization between Track View UI, Backend API, and the YouTube IFrame Player sandbox, capturing keyframe seek drift bounds ($\le 1.5$--$2.0$~s per NFR-02), polling loop (~100--300~ms), and error recovery on unavailable streams.
+    \item \textbf{Save and Publish Passage (Figure~\ref{fig:seq_save_publish}):} Models authenticated Model A persistence (\texttt{POST /passages}), storing the passage and private note in the Personal Crate first with optional Public Catalog publication excluding private notes.
 \end{enumerate}
 
 % =========================================================================
@@ -904,24 +923,24 @@ User Flow Diagrams (UFD) model the interaction architecture from a strictly user
     \label{fig:ufd_legend}
 \end{figure}
 
-The overarching system architecture forms a unified flat navigation network centered on six interconnected functional flows: \textbf{F1 Discovery \& Filtering}, \textbf{F2 Auditioning}, \textbf{F3 Curation}, \textbf{F4 Crate Management}, \textbf{F5 Guest to Auth Boundary}, and \textbf{F6 Publish Passage}. Figure~\ref{fig:ufd_f0_master} illustrates the Master Navigation Map (F0), delineating transition edges between the primary interface screens (S-01, S-02, S-03, S-06) and modal overlays (S-04, S-05).
+The overarching system architecture forms a unified flat navigation network centered on seven interconnected user flows: \textbf{UFD-1 Discovery \& Search (S1)}, \textbf{UFD-2 Track Audition \& Auto-Loop (S2)}, \textbf{UFD-3 Tagging, Crate Save \& Publishing (S4 $\rightarrow$ S5)}, \textbf{UFD-4 Auth Modal \& Draft Preservation}, \textbf{UFD-5 Issue Reporting (S2 $\rightarrow$ S3)}, \textbf{UFD-6 Issue Moderation (S6)}, and \textbf{UFD-7 Personal Crate Management (S5)}. Figure~\ref{fig:ufd_f0_master} illustrates the End-to-End Product Wireflow (UFD-0), delineating screen cards and transitions across \texttt{S1}, \texttt{S2}, \texttt{S4}, \texttt{Auth Modal}, and \texttt{S5}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/ufd/10_master_map.png}
-    \caption{User flow diagram: Master Map (F0)}
+    \includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{images/diagrams/ufd/09_ufd_0_wireflow.png}
+    \caption{User flow diagram: End-to-End Product Wireflow (UFD-0)}
     \label{fig:ufd_f0_master}
 \end{figure}
 
 The user flow network embodies key human-computer interaction principles established in customer discovery:
 \begin{enumerate}
-    \item \textbf{Search-First Associative Berrypicking (H3, H6):} Producers enter primarily via discovery and can cycle continuously between auditioning a candidate in Track View (S-03) and exploring complementary passages in Discovery Results (S-02) without losing search context.
-    \item \textbf{Context-Preserving Auth Gate (FR-05):} Discovery, filtering, and auditioning remain open to unauthenticated guests; gated actions (crate bookmarking and community catalog publishing) prompt the Auth Modal (S-05), returning creators directly to their interrupted workflow upon sign-in.
-    \item \textbf{Private-First Curation \& Granular Privacy (H5):} Personal Cloud Crates default to private visibility; producers choose explicitly before publishing curated segments, with support for temporary pin locks and consensus-based public tag promotion.
-    \item \textbf{Action Simplicity:} Each sub-flow follows a "one trigger, one success, a few ways out" paradigm, preventing circular traps. (Note on system scope: pasting arbitrary external YouTube URLs for manual track seeding, automated licensing badge extraction per FR-09, and deep algorithmic seed recommendations represent post-MVP extensions outside the core diagrammed set.)
+    \item \textbf{Search-First Associative Berrypicking (H3, H6):} Producers enter directly into Discovery \& Search (S1) and can cycle between auditioning 4--30~second passages in Track View (S2) and exploring similar tags back in S1 without losing search context.
+    \item \textbf{Context-Preserving Auth Gate (FR-05):} Discovery, filtering, and auditioning remain open to unauthenticated guests; gated actions (Crate saving and Issue reporting) trigger the Auth Modal while preserving drafts across sign-in or sign-up.
+    \item \textbf{Model A Private-First Curation (H5):} Saving to Personal Crate is primary and publishing to the Public Catalog is optional, ensuring private notes remain strictly inside Personal Crates.
+    \item \textbf{Action Simplicity (No Octopus):} Every decision diamond enforces at most three outgoing branches with clear start triggers, single success outcomes, and explicit way-out paths.
 \end{enumerate}
 
-Detailed breakdown diagrams for sub-flows F1 through F6 are documented in Figures B.1 through B.7 of Appendix~\ref{sec:appendix_b}. Finally, hypothesis $H4$ (evaluating creator preference for public video catalogs versus pre-curated loop packs and licensing transparency needs) is governed by empirical validation (Section~\ref{sec:empirical_validation}) rather than interface state diagrams.
+Detailed breakdown diagrams for UFD-0 through UFD-7 are documented in Figures B.1 through B.8 of Appendix~\ref{sec:appendix_b}. Finally, hypothesis $H4$ (evaluating creator preference for public video catalogs versus pre-curated loop packs and licensing transparency needs) is governed by empirical validation (Section~\ref{sec:empirical_validation}) rather than interface state diagrams.
     % =========================================================================
     % END midterm2.tex
     % =========================================================================
@@ -942,9 +961,9 @@ Across the two milestones, the engineering investigation produced seven tangible
     \item \textbf{A validated problem definition and architectural synthesis} supported by academic MIR literature, platform developer policy audits (Spotify Developer ToS), and a strict pointer-based legal compliance model.
     \item \textbf{Mixed-methods empirical customer validation ($N_1 = 6$ interviews totaling 216.7 minutes; $N = 11$ usable quantitative survey responses alongside an earlier $N = 12$ storage poll)} evaluating hypotheses $H1$--$H6$: partially confirming scrubbing/isolation friction ($H1$), objective-first layered tagging ($H2$), free-catalog discovery paired with pack-like organization and rights clarity ($H4$), selective sharing over full gatekeeping ($H5$), and iterative multi-sample berrypicking ($H6$), while refuting recent-save recall failure ($H3$) and pivoting the platform's primary anchor toward Search \& Discovery, granular privacy controls, and licensing transparency.
     \item \textbf{A formalized System Requirements Specification (SRS)} articulating nine functional requirements (FR-01--09, incorporating licensing metadata display and granular privacy/consensus tagging) and three non-functional performance benchmarks (NFR-01--03), including keyframe seek drift constraints and sub-200~ms API query SLAs.
-    \item \textbf{Behavioral UML models} comprising Activity Diagrams for Discovery and Curation pipelines, a formal 9 Use Case model with actor generalization and include/extend dependencies, and Sequence Diagrams capturing search lifecycle and IFrame handshake protocols.
+    \item \textbf{Behavioral UML models} comprising four Activity Diagrams (M1--M3 and S3 Tag Moderation), a formal 10 Use Case model with Model A semantics (\texttt{«include»} tagging across Save, Publish, and Catalog Seeding), and three Sequence Diagrams capturing search lifecycle, IFrame cue/auto-loop handshake, and authenticated crate/catalog persistence.
     \item \textbf{A production-ready High-Fidelity UI Suite (7 screens)} implemented in an interactive dark-mode studio environment, detailing active loop states, tag selection badges, segmented timeline highlights, modal interaction flows, and a mobile companion layout.
-    \item \textbf{A complete User Flow Diagram (UFD) network} adhering to formal pedagogical guidelines (START/SUCCESS/EXIT terminals, noun/verb grammar, $\le 3$ branches per decision diamond) tracing the unified master navigation map and six modular sub-flows.
+    \item \textbf{A complete User Flow Diagram (UFD) network} adhering to formal pedagogical guidelines (START/SUCCESS/Way Out terminals, noun/verb grammar, $\le 3$ branches per decision diamond, follow-the-user-only) spanning the End-to-End Wireflow (UFD-0) and seven modular sub-flows (UFD-1 through UFD-7).
     \item \textbf{A structured Wizard-of-Oz testing protocol} designed to evaluate task-completion velocity and cognitive load (NASA-TLX) across an aggregate cohort of $N \approx 20$ music producers during subsequent implementation sprints.
 \end{enumerate}
 
@@ -1298,26 +1317,38 @@ With the analytical foundation, empirical evidence, requirements specification, 
 \renewcommand{\thefigure}{A.\arabic{figure}}
 \setcounter{figure}{0}
 
-\section*{A.1. Acoustic Search Query Lifecycle}
-Figure~\ref{fig:seq_search} formalizes the end-to-end asynchronous query lifecycle for passage discovery. The sequence models the interaction between the Music Producer, the Discovery React UI (S-02), the FastAPI backend service, and the PostgreSQL metadata store. Producers formulate search intent through combined text query strings and objective Tier-1 preset toggles. The API executes an indexed tag-intersection query against the pre-seeded passage database. To adhere strictly to non-functional latency targets (NFR-03), query execution and payload packaging are bounded by a target $p95 \le 200$~ms response SLA. If matching passage candidates are retrieved, a \texttt{200 OK} response delivers structured JSON cards containing temporal cue boundaries (4--30 seconds). In the event of zero matches, an empty array triggers contextual empty-state guidance in the client UI to assist query refinement.
+\section*{A.1. Passage Search and Filtering}
+Figure~\ref{fig:seq_search} formalizes the end-to-end asynchronous query lifecycle for passage discovery. The sequence models the interaction between the User, the Discovery UI, the Backend API, and the Database. Producers formulate search intent through query strings, objective/contextual tags, and sort options. To adhere strictly to non-functional latency targets (NFR-03), query execution and payload packaging target a $p95 \le 200$~ms response SLA. If matching passages are retrieved, a \texttt{200 OK} response delivers structured passage cards (4--30 seconds); otherwise, an empty list triggers contextual empty-state guidance.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/95_sequence_search.png}
-    \caption{Sequence diagram: Acoustic Search Query Lifecycle}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/06_uml_sequence_1_search.png}
+    \caption{Sequence diagram: Passage Search and Filtering}
     \label{fig:seq_search}
 \end{figure}
 
 \vspace{0.8cm}
 
-\section*{A.2. Cue Seeking and Auto-Loop Handshake}
-Figure~\ref{fig:seq_cue_loop} details the client-side communication handshake between the Track View UI (S-03), the backend API, the official YouTube IFrame Player sandbox, and the client Loop Listener timer. When a user selects a passage card from the discovery feed, the UI retrieves the specific segment pointer metadata (\texttt{video\_id}, \texttt{start\_time}, \texttt{end\_time}) and commands the IFrame player via \texttt{loadVideoById}. Upon player readiness (\texttt{onReady}), the playhead seeks directly to \texttt{start\_time} with keyframe alignment drift constrained to $\le 1.5$--$2.0$~seconds (NFR-02). Concurrently, the Loop Listener initiates active temporal polling via \texttt{getCurrentTime()}. As the playhead reaches or exceeds \texttt{end\_time}, the listener triggers an immediate \texttt{seekTo(start\_time, true)}, achieving continuous boundary looping with an empirical turnaround latency of approximately 100--300~ms. In the event of third-party stream unavailability (geoblocking, takedown, or copyright removal), the player emits an \texttt{onError} signal, prompting the UI to present informative error guidance and return the user safely to the discovery feed (FR-08).
+\section*{A.2. Cue Seeking and Auto-Loop}
+Figure~\ref{fig:seq_cue_loop} details client-side communication between the Track View UI, the Backend API, and the official YouTube IFrame Player sandbox. When a user selects a passage card, the UI retrieves segment metadata (\texttt{video}, \texttt{start}, \texttt{end}) and invokes \texttt{loadVideoById}. Upon player readiness (\texttt{onReady}), the playhead seeks to \texttt{startTime} (with keyframe drift $\le 1.5$--$2.0$~seconds per NFR-02) and polls \texttt{getCurrentTime()} while auto-loop is enabled, issuing \texttt{seekTo(startTime, true)} upon reaching \texttt{endTime} (~100--300~ms turnaround). If the stream is unavailable (\texttt{onError}), the UI displays an unavailability notice and returns the user safely.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/97_sequence_cue_loop.png}
-    \caption{Sequence diagram: Cue Seeking and Auto-Loop Handshake}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/07_uml_sequence_2_playback.png}
+    \caption{Sequence diagram: Cue Seeking and Auto-Loop}
     \label{fig:seq_cue_loop}
+\end{figure}
+
+\clearpage
+
+\section*{A.3. Save and Publish Passage}
+Figure~\ref{fig:seq_save_publish} models authenticated Model A passage persistence. The Tagging UI submits timestamps, tags, optional private note, and the publish flag via \texttt{POST /passages}. The Backend API saves the passage and private note to the user's Personal Crate in the Database first; only if the optional public publishing flag is enabled does it index the passage in the Public Catalog (strictly excluding the private note) before returning \texttt{201 Created}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/08_uml_sequence_3_save_publish.png}
+    \caption{Sequence diagram: Save and Publish Passage (Model A)}
+    \label{fig:seq_save_publish}
 \end{figure}
     % =========================================================================
     % END appendix_a.tex
@@ -1334,85 +1365,96 @@ Figure~\ref{fig:seq_cue_loop} details the client-side communication handshake be
 \renewcommand{\thefigure}{B.\arabic{figure}}
 \setcounter{figure}{0}
 
-This appendix provides detailed navigational specifications for all operational user flows within Sample Browser, expanding upon the architectural overview presented in Section 2.4.3. User Flow Diagrams (UFDs) adhere strictly to user-centered interaction principles: each node represents a user-visible screen, an interactive modal overlay, or an observable user action, while backend data pipelines are abstracted away. Figures B.1 through B.7 trace the complete state space across all six canonical sub-flows:
+This appendix provides detailed navigational specifications for all operational user flows within Sample Browser, expanding upon the overview in Section 2.4.3. User Flow Diagrams (UFDs) adhere strictly to user-centered interaction principles ("follow the user only", max 3 outgoing branches per decision diamond): each node represents a visible screen, modal overlay, or user action, with backend internals abstracted away. Figures B.1 through B.8 trace the complete flow set (UFD-0 through UFD-7):
 \begin{itemize}
-    \item \textbf{Figure B.1 (F0 Master Map):} The top-level navigational spine connecting Landing (S-01), Discovery Results (S-02), Track View (S-03), Personal Crate (S-06), and modal interaction boundaries.
-    \item \textbf{Figure B.2 (F1 Discovery \& Filtering):} Query input, multi-tier preset filtering, empty-state recovery, and transition to auditioning.
-    \item \textbf{Figure B.3 (F2 Auditioning):} Direct automated playback looping upon cue entry, keyframe synchronization, video availability handling, and passage selection.
-    \item \textbf{Figure B.4 (F3 Curation):} Interactive start/end boundary marking, mandatory Tier-1 tag assignment, authentication gating prior to visibility, and crate storage.
-    \item \textbf{Figure B.5 (F4 Crate Management):} Empty-state handling, re-auditioning stored passages, metadata modification, and passage deletion.
-    \item \textbf{Figure B.6 (F5 Guest to Auth Boundary):} Modal login and sign-up flows with field validation, error feedback, and contextual task resumption.
-    \item \textbf{Figure B.7 (F6 Publish Passage):} Transition from private crates to community catalog publishing, attribution selection, and auto-moderation filtering.
+    \item \textbf{Figure B.1 (UFD-0):} End-to-End Product Wireflow connecting S1, S2, S4, Auth Modal, and S5.
+    \item \textbf{Figure B.2 (UFD-1):} Discovery \& Search Flow (S1): tag folders, empty-state refinement loop, and Browse/Sort vs. Shuffle.
+    \item \textbf{Figure B.3 (UFD-2):} Track Audition \& Auto-Loop Flow (S2): stream availability check, auto-loop/bounds adjustment (4--30 s), and S4 transition.
+    \item \textbf{Figure B.4 (UFD-3):} Passage Tagging, Crate Save \& Publishing Flow (S4 $\rightarrow$ S5): Crate only vs. Publish too (note stays private) and auth gate.
+    \item \textbf{Figure B.5 (UFD-4):} Sign-In, Sign-Up \& Draft Preservation Flow (Auth Modal $\rightarrow$ S5): login/signup, inline error recovery, and guest return.
+    \item \textbf{Figure B.6 (UFD-5):} Issue Reporting Flow (S2 $\rightarrow$ S3): Tagging error vs. Spam reporting, submission, and auth gate.
+    \item \textbf{Figure B.7 (UFD-6):} Issue Moderation Flow (S6): Moderator review, nested Fix tags/bounds vs. Remove spam, Dismiss, and Queue return.
+    \item \textbf{Figure B.8 (UFD-7):} Personal Crate Management Flow (S5): Crate editing/removal, re-auditioning in S2, empty crate state, and Discovery return.
 \end{itemize}
 
 \clearpage
 
-\section*{B.1. Master Navigation Map (F0)}
+\section*{B.1. End-to-End Product Wireflow (UFD-0)}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/10_master_map.png}
-    \caption{User flow: Master Map (F0)}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/09_ufd_0_wireflow.png}
+    \caption{User flow: End-to-End Product Wireflow (UFD-0)}
     \label{fig:ufd_f0}
 \end{figure}
 
 \clearpage
 
-\section*{B.2. Discovery and Filtering (F1)}
+\section*{B.2. Discovery and Search Flow (UFD-1)}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/20_f1_discovery.png}
-    \caption{User flow: F1 Discovery \& Filtering}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/10_ufd_1_discovery.png}
+    \caption{User flow: UFD-1 Discovery \& Search (S1)}
     \label{fig:ufd_f1}
 \end{figure}
 
 \clearpage
 
-\section*{B.3. Auditioning Flow (F2)}
+\section*{B.3. Track Audition and Auto-Loop Flow (UFD-2)}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/30_f2_auditioning.png}
-    \caption{User flow: F2 Auditioning}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/11_ufd_2_audition.png}
+    \caption{User flow: UFD-2 Track Audition \& Auto-Loop (S2)}
     \label{fig:ufd_f2}
 \end{figure}
 
 \clearpage
 
-\section*{B.4. Curation Pipeline (F3)}
+\section*{B.4. Passage Tagging, Crate Save and Publishing Flow (UFD-3)}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/40_f3_curation.png}
-    \caption{User flow: F3 Curation}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/12_ufd_3_tagging_save.png}
+    \caption{User flow: UFD-3 Tagging, Crate Save \& Publishing (S4 $\rightarrow$ S5)}
     \label{fig:ufd_f3}
 \end{figure}
 
 \clearpage
 
-\section*{B.5. Crate Management (F4)}
+\section*{B.5. Sign-In, Sign-Up and Draft Preservation Flow (UFD-4)}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/50_f4_crate.png}
-    \caption{User flow: F4 Crate Management}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/13_ufd_4_auth.png}
+    \caption{User flow: UFD-4 Auth Modal \& Draft Preservation}
     \label{fig:ufd_f4}
 \end{figure}
 
 \clearpage
 
-\section*{B.6. Guest to Auth Boundary (F5)}
+\section*{B.6. Issue Reporting Flow (UFD-5)}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/60_f5_auth.png}
-    \caption{User flow: F5 Guest to Auth Boundary}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/14_ufd_5_report_issue.png}
+    \caption{User flow: UFD-5 Issue Reporting (S2 $\rightarrow$ S3)}
     \label{fig:ufd_f5}
 \end{figure}
 
 \clearpage
 
-\section*{B.7. Publish Passage (F6)}
+\section*{B.7. Issue Moderation Flow (UFD-6)}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/70_f6_publish.png}
-    \caption{User flow: F6 Publish Passage}
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/15_ufd_6_moderation.png}
+    \caption{User flow: UFD-6 Issue Moderation (S6)}
     \label{fig:ufd_f6}
+\end{figure}
+
+\clearpage
+
+\section*{B.8. Personal Crate Management Flow (UFD-7)}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/16_ufd_7_crate_management.png}
+    \caption{User flow: UFD-7 Personal Crate Management (S5)}
+    \label{fig:ufd_f7}
 \end{figure}
     % =========================================================================
     % END appendix_b.tex

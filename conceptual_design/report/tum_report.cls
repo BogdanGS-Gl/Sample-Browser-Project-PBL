@@ -185,7 +185,7 @@
 \renewcommand{\cftafterloftitle}{\hfill}
 \renewcommand{\cftafterlottitle}{\hfill}
 
-\renewcommand{\title}[2]{
+\renewcommand{\title}[1]{
     \newcommand{\titleen}{#1}
 }
 
