@@ -102,6 +102,9 @@ if [ "$TARGET_PDF" != "main.pdf" ]; then
 fi
 cp -f "main.pdf" "$FINAL_PDF"
 
+# Clean intermediate LaTeX build artifacts
+rm -f main.aux main.log main.out main.toc full.aux full.log full.out full.toc
+
 echo "Updated:"
 echo "  - $REPORT_DIR/main.pdf"
 echo "  - $FINAL_PDF"

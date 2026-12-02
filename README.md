@@ -43,10 +43,10 @@ Contemporary platforms (Spotify, YouTube) index audio strictly by **whole-track 
 | :--- | :--- | :--- | :--- |
 | **Academic Project Report** | LaTeX / PDF | [`main.tex`](conceptual_design/report/main.tex), [`full.tex`](conceptual_design/report/full.tex), [`FAF.PCAS25.1_Team16_Report.pdf`](conceptual_design/FAF.PCAS25.1_Team16_Report.pdf) | Midterm 1 & Midterm 2 engineering report with mixed-methods validation ($N_1 = 6$ interviews, $N = 11$ survey), $H_1$–$H_6$ pivots, and SRS (`FR-01`–`FR-09`). |
 | **UFD & UML Diagram Set** | HTML / SVG / PNG | [`sample_browser_diagrams.html`](conceptual_design/report/images/diagrams/sample_browser_diagrams.html), [`images/diagrams/`](conceptual_design/report/images/diagrams/) | Standalone HTML suite + 16 normalized SVG/PNG diagrams (8 UML + 8 UFD + legend) built from `normalized_diagrams.mmd`. |
-| **Hi-Fi Mockups** | HTML suite / JS / PNG | [`sample_browser_high_fidelity_mockup_suite.html`](conceptual_design/mockups/sample_browser_high_fidelity_mockup_suite.html), [`export_mockups.js`](conceptual_design/mockups/export_mockups.js), [`report/images/mockups/`](conceptual_design/report/images/mockups/) | 7-screen dark-mode studio suite with Playwright/Chromium export script and PNG renders. |
+| **Hi-Fi Mockups** | HTML suite / JS / PNG | [`sample_browser_mockup_suite.html`](conceptual_design/mockups/sample_browser_mockup_suite.html), [`export_mockups.py`](conceptual_design/scripts/export_mockups.py), [`serve_mockups.sh`](scripts/serve_mockups.sh), [`report/images/mockups/`](conceptual_design/report/images/mockups/) | 9-screen dark-mode Warm Studio prototype (`S1–S8`) with real YouTube thumbnails, live YouTube IFrame auto-loop mode, and 2x PNG export. |
 | **Interactive HTML Pitch Deck** | HTML | [`conceptual_design/presentation/html/index.html`](conceptual_design/presentation/html/index.html) | Responsive 16:9 minimalist visual pitch deck ([`variant_3_clean_pitch.html`](conceptual_design/presentation/html/variant_3_clean_pitch.html)) for Midterm 2 defense. |
 | **Interview Transcripts & Viewer** | JSON / Python | [`conceptual_design/data/interviews/transcripts/`](conceptual_design/data/interviews/transcripts/) | WhisperX dialogue transcripts ($P_{01}$–$P_{06}$, `original/` & `en/`) and interactive CLI reader (`viewer.py`). |
-| **Empirical Hypotheses Synthesis** | Markdown / PDF | [`Sample_Browser_hypotheses_and_results(1).md`](conceptual_design/interview_files/Sample_Browser_hypotheses_and_results%281%29.md), [`Sample_Browser_hypotheses_and_results.pdf`](conceptual_design/interview_files/Sample_Browser_hypotheses_and_results.pdf) | Consolidated evaluation of $H_1$–$H_6$ across $N = 11$ usable survey responses and $N_1 = 6$ interviews. |
+| **Empirical Hypotheses Synthesis** | Markdown / PDF | [`Sample_Browser_hypotheses_and_results.md`](conceptual_design/interview_files/Sample_Browser_hypotheses_and_results.md), [`Sample_Browser_hypotheses_and_results.pdf`](conceptual_design/interview_files/Sample_Browser_hypotheses_and_results.pdf) | Consolidated evaluation of $H_1$–$H_6$ across $N = 11$ usable survey responses and $N_1 = 6$ interviews. |
 | **Interview Recordings Catalog** | Markdown / Drive | [`conceptual_design/data/interviews/recordings/README.md`](conceptual_design/data/interviews/recordings/README.md) | Direct index to video/audio recordings on Google Drive. |
 | **Course Guidelines & Summaries** | Markdown / DOCX | [`conceptual_design/docs/guidelines/`](conceptual_design/docs/guidelines/) | Course requirements, syllabus summary, and executive summary of mandatory 2026 template. |
 | **Validation Protocol & Script** | Markdown | [`conceptual_design/docs/validation_protocol.md`](conceptual_design/docs/validation_protocol.md) | Single Source of Truth for $N \approx 20$ interviews and Google Forms survey. |
@@ -64,7 +64,11 @@ sample-browser/
 ├── README.md                      # Project overview, team onboarding, and architectural index
 ├── .gitignore                     # Ignore rules for LaTeX, media (*.mp4, *.mp3, *.wav, archives) & OS files
 ├── scripts/
-│   └── sync_telegram_chat_to_gdrive.py  # Convenient symlink to chat sync automation tool
+│   ├── build_normalized_diagrams.py    # Symlink: builds 16 UML/UFD SVG/PNGs + sample_browser_diagrams.html
+│   ├── build_report.sh                 # Symlink: syncs full.tex and compiles both report PDFs
+│   ├── export_mockups.py               # Symlink: exports S1–S8 mockups to PNG via Playwright Chromium
+│   ├── serve_mockups.sh                # Symlink: serves mockups over localhost for live YouTube IFrame
+│   └── sync_telegram_chat_to_gdrive.py # Symlink: Telegram chat media uploader
 │
 └── conceptual_design/
     ├── FAF.PCAS25.1_Team16_Report.pdf   # Compiled PDF report (recompile after LaTeX edits)
@@ -88,7 +92,7 @@ sample-browser/
     │       └── presentation_template.docx
     │
     ├── interview_files/                 # Customer validation assets, synthesis & survey links
-    │   ├── Sample_Browser_hypotheses_and_results(1).md    # Empirical synthesis (H1–H6, N=11 survey + 6 interviews)
+    │   ├── Sample_Browser_hypotheses_and_results.md       # Empirical synthesis (H1–H6, N=11 survey + 6 interviews)
     │   ├── Sample_Browser_hypotheses_and_results.pdf      # PDF export of hypotheses & results
     │   ├── SB_Interview_Questions.pdf / .tex              # Typeset 10-question EN interview script
     │   ├── SB_Interview_Questions_RU.pdf / .tex           # Russian interview script
@@ -109,9 +113,10 @@ sample-browser/
     │           ├── original/            # Original-language WhisperX transcripts (1–6)
     │           └── viewer.py            # Interactive CLI viewer for WhisperX transcripts
     │
-    ├── mockups/                         # Interactive HTML mockup suites
-    │   ├── export_mockups.js            # Playwright/Chromium PNG exporter
-    │   └── sample_browser_high_fidelity_mockup_suite.html # 7-screen single-source dark-mode prototype
+    ├── mockups/                         # Interactive HTML mockup suite & assets
+    │   ├── export_mockups.js            # Node Playwright/Puppeteer exporter (with --anatomy mode)
+    │   ├── sample_browser_mockup_suite.html # 9-screen Warm Studio prototype (S1–S8) + YouTube IFrame
+    │   └── thumbs/                      # Local 16:9 YouTube thumbnails for offline/PDF rendering
     │
     ├── meetings/                        # Official team minutes & decisions
     │   └── 2026-11-07_pivot_meeting_notes.md  # Architectural pivot notes (Bogdan & Leonid debate)
@@ -130,16 +135,14 @@ sample-browser/
     │   ├── bibliography.tex             # Academic & industry references
     │   ├── appendix_a.tex               # Appendix A: Sequence Diagrams
     │   ├── appendix_b.tex               # Appendix B: User Flow Diagrams
-    │   └── images/                      # High-resolution vector diagrams & UI mockups
-    │       ├── diagrams/                # Active v4 high-res UFD/UML PNGs (legend, ufd/, uml/)
-    │       ├── mockups/                 # 7 high-fidelity dark-mode UI screen captures
-    │       ├── ufd/                     # Mermaid UFD sources (.mmd) & legacy renders
-    │       ├── uml/                     # Mermaid UML sources (.mmd) & legacy renders
-    │       ├── problem_bottlenecks.png
-    │       ├── architecture_overview.png
-    │       ├── before_after_workflow.png
-    │       ├── ui_concept_mockup.png
-    │       └── ...
+    │   └── images/                      # Vector diagrams & UI mockups
+    │       ├── diagrams/                # Normalized diagrams (normalized_diagrams.mmd, HTML, 00_legend, ufd/, uml/)
+    │       ├── mockups/                 # 9 high-resolution UI captures (S1–S8)
+    │       ├── problem_bottlenecks.png  # M1 domain bottleneck diagram (.png/.svg)
+    │       ├── architecture_overview.png # Client-side YouTube IFrame pointer architecture (.png/.svg)
+    │       ├── before_after_workflow.png # Before/After producer digging comparison (.png/.svg)
+    │       ├── ui_concept_mockup.png    # Conceptual wireframe (.png/.svg)
+    │       └── milanote_map.png         # Initial Milanote concept board
     │
     ├── presentation/                    # Presentations (Beamer & HTML)
     │   ├── html/                        # Interactive 16:9 Presentation Deck (Chosen Pitch Format)
@@ -153,10 +156,12 @@ sample-browser/
     │   └── images/                      # Slide graphics & photos
     │
     ├── scripts/                         # Automation tools
-    │   ├── generate_diagrams.py         # Vector diagram rendering script (Inkscape 3900px native)
-    │   ├── render_mermaid.sh            # Mermaid UFD/UML rendering pipeline
-    │   ├── render_mermaid.log.md        # Render log for Mermaid diagram builds
-    │   ├── sync_telegram_chat_to_gdrive.py  # Telegram media uploader & result.json link updater
+    │   ├── build_normalized_diagrams.py # Normalized SVG/PNG & HTML diagram generator
+    │   ├── build_report.sh              # LaTeX build script (main.tex + full.tex -> PDFs)
+    │   ├── export_mockups.py            # Playwright Chromium PNG mockup exporter
+    │   ├── generate_diagrams.py         # Midterm 1 vector diagram generator (Inkscape)
+    │   ├── serve_mockups.sh             # Local HTTP server for live YouTube IFrame preview
+    │   ├── sync_telegram_chat_to_gdrive.py # Telegram media uploader & result.json link updater
     │   └── telegram_media_cache.json    # Upload cache mapping local files to Google Drive IDs
     │
     └── archive/                         # Historical archive (early drafts & audits with deprecation notices)
@@ -174,15 +179,15 @@ sample-browser/
 
 ## 🛠️ Instructions for Team Members
 
-### 1. Compiling the LaTeX Report
-The report is typeset using standard `pdflatex` (TeX Live 2023+). You can compile either the modular `main.tex` or the single-file `full.tex`:
+### 1. Compiling the LaTeX Report & Regenerating Assets
+Use the helper scripts from the repository root:
 ```bash
-cd conceptual_design/report
-pdflatex -interaction=nonstopmode main.tex
-pdflatex -interaction=nonstopmode main.tex
-cp main.pdf ../FAF.PCAS25.1_Team16_Report.pdf
+./scripts/build_report.sh                  # Updates full.tex & compiles main.pdf + FAF.PCAS25.1_Team16_Report.pdf
+python3 scripts/build_normalized_diagrams.py  # Rebuilds 17 SVGs/PNGs + sample_browser_diagrams.html
+uvx --from playwright python scripts/export_mockups.py  # Exports mockup PNGs to report/images/mockups/
+./scripts/serve_mockups.sh                 # Opens mockups on http://127.0.0.1:8765 (live YouTube IFrame)
 ```
-*(Or replace `main.tex` / `main.pdf` with `full.tex` / `full.pdf` for single-file compilation.)*
+*(Pass `--full` to `./scripts/build_report.sh` to compile directly from `full.tex`.)*
 
 ### 2. Viewing the Interactive HTML Presentation
 Open [`conceptual_design/presentation/html/index.html`](conceptual_design/presentation/html/index.html) in any modern browser or jump directly to the active deck:

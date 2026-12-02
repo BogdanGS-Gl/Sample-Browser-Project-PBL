@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Export all screens from sample_browser_high_fidelity_mockup_suite4.html to PNG using Playwright Chromium."""
+"""Export all screens from sample_browser_mockup_suite.html to PNG using Playwright Chromium."""
 
 import sys
 import pathlib
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEFAULT_SUITE = ROOT / "mockups" / "sample_browser_high_fidelity_mockup_suite4.html"
+DEFAULT_SUITE = ROOT / "mockups" / "sample_browser_mockup_suite.html"
 DEFAULT_OUT = ROOT / "report" / "images" / "mockups"
 
 

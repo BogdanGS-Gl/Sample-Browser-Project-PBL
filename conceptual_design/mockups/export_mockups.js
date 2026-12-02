@@ -35,7 +35,7 @@ const FLAG_ANATOMY = argv.includes('--anatomy');
 const FLAG_ALL = argv.includes('--all');
 const positional = argv.filter((a) => !a.startsWith('--'));
 
-const suitePath = path.resolve(positional[0] || path.join(__dirname, 'sample_browser_high_fidelity_mockup_suite4.html'));
+const suitePath = path.resolve(positional[0] || path.join(__dirname, 'sample_browser_mockup_suite.html'));
 const outDir = path.resolve(positional[1] || path.join(__dirname, 'export'));
 
 const doClean = !FLAG_ANATOMY || FLAG_ALL; // clean по умолчанию; --anatomy заменяет, --all добавляет

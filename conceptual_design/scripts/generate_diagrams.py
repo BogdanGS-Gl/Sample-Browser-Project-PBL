@@ -250,8 +250,6 @@ def generate_problem_bottlenecks():
   </g>
 </svg>'''
     render_svg_to_png(svg, f"{OUT_DIR}/problem_bottlenecks.png", w, h)
-    # Also update problem_analysis.png if it exists
-    render_svg_to_png(svg, f"{OUT_DIR}/problem_analysis.png", w, h)
 
 # =========================================================================
 # 2. architecture_overview.png (3900 x 2340)
@@ -520,7 +518,6 @@ def generate_architecture_overview():
   </g>
 </svg>'''
     render_svg_to_png(svg, f"{OUT_DIR}/architecture_overview.png", w, h)
-    render_svg_to_png(svg, f"{OUT_DIR}/concept.png", w, h)
 
 # =========================================================================
 # 3. before_after_workflow.png (3900 x 1860)
@@ -747,8 +744,6 @@ def generate_before_after():
   </g>
 </svg>'''
     render_svg_to_png(svg, f"{OUT_DIR}/before_after_workflow.png", w, h)
-    render_svg_to_png(svg, f"{OUT_DIR}/after.png", w, h)
-    render_svg_to_png(svg, f"{OUT_DIR}/before.png", w, h)
 
 # =========================================================================
 # 4. ui_concept_mockup.png (3900 x 2280) - MOST CRITICAL
