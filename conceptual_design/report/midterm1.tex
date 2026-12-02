@@ -307,18 +307,20 @@ Annie is a media informatics student producing ambient soundscapes and lofi trac
 
 \subsection*{Customer Validation Hypotheses (Midterm 2 Roadmap)}
 
-In strict accordance with the PCAS course guideline rubric ("Define hypotheses about your solution's features and about your target groups"), all four validation hypotheses are explicitly partitioned into target group/problem hypotheses and solution feature hypotheses. Each hypothesis is grounded in observable user behaviors and workflow friction so that it can be directly confirmed or refuted through qualitative interviews prior to software construction:
+In strict accordance with the PCAS course guideline rubric ("Define hypotheses about your solution's features and about your target groups"), six validation hypotheses are explicitly partitioned into target group/problem hypotheses and solution feature hypotheses. Each hypothesis is grounded in observable user behaviors and workflow friction so that it can be directly confirmed, partially confirmed, or refuted through qualitative interviews and quantitative creator surveys prior to software construction:
 
 \subsubsection*{Category A: Target Group and Problem Hypotheses}
 \begin{itemize}
-    \item \textbf{H1 (Problem \& Workflow Friction Hypothesis --- Sub-Track Scrubbing \& Isolation):} When hunting for samples in full-length recordings (e.g., on YouTube or Samplette), producers spend substantial time listening to and manually scrubbing through songs whose sections do not match their structural goals (such as finding a clean instrumental passage without vocals or heavy drums), frequently abandoning otherwise promising tracks. \textit{Confirmed if} $\ge 60\%$ of interviewed sampling producers describe manual playhead scrubbing and the lack of clean/isolated sections as a recurring reason for slow digging sessions or abandoning candidate songs. \textit{Refuted if} producers report that finding the right timestamp inside a song takes negligible effort, or that they simply grab any layered section and rely on DAW AI stem-separation without caring about clean sections.
-    \item \textbf{H4 (Target Segment Hypothesis --- Unlicensed Public Catalogs vs. Curated Libraries):} Small-scale and independent producers do not sample purely for commercial releases and actively prefer digging in unlicensed public full-track catalogs (YouTube, Samplette) over paid pre-curated libraries (Splice, Tracklib) due to cost, catalog variety, and commercial loop fatigue. \textit{Confirmed if} independent/hobbyist respondents confirm they regularly sample from YouTube/public streams for practice, beat battles, or underground releases without being deterred by sample clearance. \textit{Refuted if} respondents exclusively use royalty-free packs (Splice) and refuse to touch YouTube recordings due to copyright fear.
+    \item \textbf{H1 (Problem \& Workflow Friction Hypothesis --- Searching Inside Songs):} When hunting for samples in full-length recordings (e.g., on YouTube or Samplette), producers spend substantial time listening to and manually scrubbing through songs whose sections do not match their search goals (such as finding a clean instrumental passage without vocals or heavy drums), frequently abandoning otherwise promising tracks. \textit{Confirmed if} $\ge 60\%$ of interviewed sampling producers describe listening or scrubbing through songs lacking usable parts as a recurring reason for slow digging (Q5, Q6, 6a), and more than half of survey respondents spend over 30 minutes testing more than 5 tracks on their last search. \textit{Refuted if} finding the right part takes negligible effort (e.g., because auto-chop tools or AI stem separation resolve it effortlessly, Q6b).
+    \item \textbf{H4 (Target Segment Hypothesis --- Unlicensed Public Catalogs vs. Curated Libraries):} Small-scale and independent producers actively prefer searching for unlicensed, full-length music in public streaming catalogs (e.g., YouTube, SoundCloud) over paid pre-curated libraries (Splice, Tracklib) due to cost, catalog variety, and commercial sample-pack overuse. \textit{Confirmed if} $\ge 60\%$ regularly sample from YouTube or public streams without being deterred by clearance and cite cost, variety, or pack fatigue (Q4, 4a, 4b). \textit{Refuted if} respondents mainly use royalty-free packs and avoid YouTube recordings due to copyright fear.
 \end{itemize}
 
 \subsubsection*{Category B: Solution Feature Hypotheses}
 \begin{itemize}
-    \item \textbf{H2 (Solution Feature Hypothesis --- Two-Tier Preset Tags, Audio Context \& Berrypicking Navigation):} Producers rely primarily on objective categories (instruments, section type/breaks, tempo) while distrusting standalone subjective mood/texture tags---and find it easier to discover samples by branching out from the tags of a specific audio segment they are currently hearing (\textit{berrypicking}) rather than inventing text queries from scratch. \textit{Confirmed if} producers prioritize instrument/structural filters, report that vague mood/vibe tags on existing platforms are unreliable without immediate audio preview, and naturally search by following associative chains of related tracks. \textit{Refuted if} producers report that free-form text search or random browsing without tags is completely sufficient for their workflow.
-    \item \textbf{H3 (Solution Feature Hypothesis --- Timestamp Bookmarking Utility vs. Community Sharing / Gatekeeping):} Producers who save candidate songs online struggle to keep track of specific sub-track timestamps and reasons for saving them, and are willing to tag and share song sections using fast preset categories as part of organizing their own sample library (rather than keeping all discovered sources strictly private). \textit{Contingency Pivot Trigger:} If producers strongly want timestamp bookmarking and tagging for themselves but refuse to share tags publicly due to gatekeeping, the team will execute a planned soft pivot to a \textbf{Personal Crate-Digging \& Bookmarking Workspace} (differentiated from basic bookmarking sites like \texttt{chop-stop.com} and \texttt{sampledigging.online} by structured sub-track tagging).
+    \item \textbf{H2 (Tagging Taxonomy Hypothesis --- Objective Categories vs. Subjective Mood Tags):} Producers rely primarily on objective categories (instruments, section types/breaks, tempo, genre) while distrusting standalone subjective mood or texture tags when they cannot immediately hear the audio. \textit{Confirmed if} $\ge 60\%$ name objective categories as primary search anchors and describe mood or texture tags as unreliable without audio preview (Q7a, 8a). \textit{Refuted if} producers rely on mood/texture tags as heavily as objective ones or use no categories at all.
+    \item \textbf{H3 (Curation \& Recall Hypothesis --- Saving Samples \& Timestamp Memory):} Producers who save full songs online to sample later (e.g., in YouTube or Spotify playlists) struggle to keep track of which exact part they wanted and why they saved it. \textit{Confirmed if} $\ge 60\%$ of playlist savers cannot recall the target passage or saving rationale without re-listening (Q9, 9a). \textit{Refuted if} most remember the target section easily or already log timestamps manually.
+    \item \textbf{H5 (Community Sharing Hypothesis --- Publicizing Tags vs. Gatekeeping):} Producers are willing to publicize their saved tags and timestamps on song sections rather than keeping all discovered sources strictly private. \textit{Confirmed if} $\ge 60\%$ have shared sample finds before or keep online saves public, with few deliberately hiding rare finds (Q10, 10a, 10b). \textit{Refuted if} most keep saves private and refuse to share finds, triggering a contingency soft pivot to a \textbf{Personal Crate-Digging \& Bookmarking Workspace}.
+    \item \textbf{H6 (Retrieval Workflow Hypothesis --- Iterative Search \& Associative "Berrypicking"):} Producers rarely obtain a usable sample from a single initial search query; instead, they locate better matches iteratively by following acoustic characteristics of sounds they have already heard. \textit{Confirmed if} $\ge 60\%$ rarely succeed on their first search or track (Q5, 5a, 7) and report that previously heard audio guided subsequent search steps (Q8). \textit{Refuted if} most find what they need on the first query or report prior audio did not guide later searches.
 \end{itemize}
 
 \subsection*{Customer Interview Protocol}
@@ -357,13 +359,13 @@ For Midterm 2, the team has established a comprehensive 10-question semi-structu
 \end{enumerate}
 
 \vspace{0.3em}
-\noindent\textbf{Block 4: Tag Reliability, Audio Context \& Berrypicking (Testing H2)}
+\noindent\textbf{Block 4: Tag Reliability, Audio Context \& Berrypicking (Testing H2 \& H6)}
 \begin{enumerate}[resume, leftmargin=*, nosep]
-    \item \textbf{[H2]} \textit{"What was the last sound you searched for using text keywords or category filters, and how did you describe it? How often do you find a good sample from a single text search query?"}
+    \item \textbf{[H2 + H6]} \textit{"What was the last sound you searched for using text keywords or category filters, and how did you describe it? How often do you find a good sample from a single text search query?"}
     \begin{itemize}[leftmargin=1.5cm, nosep]
         \item \textit{Follow-up 7a:} When browsing platforms that use tags or filters (like Splice, Tracklib, Samplette, or RYM), which categories do you actually trust and rely on (e.g., instruments, BPM, song sections), and which tags do you avoid or find confusing/inaccurate (e.g., mood or texture words)?
     \end{itemize}
-    \item \textbf{[H2]} \textit{"Think of the last time you needed another sample to go with one you already had (or wanted to find more samples similar to one you just heard). How did you go about finding it?"}
+    \item \textbf{[H2 + H6]} \textit{"Think of the last time you needed another sample to go with one you already had (or wanted to find more samples similar to one you just heard). How did you go about finding it?"}
     \begin{itemize}[leftmargin=1.5cm, nosep]
         \item \textit{Probe (only if it doesn't come up):} Did anything about the first sample guide where or how you looked next?
         \item \textit{Follow-up 8a:} Think of the last time you picked a sound or a song because of how it was labelled---a mood, a genre, or an instrument. Did it match what you expected once you heard it?
@@ -371,13 +373,13 @@ For Midterm 2, the team has established a comprehensive 10-question semi-structu
 \end{enumerate}
 
 \vspace{0.3em}
-\noindent\textbf{Block 5: Personal Sample Storage, Timestamps \& Community Contribution (Testing H3)}
+\noindent\textbf{Block 5: Personal Sample Storage, Timestamps \& Community Contribution (Testing H3 \& H5)}
 \begin{enumerate}[resume, leftmargin=*, nosep]
     \item \textbf{[H3]} \textit{"Do you keep a personal library, playlist, or folder where you save songs or samples you discovered for future projects? Do you store them locally on your drive or online (e.g., YouTube playlists, bookmarks, sites like chop-stop / sampledigging)?"}
     \begin{itemize}[leftmargin=1.5cm, nosep]
         \item \textit{Follow-up 9a:} How do you categorize what you save? When you come back to a saved full-length song weeks later, how do you remember which exact timestamp had the sample and why you saved it?
     \end{itemize}
-    \item \textbf{[H3]} \textit{"Have you ever shared your sample finds, digging playlists, or song sources with other producers, or do you prefer to keep your found songs private?"}
+    \item \textbf{[H5]} \textit{"Have you ever shared your sample finds, digging playlists, or song sources with other producers, or do you prefer to keep your found songs private?"}
     \begin{itemize}[leftmargin=1.5cm, nosep]
         \item \textit{Follow-up 10a:} If you had a fast way to bookmark exact song sections (Start--End timestamps) with preset instrument/section tags for your own online library while digging, would you leave those tagged sections public to help build a community catalog (with credit on your profile), or keep them private? Why?
         \item \textit{Follow-up 10b (Gatekeeping probe):} Has there ever been a time when you found a great, rare sample and deliberately kept the song title secret until your beat was finished or released to prevent others from flipping it first?
@@ -420,7 +422,7 @@ To evaluate how Sample Browser positions itself within the current creator lands
         \hline
         \textbf{Cyanite.ai} & Track \& Interval & Text / Audio Reference & Enterprise B2B & Full mix (Segment scores) & High (B2B API contract) \\
         \hline
-        \textbf{Sample Browser (Ours)} & \textbf{Passage (4--30s)} & \textbf{Two-tier preset \& contextual tags} & \textbf{Public (YouTube)} & \textbf{Yes ([No Vocals] / [No Drums] / [Break] presets)} & \textbf{Zero (Web-based)} \\
+        \textbf{Sample Browser (Proposed)} & \textbf{Passage (4--30s)} & \textbf{Two-tier preset \& contextual tags} & \textbf{Public (YouTube)} & \textbf{Yes ([No Vocals] / [No Drums] / [Break] presets)} & \textbf{Zero (Web-based)} \\
         \hline
     \end{tabularx}
     \label{tbl:comparative}

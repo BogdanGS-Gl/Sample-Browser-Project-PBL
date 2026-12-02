@@ -5,7 +5,7 @@
 [![Course](https://img.shields.io/badge/Course-FAF.PCAS25.1%20(PBL)-blue.svg)](conceptual_design/docs/guidelines/PCAS_Project_PBL_Guideline.pdf)
 [![Institution](https://img.shields.io/badge/Institution-UTM%20%2F%20FCIM-red.svg)](https://utm.md/)
 [![Status](https://img.shields.io/badge/Status-Midterm%201%20Passed%20%7C%20Midterm%202%20Field%20Validation-success.svg)]()
-[![Report](https://img.shields.io/badge/Report-PDF%20(34%20pages)-orange.svg)](conceptual_design/FAF.PCAS25.1_Team16_Report.pdf)
+[![Report](https://img.shields.io/badge/Report-LaTeX%20%2F%20PDF-orange.svg)](conceptual_design/FAF.PCAS25.1_Team16_Report.pdf)
 
 ---
 
@@ -27,7 +27,7 @@ Contemporary platforms (Spotify, YouTube) index audio strictly by **whole-track 
 * **Mentor:** Prof. Elena Graur (Technical University of Moldova, FCIM)
 * **Students (FAF-261 / FAF-262 / FAF-263):**
   * **Bogdan Glavan** (`FAF-261`) — *Team Leader*: Project coordination, YouTube IFrame architecture boundaries, and Berrypicking UI concept design.
-  * **Leonid Tiscenco** (`FAF-263`) — *Methodology & Systems Architecture*: Architectural analysis, pivot synthesis, and validation hypothesis formulation ($H_1$–$H_4$).
+  * **Leonid Tiscenco** (`FAF-263`) — *Methodology & Systems Architecture*: Architectural analysis, pivot synthesis, and validation hypothesis formulation ($H_1$–$H_6$).
   * **Andrei Simon** (`FAF-261`) — *Field Validation & Customer Discovery*: Interview questionnaire drafting, producer outreach, and field interviews.
   * **Nikita Creciun** (`FAF-263`) — *Domain Analysis & Competitive Research*: Problem analysis refinement, market landscape, and comparative SWOT benchmarking.
   * **Mihai-Constantin Sîrghii** (`FAF-262`) — *User Research & Personas*: Target creator segmentation, user personas (Annie Lee & Alex Rivera), and workflow mapping.
@@ -41,15 +41,16 @@ Contemporary platforms (Spotify, YouTube) index audio strictly by **whole-track 
 
 | Deliverable | Format | Path / Link | Description |
 | :--- | :--- | :--- | :--- |
-| **Academic Project Report** | PDF | [`conceptual_design/FAF.PCAS25.1_Team16_Report.pdf`](conceptual_design/FAF.PCAS25.1_Team16_Report.pdf) | Canonical 34-page Midterm 1 & Midterm 2 engineering report with empirical interview validation. |
-| **UFD & UML Diagram Set** | Mermaid / PNG | [`conceptual_design/report/images/ufd/`](conceptual_design/report/images/ufd/), [`images/uml/`](conceptual_design/report/images/uml/) | 7 user-flow diagrams + 5 UML diagrams (lecture-compliant, traceable to FR-01…08 / US1–3 / H1–H3). |
-| **Hi-Fi Mockups** | HTML suite / PNG | [`conceptual_design/mockups/sample_browser_high_fidelity_mockup_suite.html`](conceptual_design/mockups/sample_browser_high_fidelity_mockup_suite.html), [`report/images/mockups/`](conceptual_design/report/images/mockups/) | 7-screen dark-mode suite (single-source data, PNG exports). |
+| **Academic Project Report** | LaTeX / PDF | [`main.tex`](conceptual_design/report/main.tex), [`full.tex`](conceptual_design/report/full.tex), [`FAF.PCAS25.1_Team16_Report.pdf`](conceptual_design/FAF.PCAS25.1_Team16_Report.pdf) | Midterm 1 & Midterm 2 engineering report with mixed-methods validation ($N_1 = 6$ interviews, $N = 11$ survey), $H_1$–$H_6$ pivots, and SRS (`FR-01`–`FR-09`). |
+| **UFD & UML Diagram Set** | PNG (`v4`) / Mermaid | [`images/diagrams/`](conceptual_design/report/images/diagrams/), [`images/ufd/`](conceptual_design/report/images/ufd/), [`images/uml/`](conceptual_design/report/images/uml/) | Legend + 7 user-flow diagrams + 5 UML diagrams (`v4` high-res PNGs + Mermaid sources, traceable to `FR-01`–`08` / `US1`–`3` / `H1`–`H6`). |
+| **Hi-Fi Mockups** | HTML suite / JS / PNG | [`sample_browser_high_fidelity_mockup_suite.html`](conceptual_design/mockups/sample_browser_high_fidelity_mockup_suite.html), [`export_mockups.js`](conceptual_design/mockups/export_mockups.js), [`report/images/mockups/`](conceptual_design/report/images/mockups/) | 7-screen dark-mode studio suite with Playwright/Chromium export script and PNG renders. |
 | **Interactive HTML Pitch Deck** | HTML | [`conceptual_design/presentation/html/index.html`](conceptual_design/presentation/html/index.html) | Responsive 16:9 minimalist visual pitch deck ([`variant_3_clean_pitch.html`](conceptual_design/presentation/html/variant_3_clean_pitch.html)) for Midterm 2 defense. |
-| **Interview Transcripts & Viewer** | JSON / Python | [`conceptual_design/data/interviews/transcripts/`](conceptual_design/data/interviews/transcripts/) | WhisperX dialogue transcripts ($P_1$–$P_4$) and interactive CLI reader (`viewer.py`). |
+| **Interview Transcripts & Viewer** | JSON / Python | [`conceptual_design/data/interviews/transcripts/`](conceptual_design/data/interviews/transcripts/) | WhisperX dialogue transcripts ($P_{01}$–$P_{06}$, `original/` & `en/`) and interactive CLI reader (`viewer.py`). |
+| **Empirical Hypotheses Synthesis** | Markdown / PDF | [`Sample_Browser_hypotheses_and_results(1).md`](conceptual_design/interview_files/Sample_Browser_hypotheses_and_results%281%29.md), [`Sample_Browser_hypotheses_and_results.pdf`](conceptual_design/interview_files/Sample_Browser_hypotheses_and_results.pdf) | Consolidated evaluation of $H_1$–$H_6$ across $N = 11$ usable survey responses and $N_1 = 6$ interviews. |
 | **Interview Recordings Catalog** | Markdown / Drive | [`conceptual_design/data/interviews/recordings/README.md`](conceptual_design/data/interviews/recordings/README.md) | Direct index to video/audio recordings on Google Drive. |
 | **Course Guidelines & Summaries** | Markdown / DOCX | [`conceptual_design/docs/guidelines/`](conceptual_design/docs/guidelines/) | Course requirements, syllabus summary, and executive summary of mandatory 2026 template. |
 | **Validation Protocol & Script** | Markdown | [`conceptual_design/docs/validation_protocol.md`](conceptual_design/docs/validation_protocol.md) | Single Source of Truth for $N \approx 20$ interviews and Google Forms survey. |
-| **Customer Interview Kit** | PDF / TeX / MD | [`conceptual_design/interview_files/`](conceptual_design/interview_files/) | 10-question Mom Test interview script and multi-language survey form links. |
+| **Customer Interview Kit** | PDF / TeX / MD / HTML | [`conceptual_design/interview_files/`](conceptual_design/interview_files/) | EN/RU 10-question Mom Test scripts, live interview plan, flow helper, and multi-language survey links. |
 | **Google Drive Storage Workflow** | Markdown | [`conceptual_design/docs/gdrive_storage_workflow.md`](conceptual_design/docs/gdrive_storage_workflow.md) | Replaces DVC: lightweight Git tracking paired with team Google Drive media storage. |
 | **Telegram Sync Automation** | Python Script | [`scripts/sync_telegram_chat_to_gdrive.py`](scripts/sync_telegram_chat_to_gdrive.py) | Reusable tool syncing chat attachments to Google Drive and embedding links into `result.json`. |
 | **Beamer Presentation** | PDF / PPTX | [`conceptual_design/presentation/presentation.pdf`](conceptual_design/presentation/presentation.pdf) | Original Midterm 1 slide deck with architecture and SWOT appendices. |
@@ -66,12 +67,15 @@ sample-browser/
 │   └── sync_telegram_chat_to_gdrive.py  # Convenient symlink to chat sync automation tool
 │
 └── conceptual_design/
-    ├── FAF.PCAS25.1_Team16_Report.pdf   # Primary compiled PDF report (34 pages)
+    ├── FAF.PCAS25.1_Team16_Report.pdf   # Compiled PDF report (recompile after LaTeX edits)
     │
     ├── docs/                            # CANONICAL DOCUMENTATION (Single Source of Truth)
-    │   ├── validation_protocol.md       # Hypotheses H1–H4, 10-Q Mom Test script, 4 recruitment channels
-    │   ├── report_text.md               # Full markdown text of the academic report
+    │   ├── validation_protocol.md       # Hypotheses, 10-Q Mom Test script, 4 recruitment channels
+    │   ├── report_text.md               # Early markdown draft of the academic report
     │   ├── gdrive_storage_workflow.md   # Google Drive team remote storage rules (replacing DVC)
+    │   ├── specs/                       # Modeling specs and report audit logs
+    │   │   ├── audit_inconsistencies.md # Cross-check audit against guidelines & template
+    │   │   └── ufd_spec.md              # UFD & UML v4 specification and traceability matrix
     │   ├── guidelines/                  # Course guidelines and executive summaries
     │   │   ├── MANDATORY_PBL report_template_26.docx      # Official 2026 mandatory template
     │   │   ├── MANDATORY_PBL_report_template_26_summary.md # Distilled requirements & conflict analysis
@@ -83,31 +87,38 @@ sample-browser/
     │       ├── latex_cheat_sheet.md
     │       └── presentation_template.docx
     │
-    ├── interview_files/                 # Customer validation assets & survey links
-    │   ├── SB_Interview_Questions.pdf   # Typeset 10-question interview script
-    │   ├── SB_Interview_Questions.tex   # LaTeX source for interview guide
-    │   └── form_links.md                # Google Forms distribution links (EN, RO, RU)
+    ├── interview_files/                 # Customer validation assets, synthesis & survey links
+    │   ├── Sample_Browser_hypotheses_and_results(1).md    # Empirical synthesis (H1–H6, N=11 survey + 6 interviews)
+    │   ├── Sample_Browser_hypotheses_and_results.pdf      # PDF export of hypotheses & results
+    │   ├── SB_Interview_Questions.pdf / .tex              # Typeset 10-question EN interview script
+    │   ├── SB_Interview_Questions_RU.pdf / .tex           # Russian interview script
+    │   ├── SB_Live_Interview_Plan_RU.md / .pdf / .tex     # Live interview guide (RU)
+    │   ├── interview_flow_helper.html                     # Interactive interview helper
+    │   ├── interview_questions_tailored.md                # Tailored interview follow-ups
+    │   ├── pre_interview_screening_questions.md           # Screening questionnaire
+    │   └── form_links.md                                  # Google Forms distribution links (EN, RO, RU)
     │
     ├── data/                            # Customer validation data and interviews
     │   └── interviews/
     │       ├── README.md                # Overview of customer discovery data
+    │       ├── Sample_Browser_hypotheses_and_results.docx # Source DOCX synthesis
     │       ├── recordings/              # Media directory (binaries ignored by Git)
-    │       │   └── README.md            # Direct Google Drive catalog for interviews P01–P04
-    │       └── transcripts/             # Qualitative interview data
-    │           ├── 2026-11-16-interview1-soundphace.json
-    │           ├── 2026-11-17_interview2-Boris_Iurcu.json
-    │           ├── 2026-11-17-interview3-Mihai_Macaru.json
-    │           ├── 2026-11-17-interview4-Anonymous_Producer1.json
+    │       │   └── README.md            # Direct Google Drive catalog for recordings
+    │       └── transcripts/             # Qualitative interview data (P01–P06)
+    │           ├── en/                  # English-normalized WhisperX transcripts (1–6)
+    │           ├── original/            # Original-language WhisperX transcripts (1–6)
     │           └── viewer.py            # Interactive CLI viewer for WhisperX transcripts
     │
     ├── mockups/                         # Interactive HTML mockup suites
+    │   ├── export_mockups.js            # Playwright/Chromium PNG exporter
     │   └── sample_browser_high_fidelity_mockup_suite.html # 7-screen single-source dark-mode prototype
     │
     ├── meetings/                        # Official team minutes & decisions
     │   └── 2026-11-07_pivot_meeting_notes.md  # Architectural pivot notes (Bogdan & Leonid debate)
     │
     ├── report/                          # LaTeX source code for the project report
-    │   ├── main.tex                     # Master LaTeX document
+    │   ├── main.tex                     # Master modular LaTeX document
+    │   ├── full.tex                     # Single-file LaTeX report (all .tex sections inlined)
     │   ├── tum_report.cls               # Technical University of Moldova document class
     │   ├── title_page.tex               # Title and signature page
     │   ├── abstract.tex                 # Project abstract
@@ -120,9 +131,10 @@ sample-browser/
     │   ├── appendix_a.tex               # Appendix A: Sequence Diagrams
     │   ├── appendix_b.tex               # Appendix B: User Flow Diagrams
     │   └── images/                      # High-resolution vector diagrams & UI mockups
+    │       ├── diagrams/                # Active v4 high-res UFD/UML PNGs (legend, ufd/, uml/)
     │       ├── mockups/                 # 7 high-fidelity dark-mode UI screen captures
-    │       ├── ufd/                     # User flow diagrams (8 .mmd + 8 hi-res .png)
-    │       ├── uml/                     # UML behavioral diagrams (5 .mmd + 5 hi-res .png)
+    │       ├── ufd/                     # Mermaid UFD sources (.mmd) & legacy renders
+    │       ├── uml/                     # Mermaid UML sources (.mmd) & legacy renders
     │       ├── problem_bottlenecks.png
     │       ├── architecture_overview.png
     │       ├── before_after_workflow.png
@@ -142,6 +154,8 @@ sample-browser/
     │
     ├── scripts/                         # Automation tools
     │   ├── generate_diagrams.py         # Vector diagram rendering script (Inkscape 3900px native)
+    │   ├── render_mermaid.sh            # Mermaid UFD/UML rendering pipeline
+    │   ├── render_mermaid.log.md        # Render log for Mermaid diagram builds
     │   ├── sync_telegram_chat_to_gdrive.py  # Telegram media uploader & result.json link updater
     │   └── telegram_media_cache.json    # Upload cache mapping local files to Google Drive IDs
     │
@@ -161,13 +175,14 @@ sample-browser/
 ## 🛠️ Instructions for Team Members
 
 ### 1. Compiling the LaTeX Report
-The report is typeset using standard `pdflatex` (TeX Live 2023+).
+The report is typeset using standard `pdflatex` (TeX Live 2023+). You can compile either the modular `main.tex` or the single-file `full.tex`:
 ```bash
 cd conceptual_design/report
 pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 cp main.pdf ../FAF.PCAS25.1_Team16_Report.pdf
 ```
+*(Or replace `main.tex` / `main.pdf` with `full.tex` / `full.pdf` for single-file compilation.)*
 
 ### 2. Viewing the Interactive HTML Presentation
 Open [`conceptual_design/presentation/html/index.html`](conceptual_design/presentation/html/index.html) in any modern browser or jump directly to the active deck:
