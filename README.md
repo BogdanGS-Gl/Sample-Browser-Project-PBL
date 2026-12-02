@@ -83,9 +83,17 @@ sample-browser/
     │   ├── guidelines/                  # Course guidelines and executive summaries
     │   │   ├── MANDATORY_PBL report_template_26.docx      # Official 2026 mandatory template
     │   │   ├── MANDATORY_PBL_report_template_26_summary.md # Distilled requirements & conflict analysis
+    │   │   ├── Mockups and user flows (and UML ref).pdf   # UFD / Mockup / UML lecture slides
+    │   │   ├── Mockups_and_user_flows_and_UML_ref_summary.md # Executive summary of UFD & mockup rules
+    │   │   ├── PCAIT_Latex_Presentation_Slides.pdf        # LaTeX academic writing intro slides
+    │   │   ├── PCAIT_Latex_Presentation_Slides_summary.md # Executive summary of LaTeX guide
+    │   │   ├── PCAS_Freerider_Protocol.pdf                # Team free-rider escalation protocol
+    │   │   ├── PCAS_Freerider_Protocol_summary.md         # Executive summary of escalation rules
     │   │   ├── PCAS_Project_PBL_Guideline.pdf             # Course syllabus from Prof. Elena Graur
     │   │   ├── PBL_GUIDELINE.md                           # Markdown transcript of syllabus
-    │   │   └── PCAS_Project_PBL_Guideline_summary.md      # Summary of grading rubrics & milestones
+    │   │   ├── PCAS_Project_PBL_Guideline_summary.md      # Summary of grading rubrics & milestones
+    │   │   ├── PCAS_Project_PBL_Marking.pdf               # Official Midterm 1 evaluation grid
+    │   │   └── PCAS_Project_PBL_Marking_summary.md        # Executive summary of grading criteria
     │   └── templates/                   # University templates and LaTeX cheat sheets
     │       ├── getting_started.md
     │       ├── latex_cheat_sheet.md
