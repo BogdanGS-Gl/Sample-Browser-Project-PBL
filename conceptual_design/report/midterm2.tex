@@ -209,64 +209,80 @@ The asynchronous message lifecycles and component interactions governing retriev
 The interface architecture follows a progressive disclosure layout designed specifically for dark-mode studio environments. The component hierarchy centers around the interactive segmented timeline, flanked by persistent acoustic filter drawers and a low-latency passage candidate drawer. Figure~\ref{fig:ui_mockup} in Chapter 1 established the conceptual wireframe; the subsequent sections expand this architecture into production-ready visual designs and comprehensive navigational user flow networks.
 
 \subsection{High-Fidelity Mockups}
-To translate conceptual wireframes into a tangible, production-ready interface, a comprehensive high-fidelity design suite was implemented in an interactive dark-mode studio environment. The visual architecture prioritizes low eye strain during extended nighttime production sessions, employing a high-contrast palette centered on deep slate canvas surfaces (\texttt{\#090B10}), panel elevation (\texttt{\#151821}), vibrant purple primary accents (\texttt{\#7C3AED}), and an alert red auto-loop indicator ring (\texttt{\#EF4444}). The design maintains complete data consistency across all screens by tracing a single golden path: the auditioning and curation of an 8-second Rhodes break from Ryo Fukui's \textit{Scenery} (2:10--2:18). Figures~\ref{fig:mockup_s01} through~\ref{fig:mockup_s06} detail the responsive desktop interface, modal overlays, and mobile companion view:
+To translate conceptual wireframes into a tangible, production-ready interface, a comprehensive high-fidelity design suite was implemented in an interactive dark-mode Warm Studio environment. The visual architecture prioritizes low eye strain during extended nighttime production sessions, employing a warm neutral palette centered on deep charcoal canvas surfaces (\texttt{\#121110}), panel elevation (\texttt{\#171512}), amber primary accents (\texttt{\#D97706}), and an alert red indicator (\texttt{\#EF4444}) reserved strictly for active auto-loop playback. The design maintains end-to-end data consistency across all screens by tracing a golden path: discovering, auditioning, reporting, and curating an 8-second Rhodes break from Ryo Fukui's \textit{Scenery} (2:10--2:18). Figures~\ref{fig:mockup_s01} through~\ref{fig:mockup_s08} detail the responsive desktop views, modal overlays, mobile companion view, and moderator review interface:
 \begin{itemize}
-    \item \textbf{Landing and Search (S-01, Figure~\ref{fig:mockup_s01}):} Provides immediate access via an unconstrained query input alongside one-click Tier-1 acoustic preset badges.
-    \item \textbf{Discovery Feed (S-02, Figure~\ref{fig:mockup_s02}):} Displays ranked passage cards with duration badges, objective structural tags, and contextual descriptor pills.
-    \item \textbf{Track View with Segmented Timeline (S-03, Figure~\ref{fig:mockup_s03}):} The operational core, featuring synchronized YouTube IFrame playback, an interactive segmented timeline, an audition loop indicator, and a candidate passage drawer.
-    \item \textbf{Track View Mobile Companion (S-03m, Figure~\ref{fig:mockup_s03m}):} A vertical studio companion layout optimized for touch auditioning and mobile digging.
-    \item \textbf{Tagging Modal (S-04, Figure~\ref{fig:mockup_s04}):} Segment boundary confirmation, three-category Tier-1 presets, Tier-2 pills, private-first visibility, and producer attribution choice.
-    \item \textbf{Auth Modal (S-05, Figure~\ref{fig:mockup_s05}):} Context-preserving authentication barrier triggered by gated crate and publishing actions.
-    \item \textbf{Personal Cloud Crate (S-06, Figure~\ref{fig:mockup_s06}):} Private library view enabling re-auditioning, metadata editing, and sample export.
+    \item \textbf{Landing and Search (S-01, Figure~\ref{fig:mockup_s01}):} Preserves a focused studio entry point featuring unified search input, hierarchical folder-based tag browsing (\texttt{Select Tags}), boolean quality toggles, and one-click \texttt{Shuffle}.
+    \item \textbf{Discovery Feed (S-02, Figure~\ref{fig:mockup_s02}):} Displays left-hand tag folders, active chip replacement, result sorting (relevance, shortest passage, track duration), and ranked 4--30~second passage cards.
+    \item \textbf{Track View (S-03, Figure~\ref{fig:mockup_s03}):} Features synchronized YouTube IFrame playback, an interactive section timeline, license metadata (FR-09), 4--30~second bound adjustment, an auto-loop toggle, \texttt{Save / Tag passage}, and \texttt{Report Issue}.
+    \item \textbf{Track View Mobile Companion (S-03m, Figure~\ref{fig:mockup_s03m}):} A vertical studio companion layout optimized for touch auditioning, quick reporting, and saving on mobile devices.
+    \item \textbf{Tagging Modal (S-04, Figure~\ref{fig:mockup_s04}):} Interactive 4--30~second boundary adjusters, three-category Tier-1 presets, optional Tier-2 pills, private note input, and Model~A persistence (Personal Crate primary, optional Public Catalog publishing excluding private notes).
+    \item \textbf{Auth Modal (S-05, Figure~\ref{fig:mockup_s05}):} Context-preserving \texttt{Sign Up / Sign In} gate triggered by guest save, crate, or reporting actions while preserving pending drafts (with no password-reset scope in the MVP).
+    \item \textbf{Personal Cloud Crate (S-06, Figure~\ref{fig:mockup_s06}):} Private library featuring crate folder creation and renaming, preset filters, inline private note editing, re-auditioning, and explicit navigation back to Discovery.
+    \item \textbf{Report Issue Modal (S-07, Figure~\ref{fig:mockup_s07}):} Triggered from Track View to distinguish \texttt{Tagging error} (wrong tag or 4--30~second bound selection) from \texttt{Spam}, with an optional note and guest auth preservation (UFD-5).
+    \item \textbf{Moderation Queue (S-08, Figure~\ref{fig:mockup_s08}):} Moderator workspace combining pending report queues, embedded passage auditioning, tag/bound editing, and resolution actions (\texttt{Apply Fix}, \texttt{Remove Passage}, \texttt{Dismiss Report}, and \texttt{Back to Queue} per UFD-6 / S3).
 \end{itemize}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s01_landing.png}
-    \caption{High-fidelity mockup: Landing / Home (S-01)}
+    \caption{High-fidelity mockup: Landing / Search entry with hierarchical tag picker (S-01)}
     \label{fig:mockup_s01}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s02_discovery.png}
-    \caption{High-fidelity mockup: Discovery Results (S-02)}
+    \caption{High-fidelity mockup: Discovery Results with tag folders, sorting, and 4--30~s cards (S-02)}
     \label{fig:mockup_s02}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s03_track_view.png}
-    \caption{High-fidelity mockup: Track View with segmented timeline and passage drawer (S-03)}
+    \caption{High-fidelity mockup: Track View with YouTube IFrame preview, license metadata, bounds, and issue reporting (S-03)}
     \label{fig:mockup_s03}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.72\textwidth,keepaspectratio]{images/mockups/mockup_s03_mobile.png}
-    \caption{High-fidelity mockup: Track View mobile companion (S-03)}
+    \caption{High-fidelity mockup: Track View mobile companion with Save and Report triggers (S-03m)}
     \label{fig:mockup_s03m}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s04_tagging_modal.png}
-    \caption{High-fidelity mockup: Tagging Modal, private-first visibility and attribution choice (S-04)}
+    \caption{High-fidelity mockup: Tagging Modal enforcing Model A private-first crate saving and optional publishing (S-04)}
     \label{fig:mockup_s04}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s05_auth_modal.png}
-    \caption{High-fidelity mockup: Auth Modal, gated action context (S-05)}
+    \caption{High-fidelity mockup: Auth Modal (\texttt{Sign Up / Sign In}) with guest draft preservation (S-05)}
     \label{fig:mockup_s05}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s06_crate.png}
-    \caption{High-fidelity mockup: Personal Crate (S-06)}
+    \caption{High-fidelity mockup: Personal Crate with crate folders, inline private notes, and Back to Discovery navigation (S-06)}
     \label{fig:mockup_s06}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s07_report_modal.png}
+    \caption{High-fidelity mockup: Report Issue Modal distinguishing tagging/bound errors from spam (S-07)}
+    \label{fig:mockup_s07}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,keepaspectratio]{images/mockups/mockup_s08_moderation.png}
+    \caption{High-fidelity mockup: Moderator Report Queue with embedded passage auditioning and fix/remove/dismiss controls (S-08)}
+    \label{fig:mockup_s08}
 \end{figure}
 
 \subsection{User Flow Diagrams}

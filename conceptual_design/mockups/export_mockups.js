@@ -35,7 +35,7 @@ const FLAG_ANATOMY = argv.includes('--anatomy');
 const FLAG_ALL = argv.includes('--all');
 const positional = argv.filter((a) => !a.startsWith('--'));
 
-const suitePath = path.resolve(positional[0] || path.join(__dirname, 'sample_browser_high_fidelity_mockup_suite.html'));
+const suitePath = path.resolve(positional[0] || path.join(__dirname, 'sample_browser_high_fidelity_mockup_suite4.html'));
 const outDir = path.resolve(positional[1] || path.join(__dirname, 'export'));
 
 const doClean = !FLAG_ANATOMY || FLAG_ALL; // clean по умолчанию; --anatomy заменяет, --all добавляет
@@ -108,6 +108,15 @@ const ANATOMY_OVERRIDES = {
   s6: {
     tier1: [{ sel: 'section', label: 'Crate list area' }],
     tier2: [{ sel: 'input', label: 'Search field' }],
+  },
+  s7: {
+    tier1: [{ sel: '[class*="max-w-[492px]"]', label: 'Report modal' }],
+    tier1off: ['aside', 'main', 'footer', 'header'],
+    tier2: [{ sel: 'section', off: true }],
+  },
+  s8: {
+    tier1: [{ sel: 'section', label: 'Review workspace' }],
+    tier2: [{ sel: '[class*="aspect-"]', label: 'Audition player' }],
   },
 };
 
