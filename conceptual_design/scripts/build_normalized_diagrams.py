@@ -367,8 +367,6 @@ class SvgCanvas:
         # Background + header bar (clipped cleanly with >= 28 px side margins)
         header_h = 60
         total_h = self.h
-        bw = est_text_w(self.badge, 12.0, True) + 24
-        bx = self.w - bw - 28
         bg = [
             f'<clipPath id="cardClip"><rect width="{self.w}" height="{total_h}" rx="12"/></clipPath>',
             f'<g clip-path="url(#cardClip)">',
@@ -377,8 +375,6 @@ class SvgCanvas:
             f'<line x1="0" y1="{header_h}" x2="{self.w}" y2="{header_h}" stroke="#E2E8F0" stroke-width="1.5"/>',
             f'</g>',
             f'<text x="28" y="38" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="#0F172A">{esc(self.title)}</text>',
-            f'<rect x="{bx:.1f}" y="16" width="{bw:.1f}" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>',
-            f'<text x="{bx + bw/2:.1f}" y="34.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="#1D4ED8">{esc(self.badge)}</text>',
         ]
 
         parts = [
@@ -466,7 +462,7 @@ def build_legend() -> SvgCanvas:
 # 1. UML ACTIVITY-1: Passage Discovery and Filtering
 # =========================================================================
 def build_uml_activity_1() -> SvgCanvas:
-    c = SvgCanvas(900, 930, "UML Activity-1: Passage Discovery and Filtering", "M1 · System Only")
+    c = SvgCanvas(900, 930, "UML Activity: Passage Discovery and Filtering", "M1 · System Only")
     init = c.uml_init(450, 100)
     a1 = c.box(450, 178, ["Parse and normalize query, tags, and sort options"], "uml_sys", min_w=350, bold=True)
     a2 = c.box(450, 272, ["Query database for passages matching query and tags"], "uml_sys", min_w=365, bold=True)
@@ -497,7 +493,7 @@ def build_uml_activity_1() -> SvgCanvas:
 # 2. UML ACTIVITY-2: Sub-Track Playback and Auto-Looping
 # =========================================================================
 def build_uml_activity_2() -> SvgCanvas:
-    c = SvgCanvas(980, 1040, "UML Activity-2: Sub-Track Playback and Auto-Looping", "M2 · System Only")
+    c = SvgCanvas(980, 1040, "UML Activity: Sub-Track Playback and Auto-Looping", "M2 · System Only")
     init = c.uml_init(450, 100)
     a1 = c.box(450, 178, ["Fetch passage metadata", "(video ID, start and end time)"], "uml_sys", min_w=280, bold=True)
     a2 = c.box(450, 272, ["Initialize YouTube IFrame Player"], "uml_sys", min_w=280, bold=True)
@@ -545,7 +541,7 @@ def build_uml_activity_2() -> SvgCanvas:
 # 3. UML ACTIVITY-3: Save and Publish Passage
 # =========================================================================
 def build_uml_activity_3() -> SvgCanvas:
-    c = SvgCanvas(1240, 1290, "UML Activity-3: Save and Publish Passage", "M3 · System Only")
+    c = SvgCanvas(1240, 1290, "UML Activity: Save and Publish Passage", "M3 · System Only")
     init = c.uml_init(480, 95)
     a1 = c.box(480, 170, ["Receive passage submission"], "uml_sys", min_w=250, bold=True)
     d1 = c.diamond(480, 275, ["Authenticated?"], "uml_dec", min_w=175, min_h=88)
@@ -590,7 +586,7 @@ def build_uml_activity_3() -> SvgCanvas:
 # 4. UML ACTIVITY-4: Issue Moderation (Secondary Process SP1)
 # =========================================================================
 def build_uml_activity_4() -> SvgCanvas:
-    c = SvgCanvas(1040, 925, "UML Activity-4: Issue Moderation", "SP1 · System Only")
+    c = SvgCanvas(1040, 925, "UML Activity: Issue Moderation", "SP1 · System Only")
     init = c.uml_init(520, 95)
     a1 = c.box(520, 175, ["Load queued report and", "passage details"], "uml_sys", min_w=260, bold=True)
     a2 = c.box(520, 270, ["Receive moderator decision"], "uml_sys", min_w=260, bold=True)
@@ -894,7 +890,7 @@ def build_uml_sequence_1() -> SvgCanvas:
         {"kind": "block_end"},
         {"kind": "deactivate", "participants": ["api", "ui"]},
     ]
-    return build_sequence_diagram(1140, "UML Sequence-1: Passage Search and Filtering", "UML 2.5 · Sequence", parts, events)
+    return build_sequence_diagram(1140, "UML Sequence: Passage Search and Filtering", "UML 2.5 · Sequence", parts, events)
 
 
 def build_uml_sequence_2() -> SvgCanvas:
@@ -927,7 +923,7 @@ def build_uml_sequence_2() -> SvgCanvas:
         {"kind": "deactivate", "participants": ["yt", "ui"]},
         {"kind": "note", "p1": "ui", "p2": "yt", "text": "Client-side YouTube IFrame playback only · cue drift <= 1.5–2.0 s · loop ~100–300 ms"},
     ]
-    return build_sequence_diagram(1250, "UML Sequence-2: Cue Seeking and Auto-Loop", "UML 2.5 · Sequence", parts, events)
+    return build_sequence_diagram(1250, "UML Sequence: Cue Seeking and Auto-Loop", "UML 2.5 · Sequence", parts, events)
 
 
 def build_uml_sequence_3() -> SvgCanvas:
@@ -950,7 +946,7 @@ def build_uml_sequence_3() -> SvgCanvas:
         {"kind": "msg", "from": "api", "to": "ui", "text": "201 Created", "dashed": True, "deactivate": ["api"]},
         {"kind": "msg", "from": "ui", "to": "user", "text": "show confirmation", "dashed": True, "deactivate": ["ui"]},
     ]
-    return build_sequence_diagram(1160, "UML Sequence-3: Save and Publish Passage", "UML 2.5 · Sequence", parts, events)
+    return build_sequence_diagram(1160, "UML Sequence: Save and Publish Passage", "UML 2.5 · Sequence", parts, events)
 
 
 # =========================================================================
@@ -993,7 +989,7 @@ def _wf_txt(c: SvgCanvas, x: float, y: float, text: str, size: float = 8.0, colo
 
 
 def build_ufd_0() -> SvgCanvas:
-    c = SvgCanvas(1425, 748, "UFD-0: End-to-End Product Wireflow — Sample Browser", "UFD-0 · Wireflow")
+    c = SvgCanvas(1425, 748, "UFD: End-to-End Product Wireflow — Sample Browser", "UFD-0 · Wireflow")
 
     start = c.box(108, 250, ["Visitor enters", "Sample Browser"], "start", min_w=126, min_h=48, pill=True, bold=True)
 
@@ -1221,7 +1217,7 @@ def build_ufd_0() -> SvgCanvas:
 # 10. UFD-1: Discovery and Search Flow
 # =========================================================================
 def build_ufd_1() -> SvgCanvas:
-    c = SvgCanvas(1960, 640, "UFD-1: Discovery and Search Flow (S1 -> S2)", "UFD-1 · Discovery")
+    c = SvgCanvas(1960, 640, "UFD: Discovery and Search Flow (S1 -> S2)", "UFD-1 · Discovery")
     start = c.box(140, 290, ["Start: Enter Sample", "Browser (S1)"], "start", min_w=185, min_h=54, pill=True, bold=True)
     s1 = c.box(445, 290, ["Screen · Landing (S1)", "Search input, Select Tags, Shuffle, recent"], "screen", min_w=235, left_stripe="#1D4ED8", bold_first=True)
     flt = c.box(740, 290, ["Select tags in folders", "or enter search query"], "action", min_w=195, bold=True)
@@ -1269,7 +1265,7 @@ def build_ufd_1() -> SvgCanvas:
 # 11. UFD-2: Track Audition and Auto-Loop Flow
 # =========================================================================
 def build_ufd_2() -> SvgCanvas:
-    c = SvgCanvas(2005, 640, "UFD-2: Track Audition and Auto-Loop Flow (S3 · Track View)", "UFD-2 · Audition")
+    c = SvgCanvas(2005, 640, "UFD: Track Audition and Auto-Loop Flow (S3 · Track View)", "UFD-2 · Audition")
     start = c.box(155, 250, ["Start: Select passage in", "Discovery (S2) or Landing (S1)"], "start", min_w=195, min_h=54, pill=True, bold=True)
     s3 = c.box(439, 250, ["Screen · Track View (S3)", "Player and segment bounds bar"], "screen", min_w=205, left_stripe="#1D4ED8", bold_first=True)
     d_play = c.diamond(659, 250, ["Video", "plays?"], "dec", min_w=135, min_h=86)
@@ -1318,7 +1314,7 @@ def build_ufd_2() -> SvgCanvas:
 # 12. UFD-3: Passage Tagging, Crate Save and Publishing Flow
 # =========================================================================
 def build_ufd_3() -> SvgCanvas:
-    c = SvgCanvas(2015, 590, "UFD-3: Passage Tagging, Crate Save and Publishing Flow (S4 -> S6)", "UFD-3 · Save and Publish")
+    c = SvgCanvas(2015, 590, "UFD: Passage Tagging, Crate Save and Publishing Flow (S4 -> S6)", "UFD-3 · Save and Publish")
     start = c.box(165, 240, ["Start: Click \"Save / Tag passage\"", "in Track View (S3)"], "start", min_w=210, min_h=54, pill=True, bold=True)
     s4 = c.box(445, 240, ["Screen · Tagging Modal (S4)", "Bounds, tags, private note"], "screen_modal", min_w=205, left_stripe="#7C3AED", bold_first=True)
     edit = c.box(720, 240, ["Adjust bounds (4–30 s),", "select tags, optional note"], "action", min_w=195, bold=True)
@@ -1358,7 +1354,7 @@ def build_ufd_3() -> SvgCanvas:
 # 13. UFD-4: Sign-In, Sign-Up, and Draft Preservation Flow
 # =========================================================================
 def build_ufd_4() -> SvgCanvas:
-    c = SvgCanvas(1660, 595, "UFD-4: Sign-In, Sign-Up, and Draft Preservation Flow (S5 -> S6 / S3)", "UFD-4 · Auth")
+    c = SvgCanvas(1660, 595, "UFD: Sign-In, Sign-Up, and Draft Preservation Flow (S5 -> S6 / S3)", "UFD-4 · Auth")
     start = c.box(165, 285, ["Start: Guest clicks Save (S4),", "My Crate (S1–S3), or Report (S7)"], "start", min_w=220, min_h=54, pill=True, bold=True)
     auth = c.box(450, 285, ["Screen · Auth Modal (S5)", "Sign Up / Sign In, draft kept"], "screen_auth", min_w=210, left_stripe="#D97706", bold_first=True)
     d_choice = c.diamond(680, 285, ["Choice in", "Auth Modal?"], "dec", min_w=155, min_h=92)
@@ -1397,7 +1393,7 @@ def build_ufd_4() -> SvgCanvas:
 # 14. UFD-5: Issue Reporting Flow
 # =========================================================================
 def build_ufd_5() -> SvgCanvas:
-    c = SvgCanvas(2050, 590, "UFD-5: Issue Reporting Flow (S3 -> S7 · User Perspective)", "UFD-5 · Report Issue")
+    c = SvgCanvas(2050, 590, "UFD: Issue Reporting Flow (S3 -> S7 · User Perspective)", "UFD-5 · Report Issue")
     start = c.box(142, 245, ["Start: Click \"Report Issue\"", "in Track View (S3)"], "start", min_w=190, min_h=54, pill=True, bold=True)
     s7 = c.box(473, 245, ["Screen · Report Modal (S7)", "Tagging error, Spam / broken source, optional note"], "screen_empty", min_w=275, left_stripe="#334155", bold_first=True)
     d_type = c.diamond(791, 245, ["Report choice", "in S7?"], "dec", min_w=155, min_h=92)
@@ -1436,7 +1432,7 @@ def build_ufd_5() -> SvgCanvas:
 # 15. UFD-6: Issue Moderation Flow
 # =========================================================================
 def build_ufd_6() -> SvgCanvas:
-    c = SvgCanvas(1835, 585, "UFD-6: Issue Moderation Flow (S8 · Moderator Perspective)", "UFD-6 · Moderation")
+    c = SvgCanvas(1835, 585, "UFD: Issue Moderation Flow (S8 · Moderator Perspective)", "UFD-6 · Moderation")
     start = c.box(115, 260, ["Start: Select report", "in Queue (S8)"], "start", min_w=160, min_h=54, pill=True, bold=True)
     s8 = c.box(375, 260, ["Screen · Report Review (S8)", "Player, reported type, note"], "screen_mod", min_w=205, left_stripe="#1E293B", bold_first=True)
     aud = c.box(635, 260, ["Audition passage and", "inspect reported tags"], "action", min_w=185, bold=True)
@@ -1473,7 +1469,7 @@ def build_ufd_6() -> SvgCanvas:
 # 16. UFD-7: Personal Crate Management Flow
 # =========================================================================
 def build_ufd_7() -> SvgCanvas:
-    c = SvgCanvas(1990, 620, "UFD-7: Personal Crate Management Flow (S6 · User Perspective)", "UFD-7 · Crate Management")
+    c = SvgCanvas(1990, 620, "UFD: Personal Crate Management Flow (S6 · User Perspective)", "UFD-7 · Crate Management")
     start = c.box(115, 270, ["Start: Open", "My Crate (S6)"], "start", min_w=155, min_h=54, pill=True, bold=True)
     s6 = c.box(385, 270, ["Screen · My Crate (S6)", "Passages, crates, private notes"], "screen", min_w=215, left_stripe="#1D4ED8", bold_first=True)
     d_empty = c.diamond(645, 270, ["Saved items", "exist?"], "dec", min_w=145, min_h=90)

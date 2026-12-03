@@ -23,8 +23,6 @@
 <line x1="0" y1="60" x2="1280" y2="60" stroke="#E2E8F0" stroke-width="1.5"/>
 </g>
 <text x="28" y="38" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">UML Use Case Diagram — Sample Browser</text>
-<rect x="1111.0" y="16" width="141.0" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
-<text x="1181.5" y="34.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">UML 2.5 · Use Case</text>
 <rect x="275" y="84" width="720" height="908" rx="14" fill="#F8FAFC" stroke="#334155" stroke-width="2.2"/>
 <rect x="275" y="84" width="720" height="40" rx="14" fill="#E2E8F0"/>
 <rect x="275" y="110" width="720" height="14" fill="#E2E8F0"/>
