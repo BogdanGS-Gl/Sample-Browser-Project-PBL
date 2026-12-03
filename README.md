@@ -42,8 +42,8 @@ Contemporary platforms (Spotify, YouTube) index audio strictly by **whole-track 
 | Deliverable | Format | Path / Link | Description |
 | :--- | :--- | :--- | :--- |
 | **Academic Project Report** | LaTeX / PDF | [`main.tex`](conceptual_design/report/main.tex), [`full.tex`](conceptual_design/report/full.tex), [`FAF.PCAS25.1_Team16_Report.pdf`](conceptual_design/FAF.PCAS25.1_Team16_Report.pdf) | Midterm 1 & Midterm 2 engineering report with mixed-methods validation ($N_1 = 6$ interviews, $N = 11$ survey), $H_1$–$H_6$ pivots, and SRS (`FR-01`–`FR-09`). |
-| **UFD & UML Diagram Set** | HTML / SVG / PNG | [`sample_browser_diagrams.html`](conceptual_design/report/images/diagrams/sample_browser_diagrams.html), [`images/diagrams/`](conceptual_design/report/images/diagrams/) | Standalone HTML suite + 16 normalized SVG/PNG diagrams (8 UML + 8 UFD + legend) built from `normalized_diagrams.mmd`. |
-| **Hi-Fi Mockups** | HTML suite / JS / PNG | [`sample_browser_mockup_suite.html`](conceptual_design/mockups/sample_browser_mockup_suite.html), [`export_mockups.py`](conceptual_design/scripts/export_mockups.py), [`serve_mockups.sh`](scripts/serve_mockups.sh), [`report/images/mockups/`](conceptual_design/report/images/mockups/) | 9-screen dark-mode Warm Studio prototype (`S1–S8`) with real YouTube thumbnails, live YouTube IFrame auto-loop mode, and 2x PNG export. |
+| **UFD & UML Diagram Set** | HTML / SVG / PNG | [`sample_browser_diagrams.html`](conceptual_design/report/images/diagrams/sample_browser_diagrams.html), [`images/diagrams/`](conceptual_design/report/images/diagrams/) | Standalone HTML suite + 17 normalized SVG/PNG diagrams (8 UML, 8 UFD, and UFD notation legend) built from `normalized_diagrams.mmd`. |
+| **Hi-Fi Mockups** | HTML suite / JS / PNG | [`sample_browser_mockup_suite.html`](conceptual_design/mockups/sample_browser_mockup_suite.html), [`export_mockups.py`](conceptual_design/scripts/export_mockups.py), [`serve_mockups.sh`](scripts/serve_mockups.sh), [`report/images/mockups/`](conceptual_design/report/images/mockups/) | Interactive 9-view web-catalog UI suite (`S1–S8`, including mobile `S3m`) in a clean neutral light aesthetic, with real YouTube thumbnails, Live YT IFrame auto-loop mode, and 2x PNG export. |
 | **Interactive HTML Pitch Deck** | HTML | [`conceptual_design/presentation/html/index.html`](conceptual_design/presentation/html/index.html) | Responsive 16:9 minimalist visual pitch deck ([`variant_3_clean_pitch.html`](conceptual_design/presentation/html/variant_3_clean_pitch.html)) for Midterm 2 defense. |
 | **Interview Transcripts & Viewer** | JSON / Python | [`conceptual_design/data/interviews/transcripts/`](conceptual_design/data/interviews/transcripts/) | WhisperX dialogue transcripts ($P_{01}$–$P_{06}$, `original/` & `en/`) and interactive CLI reader (`viewer.py`). |
 | **Empirical Hypotheses Synthesis** | Markdown / PDF | [`Sample_Browser_hypotheses_and_results.md`](conceptual_design/interview_files/Sample_Browser_hypotheses_and_results.md), [`Sample_Browser_hypotheses_and_results.pdf`](conceptual_design/interview_files/Sample_Browser_hypotheses_and_results.pdf) | Consolidated evaluation of $H_1$–$H_6$ across $N = 11$ usable survey responses and $N_1 = 6$ interviews. |
@@ -122,8 +122,10 @@ sample-browser/
     │           └── viewer.py            # Interactive CLI viewer for WhisperX transcripts
     │
     ├── mockups/                         # Interactive HTML mockup suite & assets
+    │   ├── assets/
+    │   │   └── logo.svg                 # Lucide disc-3 brand mark
     │   ├── export_mockups.js            # Node Playwright/Puppeteer exporter (with --anatomy mode)
-    │   ├── sample_browser_mockup_suite.html # 9-screen Warm Studio prototype (S1–S8) + YouTube IFrame
+    │   ├── sample_browser_mockup_suite.html # 9-view neutral web-catalog UI suite (S1–S8, S3m) + YouTube IFrame
     │   └── thumbs/                      # Local 16:9 YouTube thumbnails for offline/PDF rendering
     │
     ├── meetings/                        # Official team minutes & decisions
@@ -145,7 +147,7 @@ sample-browser/
     │   ├── appendix_b.tex               # Appendix B: User Flow Diagrams
     │   └── images/                      # Vector diagrams & UI mockups
     │       ├── diagrams/                # Normalized diagrams (normalized_diagrams.mmd, HTML, 00_legend, ufd/, uml/)
-    │       ├── mockups/                 # 9 high-resolution UI captures (S1–S8)
+    │       ├── mockups/                 # 9 high-resolution UI captures (S1–S8, S3m)
     │       ├── problem_bottlenecks.png  # M1 domain bottleneck diagram (.png/.svg)
     │       ├── architecture_overview.png # Client-side YouTube IFrame pointer architecture (.png/.svg)
     │       ├── before_after_workflow.png # Before/After producer digging comparison (.png/.svg)
