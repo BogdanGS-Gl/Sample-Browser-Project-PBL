@@ -148,7 +148,7 @@ The primary objective of \textbf{Sample Browser} is to eliminate the persistent 
 \chapter*{Introduction}
 \addcontentsline{toc}{chapter}{Introduction}
 
-Streaming catalogs currently host over 250 million recordings, with 100,000 new tracks uploaded every single day~\cite{ref:ifpi2026}. While casual listeners enjoy endless background music, independent music producers hunting for samples face an exhausting search process. Audio sampling underpins roughly 17\% of Billboard Hot 100 hits~\cite{ref:tracklib2022}. Yet commercial streaming platforms treat every song as an undifferentiated, continuous audio file. Producers rarely sample entire songs. Instead, they search for localized 4-bar drum breaks, clean keyboard progressions, or solo intros without vocals. 
+Streaming catalogs currently host over 253 million recordings, with roughly 106,000 new tracks uploaded every single day~\cite{ref:mbw_luminate}. While casual listeners enjoy endless background music, independent music producers hunting for samples face an exhausting search process. Audio sampling underpins roughly 17\% of Billboard Hot 100 hits~\cite{ref:tracklib2022}. Yet commercial streaming platforms treat every song as an undifferentiated, continuous audio file. Producers rarely sample entire songs. Instead, they search for localized 4-bar drum breaks, clean keyboard progressions, or solo intros without vocals. 
 
 The project, \textbf{Sample Browser} (originating under the conceptual title "Better Spotify"), tackles this bottleneck directly. More than half of active music makers work regular jobs outside the music industry~\cite{ref:ukcensus2023}. They produce music during limited spare hours alongside their day jobs. Spending entire evenings dragging playheads across long recordings quickly drains creative energy. \textbf{Sample Browser} resolves this issue by indexing, tagging, and recommending music at the passage level (4 to 30 seconds), jumping creators straight to the cue points they need.
 
@@ -209,28 +209,28 @@ This repetitive audition-and-scrub cycle induces scrubbing fatigue and destroys 
 \end{itemize}
 
 \subsubsection*{Domain Relevance and Scale}
-Sampling is not a fringe artistic practice; it is foundational to modern music production. Statistical industry analyses indicate that approximately 17\% of Billboard Hot 100 charting singles incorporate sampled material~\cite{ref:tracklib2022}. At the same time, Luminate and IFPI report that global audio streaming catalogs expanded past 253 million tracks, with over 106,000 new recordings uploaded daily~\cite{ref:ifpi2026, ref:mbw_luminate}. Without sub-track indexing, this rapid expansion makes locating distinctive passages increasingly difficult, burying valuable musical recordings behind rigid metadata walls.
+Sampling is not a fringe artistic practice; it is foundational to modern music production. Statistical industry analyses indicate that approximately 17\% of Billboard Hot 100 charting singles incorporate sampled material~\cite{ref:tracklib2022}. At the same time, Luminate catalog tracking reports that global audio streaming catalogs expanded past 253 million tracks, with roughly 106,000 new recordings uploaded daily~\cite{ref:mbw_luminate}. Without sub-track indexing, this rapid expansion makes locating distinctive passages increasingly difficult, burying valuable musical recordings behind rigid metadata walls.
 
 \subsection*{Domain Analysis}
 
 \subsubsection*{Platform Recommendation Paradigms and Algorithmic Concentration}
-Modern streaming platforms categorize music at wildly differing levels of granularity, primarily optimized for passive consumption rather than creative exploration. Spotify---commanding 31.4\% of global streaming subscriptions~\cite{ref:midia2026}---relies on black-box recommendation algorithms trained on long-term user telemetry (skips, listening duration, playlist adds)~\cite{ref:andersen2016}, drawing on collaborative filtering frameworks popularized by platforms such as Last.fm~\cite{ref:lastfm_data}. To address discovery complaints, Spotify introduced conversational AI tools, including its AI DJ (launched in beta in 2023 and updated with voice requests in 2025)~\cite{ref:digitalmusicnews2025_dj} and AI Playlist (prompt-to-playlist generation in 2024)~\cite{ref:techradar2025b_playlist}. However, independent evaluations highlight clear limitations: user audits identify recurrent song loops and genre homogenization~\cite{ref:techradar2025a_dj}. Recommenders trained on historical consumption inherently narrow catalog exposure: simulation studies prove algorithmic confounding increases homogeneity while decreasing user utility~\cite{ref:chaney2018, ref:anderson2022}, with empirical consumer studies showing that algorithmic nudging restricts diversity~\cite{ref:pnas2023}, and streaming audits confirming that automated recommendations heavily concentrate within a small fraction of catalog tracks~\cite{ref:baumann2024, ref:baracskay2022}.
+Modern streaming platforms categorize music at wildly differing levels of granularity, primarily optimized for passive consumption rather than creative exploration. Spotify---commanding 31.4\% of global streaming subscriptions~\cite{ref:midia2026}---relies on black-box recommendation algorithms trained on long-term user telemetry (skips, listening duration, playlist adds)~\cite{ref:andersen2016}, drawing on collaborative filtering frameworks popularized by platforms such as Last.fm~\cite{ref:lastfm_data}. To address discovery complaints, Spotify introduced conversational AI tools, including its AI DJ (launched in beta in 2023 and updated with voice requests in 2025)~\cite{ref:digitalmusicnews2025_dj} and AI Playlist (prompt-to-playlist generation in 2024)~\cite{ref:techradar2025b_playlist}. However, independent evaluations highlight clear limitations: user audits identify recurrent song loops and genre homogenization~\cite{ref:techradar2025a_dj}. Recommenders trained on historical consumption inherently narrow catalog exposure: simulation studies show algorithmic confounding increases homogeneity while reducing user utility~\cite{ref:chaney2018}, empirical Spotify telemetry studies examine how algorithmic recommendations constrain consumption diversity and exploration dynamics~\cite{ref:anderson2020, ref:mok2022}, cross-platform recommender audits show commercial services such as Spotify yield lower recommendation diversity than listener seed playlists~\cite{ref:baracskay2022}, and catalog analyses confirm that streaming consumption concentrates heavily within a tiny fraction of uploaded tracks~\cite{ref:mbw_luminate}.
 
 Recent features such as Spotify's SongDNA (powered by WhoSampled) surface documented historical sample relationships and interpolations~\cite{ref:spotify_songdna_launch, ref:spotify_songdna_whosampled, ref:spotify_support_songdna}. However, SongDNA is strictly retrospective: it exposes known connections between existing hits rather than facilitating open, acoustic-similarity search across unlinked catalog recordings.
 
-In contrast to Spotify's behavioral learning, alternative streaming platforms emphasize immediate user controls. Deezer offers explicit mood-based session filtering through Flow Moods (e.g., Chill, Focus, Melancholy)~\cite{ref:deezer2021_flow}. Yandex Music's "My Wave" enables listeners to restrict playback to instrumental tracks ("without words") or steer recommendations toward unfamiliar artists via an explicit "Unfamiliar" mode~\cite{ref:habr2023_yandex}, while VK Music allows compound multi-parameter filtering~\cite{ref:habr2025_vkmusic}. While these immediate controls mitigate common listener frictions, they remain restricted to whole-track playback and offer no visibility into localized sub-track musical events.
+In contrast to Spotify's behavioral learning, alternative streaming platforms emphasize immediate user controls. Deezer offers explicit mood-based session filtering through Flow Moods (e.g., Chill, Focus, Melancholy)~\cite{ref:deezer2021_flow}. Yandex Music's "My Wave" enables listeners to restrict playback to instrumental tracks ("without words")~\cite{ref:rozetked2023_yandex} or steer recommendations toward unfamiliar artists via an explicit "Unfamiliar" mode~\cite{ref:habr2024_yandex}, while VK Music ("VK Mix") supports compound multi-parameter settings including mood, new releases, and "without words" filters~\cite{ref:habr2025_vkmusic}. While these immediate controls mitigate common listener frictions, they remain restricted to whole-track playback and offer no visibility into localized sub-track musical events.
 
 \subsubsection*{Divergent Information-Seeking Objectives: Casual Listeners vs. Music Producers}
 Information-seeking behavior in musical domains differs fundamentally based on user goals. In Information Science literature, Laplante and Downie~\cite{ref:laplante2006} categorize listener behavior into utilitarian needs (searching for a known track or artist) and hedonic discovery (exploring moods, serendipity, and emotional resonance), supported by diary studies on everyday novel song encounters~\cite{ref:cunningham2007, ref:garcia2018}. Mainstream listeners accept whole-track recommendations because their objective is continuous audio accompaniment.
 
-By comparison, music producers exhibit specialized, analytical retrieval workflows. As demonstrated by Demetriou et al.~\cite{ref:demetriou2018}, producers search for sound as raw structural material rather than finished compositions. They seek specific acoustic isolates: a 4-bar drum break, an unlayered electric piano progression, or an isolated vocal timbre suitable for rhythmic manipulation. Furthermore, physical crate-digging historically carried profound social capital within hip-hop and electronic music cultures~\cite{ref:schloss2014, ref:vice2014}. Producers prize obscurity---discovering recordings that few others have heard or repurposed. In online ecosystems, producers even co-opt search behavior through conventions such as "[Artist] Type Beats", functioning as informal search engine optimization to locate specific production aesthetics~\cite{ref:musicradar2023_typebeat}.
+By comparison, music producers exhibit specialized, analytical retrieval workflows. As observed in field interviews with electronic music producers by Andersen and Knees~\cite{ref:andersen2016}, creators search for sound as raw structural material rather than finished compositions. They seek specific acoustic isolates: a 4-bar drum break, an unlayered electric piano progression, or an isolated vocal timbre suitable for rhythmic manipulation. Furthermore, physical crate-digging historically carried profound social capital within hip-hop and electronic music cultures~\cite{ref:schloss2014, ref:vice2014}. Producers prize obscurity---discovering recordings that few others have heard or repurposed. In online ecosystems, producers even co-opt search behavior through conventions such as "[Artist] Type Beats", functioning as informal search engine optimization to locate specific production aesthetics~\cite{ref:musicradar2023_typebeat}.
 
 \subsubsection*{Catalog Saturation, The Generative AI Music Surge, and Audio LLM Limits}
 The challenge of locating obscure, high-quality sample material is compounded by the unprecedented saturation of digital catalogs. In July 2026, streaming platform Deezer reported that AI-generated tracks accounted for over 50\% of its daily uploads, representing approximately 90,000 synthetic tracks uploaded each day~\cite{ref:techcrunch2026_deezer}. This synthetic flood drowns out authentic archival recordings, making manual digging through new releases increasingly frustrating.
 
 At the same time, music creators exhibit notable resistance toward fully autonomous generative music. In Tracklib's 2024 Producer Survey ($N = 1,107$), 75\% of producers reported that they do not use generative AI, with 82.2\% citing artistic reasons as their primary objection~\cite{ref:mbw2024a_ai}. This resistance intensified in Tracklib's 2025 survey of 1,734 music creators: an overwhelming 82\% opposed generating complete songs from text prompts, while enthusiastically supporting assistive, non-generative tools such as stem separation and intelligent search~\cite{ref:musictech2025_tracklib}. As producers expressed in field interviews with Andersen and Knees~\cite{ref:andersen2016}, creators welcome algorithmic assistance only when they retain ultimate authorship: "I would like the machine to sit in the chair, as long as I get to decide when it gets out."
 
-Furthermore, modern Multimodal Audio-Language Models (audio-LLMs) struggle to evaluate raw musical sound accurately. In a comprehensive 2025 benchmark evaluating 10,000 audio clips across speech, environmental sound, and music, the leading foundation models achieved only 60\% question-answering accuracy~\cite{ref:sakshi2025}. Similarly, the MuChoMusic evaluation framework presented at ISMIR 2024 revealed that audio-language models over-rely on linguistic cues within the text prompt rather than truly extracting acoustic features from the audio signal~\cite{ref:muchomusic2024}. Because text queries struggle to capture nuanced sonic textures~\cite{ref:zhang2019, ref:krekovic2019}, fully automated, text-prompted discovery remains unreliable. This underscores the necessity of human-in-the-loop, structured acoustic tagging.
+Furthermore, modern Multimodal Audio-Language Models (audio-LLMs) struggle to evaluate raw musical sound accurately. In the 2024 MMAU benchmark evaluating 10,000 audio clips across speech, environmental sounds, and music, even leading foundation models such as Gemini Pro v1.5 and Qwen2-Audio achieved only 52.97\% and 52.50\% question-answering accuracy, respectively~\cite{ref:sakshi2024}. Similarly, the MuChoMusic evaluation framework presented at ISMIR 2024 revealed that audio-language models over-rely on linguistic cues within the text prompt rather than truly extracting acoustic features from the audio signal~\cite{ref:muchomusic2024}. Because text queries struggle to capture nuanced sonic textures~\cite{ref:zhang2019, ref:krekovic2019}, fully automated, text-prompted discovery remains unreliable. This underscores the necessity of human-in-the-loop, structured acoustic tagging.
 
 \subsubsection*{Current Producer Workflows and The Granularity Divide}
 Producers currently navigate this fragmented landscape using disconnected tools that expose a fundamental structural divide:
@@ -264,7 +264,7 @@ In accordance with PBL principles, documenting false starts, methodological misc
 
 During iterative critique and mentor evaluation, this initial vision was critically dismantled due to three systemic methodological flaws:
 \begin{enumerate}
-    \item \textbf{Misinterpreting Vocal User Complaints:} Negative app store reviews over-represented a vocal minority. In reality, over 80\% of consumers are passive, lean-back listeners who easily bypass unappealing tracks by hitting "Next" with negligible cognitive effort.
+    \item \textbf{Misinterpreting Vocal User Complaints:} Negative app store reviews over-represented a vocal minority. In reality, casual, lean-back listeners typically bypass unappealing tracks simply by skipping with negligible cognitive effort rather than leaving detailed feedback.
     \item \textbf{Overlooking Platform Governance and API Lockdowns:} The concept assumed external control over proprietary streaming queues. Spotify's updated 2024--2026 Developer Policy explicitly deprecated audio analysis endpoints and enforced strict playback boundaries, making a custom consumer playback shell legally and technically non-viable~\cite{ref:spotifydev2024, ref:spotifydev2026, ref:spotify_policy2025}.
     \item \textbf{Targeting Casual Inconvenience over Mission-Critical Friction:} True product viability requires high stakes. While casual listeners face negligible switching friction, music producers operate under severe time constraints, where manual searching actively damages creative output.
 \end{enumerate}
@@ -281,6 +281,7 @@ Recognizing these systemic barriers, the team executed an intentional pivot to \
 % SECTION 2: SOLUTION PROPOSAL
 % =========================================================================
 \section{Solution Proposal}
+\label{sec:solution_proposal}
 
 To solve the identified problem, \textbf{Sample Browser} is proposed as a web-based sub-track discovery and sample-bookmarking platform that shifts the atomic unit of music search from the entire composition to the \textbf{sub-track musical passage}.
 
@@ -289,7 +290,7 @@ To solve the identified problem, \textbf{Sample Browser} is proposed as a web-ba
 Sample Browser functions as a zero-media-hosting, pointer-based discovery workspace built directly on top of public streaming video via the official \textbf{YouTube IFrame Player API}. To remain 100\% compliant with Section III.E of the YouTube Developer Policies and completely eliminate bandwidth and hosting costs:
 \begin{enumerate}
     \item The platform \textbf{does not download, host, extract, cache, or algorithmically process raw audio streams} on backend servers.
-    \item The PostgreSQL database stores \textbf{only lightweight metadata pointers}: YouTube Video IDs, sub-track segment timestamps (\texttt{start\_time}, \texttt{end\_time}, constrained between 4 and 60 seconds), and structured passage tags submitted and curated by users.
+    \item The PostgreSQL database stores \textbf{only lightweight metadata pointers}: YouTube Video IDs, sub-track segment timestamps (\texttt{start\_time}, \texttt{end\_time}, constrained between 4 and 30 seconds), and structured passage tags submitted and curated by users.
     \item All audio playback and auditioning execute strictly client-side inside the official embedded YouTube player using synchronized timestamp seeking (\texttt{player.seekTo(start\_time, true)}) and automated interval boundary looping.
 \end{enumerate}
 
@@ -437,7 +438,7 @@ To ensure alignment with sustainable product design principles, Sample Browser d
 
 \subsection*{Target Group Segmentation}
 
-Based on demographic and workflow analysis, the target market is subdivided into three primary creator archetypes (Table~\ref{tbl:target_segments}). In the Tracklib creator survey, these three categories account for 93\% of respondents (58\% aspiring career producers, 25\% hobbyists, and 10\% full-time sync composers/sound designers). The remaining $\approx 7\text{--}8\%$ of respondents in the survey represent absolute beginners who do not yet use sample chopping or archival reference workflows, and are therefore excluded from the core target archetypes.
+Based on demographic and workflow analysis, the target market is subdivided into three primary creator archetypes (Table~\ref{tbl:target_segments}). In the Tracklib creator survey, these three categories account for 93\% of respondents (58\% aspiring career producers, 25\% hobbyists, and 10\% full-time professionals---a working tier spanning studio, media, and sync composers). The remaining $\approx 7\text{--}8\%$ of respondents in the survey represent absolute beginners who do not yet use sample chopping or archival reference workflows, and are therefore excluded from the core target archetypes.
 
 \begin{table}[h]
     \centering
@@ -450,7 +451,7 @@ Based on demographic and workflow analysis, the target market is subdivided into
         \hline
         \textbf{Hobbyists \& Beatmakers} & $\approx 25\%$ & Evening/weekend beat-making, community beat battles (lofi/boom-bap). & Frustration with repetitive commercial sample packs on Splice/Looperman. \\
         \hline
-        \textbf{Sync Composers \& Sound Designers} & $\approx 10\%$ & Sourcing distinct vintage textures and acoustic references for media scoring. & Inability to search catalogs by specific timbral or solo instrument cues. \\
+        \textbf{Full-Time Pro Producers \& Sound Designers} & $\approx 10\%$ (Tracklib Pro) & Sourcing distinct vintage textures and acoustic references for studio production and media scoring. & Inability to search catalogs by specific timbral or solo instrument cues. \\
         \hline
     \end{tabularx}
     \label{tbl:target_segments}
@@ -657,7 +658,7 @@ The second project milestone transitions \textbf{Sample Browser} from conceptual
 \subsection{Methodology and Participant Demographics}
 To ground the conceptual design of \textbf{Sample Browser} in empirical evidence, customer validation combines recorded semi-structured interviews (targeting an aggregate cohort of $N \approx 20$ independent creators) with a supplementary quantitative survey. Prior to booking calls, candidates completed a short 13-question screening form ($\approx 3$~minutes) used to select active sample users and dynamically skip irrelevant question blocks (for example, omitting saving questions for non-savers and keyword-search questions for producers who never dig via text search). To prevent confirmation bias, both protocols strictly operationalize \textit{The Mom Test} principles, examining concrete recent digging episodes rather than speculative opinions.
 
-At the current milestone, six recorded qualitative interviews ($N_1 = 6$, conducted between 16 and 23 November 2026 in each participant's preferred language, unpaid, with results promised back to participants) were completed, totaling 216.8 minutes of audio (averaging $\approx 36$~minutes per call, ranging from 16.8 to 61.7 minutes) and roughly 25,289 English-normalized words transcribed via WhisperX and translated where required (English, Romanian, and Russian). Four hobbyist producers provide our primary data on everyday sources and digging habits, while two full-time musicians ($P_{02}$ and $P_{03}$) supply studio-grade context on equipment, library limits, and multi-layer sample selection:
+At the current milestone, six recorded qualitative interviews ($N_1 = 6$, conducted between 16 and 23 November 2026 in each participant's preferred language, unpaid, with results promised back to participants) were completed, totaling 216.7 minutes of audio (averaging $\approx 36$~minutes per call, ranging from 16.8 to 61.7 minutes) and roughly 25,289 English-normalized words transcribed via WhisperX and translated where required (English, Romanian, and Russian). Four hobbyist producers provide our primary data on everyday sources and digging habits, while two full-time musicians ($P_{02}$ and $P_{03}$) supply studio-grade context on equipment, library limits, and multi-layer sample selection:
 \begin{enumerate}
     \item \textbf{Soundphace ($P_{01}$):} Hobbyist Hip-Hop and Boom-Bap beatmaker (16 Nov; 25.0 minutes, 3,099 words). Operates in Ableton Live and Akai MPC hardware; regular user of YouTube digging and Samplette.
     \item \textbf{Boris Iurcu ($P_{02}$):} Full-time cultural centre director, composer, and arranger (17 Nov; 40.3 minutes, 3,880 original / 4,292 translated words). Works across Cubase and FL Studio; focuses on harmonic isolates and orchestral/vintage instruments.
@@ -765,7 +766,7 @@ Metrics recorded will include time-to-first-usable-passage, session abandonment 
 Incorporating the empirical pivots from H1--H6 alongside the pointer-based YouTube IFrame architecture, the functional boundaries of Sample Browser prioritize search-first discovery, layered taxonomy filtering, private-first curation, and licensing transparency:
 \begin{itemize}
     \item \textbf{FR-01 (Two-Tier Layered Tag Filtering):} The system shall prioritize primary preset objective tags (isolation, instrumentation---especially complex melodic instruments and vocals---section role, genre, and era per H1/H2) as the primary search axis, while exposing optional secondary mood/texture descriptor chips strictly as layered refinement filters.
-    \item \textbf{FR-02 (Sub-Track Passage Retrieval):} The system shall return localized 4--30 second segment cards with associated timestamps and preset/contextual tags rather than undifferentiated whole tracks, and support tag-based berrypicking (selecting passage tags in Track View (S3) pivots back to matching passages in Discovery (S2)); spectral and complementary-instrument recommendations are a planned post-MVP enhancement derived from H6. Note on passage length bounds: the ingestion layer accepts passage boundaries between 4 and 60 seconds as a storage cap (Section~1.2), while the discovery feed presents curated passages of 4--30 seconds to match auditioning ergonomics.
+    \item \textbf{FR-02 (Sub-Track Passage Retrieval):} The system shall return localized 4--30 second segment cards with associated timestamps and preset/contextual tags rather than undifferentiated whole tracks, and support tag-based berrypicking (selecting passage tags in Track View (S3) pivots back to matching passages in Discovery (S2)); spectral and complementary-instrument recommendations are a planned post-MVP enhancement derived from H6. Note on passage length bounds: the persistence layer, discovery cards, and M3 save validation uniformly enforce segment boundaries between 4 and 30 seconds (Section~\ref{sec:solution_proposal}).
     \item \textbf{FR-03 (Embedded Cue Synchronization):} The player shall interface with the client-side YouTube IFrame API to position the playhead directly at the designated passage cue point (\texttt{seekTo}) upon card selection.
     \item \textbf{FR-04 (Automated Boundary Looping):} The embedded player shall continuously loop playback between the defined segment start and end timestamps until paused or redirected.
     \item \textbf{FR-05 (Private-First Crates and Optional Public Publishing):} Authenticated users shall be able to bookmark, edit, and delete timestamped passages into private-by-default Personal Cloud Crates (serving as a memory aid for older discoveries per H3) and optionally publish tagged passages to the Public Catalog while keeping personal notes strictly private. Granular post-MVP extensions planned from H5 feedback include temporary privacy locks/embargoes on individual pins, anonymous Tier-1 attribution, and multi-user consensus promotion for custom Tier-2 tags.
@@ -937,14 +938,7 @@ To translate conceptual wireframes into a tangible, production-ready interface, 
 
 \subsection{User Flow Diagrams}
 \label{sec:user_flows}
-User Flow Diagrams (UFD) model the interaction architecture from a strictly user-centric vantage point ("follow the user only"). Unlike UML activity diagrams, which incorporate system pipelines and API processing steps, a UFD node strictly represents an observable screen, an interactive modal overlay, or an explicit user decision. The formal notation adheres to the mentor guideline: flowcharts start with an initial \texttt{START} terminal, transition through rectangular Screen (noun phrases) and Action nodes (verb phrases), branch through decision diamonds constrained to $\le 3$ outgoing branches, and converge into a single \texttt{SUCCESS} goal terminal or a consolidated \texttt{Way Out} exit terminal. Figure~\ref{fig:ufd_legend} defines the visual notation legend governing all user flow diagrams.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{images/diagrams/00_legend.png}
-    \caption{Visual notation and hierarchy legend for UFD and UML diagrams}
-    \label{fig:ufd_legend}
-\end{figure}
+User Flow Diagrams (UFD) model the interaction architecture from a strictly user-centric vantage point ("follow the user only"). Unlike UML activity diagrams, which incorporate system pipelines and API processing steps, a UFD node strictly represents an observable screen, an interactive modal overlay, or an explicit user decision. The formal notation adheres to the mentor guideline: flowcharts start with an initial \texttt{START} terminal, transition through rectangular Screen (noun phrases) and Action nodes (verb phrases), branch through decision diamonds constrained to $\le 3$ outgoing branches, and converge into a single \texttt{SUCCESS} goal terminal or a consolidated \texttt{Way Out} exit terminal.
 
 The overarching system architecture forms a unified flat navigation network centered on seven interconnected user flows: \textbf{UFD-1 Discovery and Search (S1 $\rightarrow$ S2)}, \textbf{UFD-2 Track Audition and Auto-Loop (S3)}, \textbf{UFD-3 Tagging, Crate Save and Publishing (S4 $\rightarrow$ S6)}, \textbf{UFD-4 Auth Modal and Draft Preservation (S5 $\rightarrow$ S6 / S3)}, \textbf{UFD-5 Issue Reporting (S3 $\rightarrow$ S7)}, \textbf{UFD-6 Issue Moderation (S8)}, and \textbf{UFD-7 Personal Crate Management (S6)}. Figure~\ref{fig:ufd_f0_master} illustrates the End-to-End Product Wireflow (UFD-0), delineating low-fidelity wireframe cards and transitions across \texttt{S1}, \texttt{S2}, \texttt{S3}, \texttt{S4}, \texttt{S5}, and \texttt{S6}. UFD-0 captures the primary producer journey (\texttt{S1}--\texttt{S6}), while secondary issue reporting (\texttt{S7} in UFD-5) and moderator review (\texttt{S8} in UFD-6) are factored into dedicated diagrams per the \textit{Break It Down} rule.
 
@@ -1004,15 +998,20 @@ With the analytical foundation, empirical evidence, requirements specification, 
 \begin{thebibliography}{99}
 \singlespace \small
 
-\bibitem{ref:anderson2022}
-  A. Anderson et al.
-  "Algorithmic Effects on Discovery Dynamics on Spotify."
-  In Proceedings of the 16th International AAAI Conference on Web and Social Media (ICWSM 2022), 2022. \url{https://doi.org/10.1609/icwsm.v16i1.19269}
+\bibitem{ref:anderson2020}
+  A. Anderson, L. Maystre, I. Anderson, R. Mehrotra, and M. Lalmas.
+  "Algorithmic Effects on the Diversity of Consumption on Spotify."
+  In Proceedings of The Web Conference 2020 (WWW '20), pp. 2155--2165, 2020. \url{https://doi.org/10.1145/3366423.3380281}
+
+\bibitem{ref:mok2022}
+  L. Mok, S. F. Way, L. Maystre, and A. Anderson.
+  "The Dynamics of Exploration on Spotify."
+  In Proceedings of the 16th International AAAI Conference on Web and Social Media (ICWSM 2022), vol. 16, pp. 663--674, 2022. \url{https://doi.org/10.1609/icwsm.v16i1.19324}
 
 \bibitem{ref:chaney2018}
-  A. J. B. Chaney, B. M. Stewart, and E. Engelhardt.
-  "How algorithmic recommendations shape user behavior: Feedback loops in collaborative filtering."
-  ACM Transactions on Information Systems, 2018. \url{https://doi.org/10.1145/3199677}
+  A. J. B. Chaney, B. M. Stewart, and B. E. Engelhardt.
+  "How algorithmic confounding in recommendation systems increases homogeneity and decreases utility."
+  In Proceedings of the 12th ACM Conference on Recommender Systems (RecSys '18), pp. 224--232, 2018. \url{https://doi.org/10.1145/3240323.3240370}
 
 \bibitem{ref:nash2012}
   C. Nash and A. F. Blackwell.
@@ -1062,27 +1061,17 @@ With the analytical foundation, empirical evidence, requirements specification, 
 \bibitem{ref:krekovic2019}
   G. Krekovi\'c.
   "Insights in habits and attitudes regarding programming sound synthesizers: A quantitative study."
-  In Proceedings of the 16th Sound and Music Computing Conference (SMC 2019), 2019. \url{https://smc2019.uma.es/articles/S4/S4_03_SMC2019_paper.pdf}
+  In Proceedings of the 16th Sound and Music Computing Conference (SMC 2019), M\'alaga, Spain, 2019.
 
 \bibitem{ref:ukcensus2023}
   Help Musicians and Musicians' Union.
   "UK Musicians' Census: Financial Insight Report (N=6,000)."
   London, UK, September 2023. \url{https://static1.squarespace.com/static/6398a2cf26f9de4e45e94dd7/t/64fae3635773f313b194d963/1694163834806/MC23+Report+0923.pdf}
 
-\bibitem{ref:ifpi2026}
-  IFPI.
-  "Global Music Report 2026: State of the Recorded Music Industry."
-  International Federation of the Phonographic Industry, London, UK, 2026. \url{https://www.ifpi.org}
-
-\bibitem{ref:baumann2024}
-  J. Baumann and C. Mendler-D\"{u}nner.
-  "Algorithmic collective action in recommender systems: Promoting songs by reordering playlists."
-  In Advances in Neural Information Processing Systems (NeurIPS 2024), arXiv:2404.04269, 2024. \url{https://arxiv.org/abs/2404.04269}
-
 \bibitem{ref:schloss2014}
   J. G. Schloss.
   "Making Beats: The Art of Sample-Based Hip-Hop (2nd ed.)."
-  Wesleyan University Press, Middletown, CT, 2014. \url{https://doi.org/10.2307/j.ctt1cgf67d}
+  Wesleyan University Press, Middletown, CT, 2014. ISBN 978-0-8195-7481-7.
 
 \bibitem{ref:andersen2016}
   K. Andersen and P. Knees.
@@ -1114,10 +1103,6 @@ With the analytical foundation, empirical evidence, requirements specification, 
   "Unlock instant inspiration with this browser-based YouTube sample finder."
   MusicRadar Review, July 25, 2024. \url{https://www.musicradar.com/news/samplette}
 
-\bibitem{ref:pnas2023}
-  PNAS.
-  "Disrupted routines anticipate musical exploration."
-  Proceedings of the National Academy of Sciences, 120(45), 2023. \url{https://www.pnas.org/doi/10.1073/pnas.2306549121}
 
 \bibitem{ref:routenote_tracklib}
   RouteNote.
@@ -1220,29 +1205,24 @@ With the analytical foundation, empirical evidence, requirements specification, 
   TechCrunch Media, July 21, 2026. \url{https://techcrunch.com/2026/07/21/music-streamer-deezer-says-more-than-50-of-daily-uploads-are-ai-generated/}
 
 \bibitem{ref:musictech2025_tracklib}
-  MusicTech.
-  "82\% of music producers oppose AI-generated music, new Tracklib survey reveals."
-  MusicTech Industry Report, February 18, 2025. \url{https://musictech.com/news/industry/tracklib-producer-survey-ai-music-opposition-2025/}
+  S. Roche.
+  "Music producers are rejecting AI: Study reveals over 80\% of producers are against AI-generated songs."
+  MusicTech, November 21, 2025. \url{https://musictech.com/news/industry/music-producers-are-rejecting-ai-study-reveals-over-80-of-producers-are-against-ai-generated-songs/}
 
 \bibitem{ref:muchomusic2024}
   B. Weck, I. Manco, E. Benetos, E. Quinton, G. Fazekas, and D. Bogdanov.
   "MuChoMusic: Evaluating music understanding in multimodal audio-language models."
   In Proceedings of the 25th International Society for Music Information Retrieval Conference (ISMIR 2024), 2024. \url{https://arxiv.org/abs/2408.01337}
 
-\bibitem{ref:sakshi2025}
+\bibitem{ref:sakshi2024}
   S. Sakshi et al.
-  "Evaluating multimodal audio-language foundation models across complex acoustic benchmarks."
-  arXiv preprint, arXiv:2501.08920, 2025. \url{https://arxiv.org/abs/2501.08920}
+  "MMAU: A Massive Multi-Task Audio Understanding and Reasoning Benchmark."
+  arXiv preprint, arXiv:2410.19168, 2024. \url{https://arxiv.org/abs/2410.19168}
 
 \bibitem{ref:laplante2006}
   A. Laplante and J. S. Downie.
-  "Everyday life music information-seeking behaviour of young adults: An exploratory study."
-  Journal of Documentation, 62(5):581--600, 2006. \url{https://doi.org/10.1108/00220410610688723}
-
-\bibitem{ref:demetriou2018}
-  A. Demetriou, A. J. Cunningham, and G. Tzanetakis.
-  "How music producers search for sound: Characterizing user intentions and retrieval workflows in music production."
-  In Audio Engineering Society Convention 144, 2018. \url{https://www.aes.org/e-lib/browse.cfm?elib=19472}
+  "Everyday life music information-seeking behaviour of young adults."
+  In Proceedings of the 7th International Conference on Music Information Retrieval (ISMIR 2006), pp. 381--382, 2006. \url{https://experts.illinois.edu/en/publications/everyday-life-music-information-seeking-behaviour-of-young-adults/}
 
 \bibitem{ref:cunningham2007}
   S. J. Cunningham, D. Bainbridge, and D. McKay.
@@ -1290,9 +1270,9 @@ With the analytical foundation, empirical evidence, requirements specification, 
   Music Business Worldwide, April 16, 2024. \url{https://www.musicbusinessworldwide.com/tracklib-sounds-launch-2024/}
 
 \bibitem{ref:musicradar2023_typebeat}
-  MusicRadar.
-  "Why type beats have taken over music production: How beatmakers game search engines."
-  MusicRadar Tech, March 14, 2023. \url{https://www.musicradar.com/news/type-beat-music-production-culture/}
+  T. Cant.
+  "What are 'type beats', and can you actually make money from producing them?"
+  MusicRadar, September 8, 2023. \url{https://www.musicradar.com/news/what-are-type-beats}
 
 \bibitem{ref:weraveyou2025_youtube}
   We Rave You.
@@ -1301,23 +1281,28 @@ With the analytical foundation, empirical evidence, requirements specification, 
 
 \bibitem{ref:lastfm_data}
   Last.fm.
-  "How Last.fm recommendations and listening data work."
-  Last.fm Knowledge Base, 2024. \url{https://www.last.fm/about/track-recommendations}
+  "About Last.fm: Music recommendations and scrobbling."
+  Last.fm, 2024. \url{https://www.last.fm/about}
 
-\bibitem{ref:habr2023_yandex}
-  Habr.
-  "Yandex Music adds unfamiliar track and language controls to My Wave stream [In Russian]."
-  Habr News, March 16, 2023. \url{https://habr.com/ru/news/722744/}
+\bibitem{ref:rozetked2023_yandex}
+  Rozetked.
+  "Yandex Music launches My Wave 'Without Words' stream [In Russian]."
+  Rozetked, March 16, 2023. \url{https://rozetked.me/news/28078-yandeks-muzyka-zapustila-moyu-volnu-bez-slov-potok-trekov-chtoby-sosredotochit-sya-na-rabote}
+
+\bibitem{ref:habr2024_yandex}
+  Yandex Music (Habr).
+  "Meet 'Unfamiliar': How we built a new mode for My Wave [In Russian]."
+  Habr, September 25, 2024. \url{https://habr.com/ru/companies/yandex/articles/845680/}
 
 \bibitem{ref:habr2025_vkmusic}
   Habr.
-  "VK Music updates algorithmic search and multi-factor stream filters [In Russian]."
-  Habr News, January 28, 2025. \url{https://habr.com/ru/news/877420/}
+  "VK Music increases recommendation listens and introduces new features for artists and listeners [In Russian]."
+  Habr, October 13, 2025. \url{https://habr.com/ru/articles/956016/}
 
 \bibitem{ref:baracskay2022}
   I. Baracskay, D. J. Baracskay III, M. Iqbal, and B. P. Knijnenburg.
-  "The diversity of music recommender systems."
-  In 27th International Conference on Intelligent User Interfaces (IUI '22 Companion), 2022. \url{https://par.nsf.gov/servlets/purl/10402477}
+  "The Diversity of Music Recommender Systems."
+  In 27th International Conference on Intelligent User Interfaces (IUI '22 Companion), pp. 97--100, 2022. \url{https://doi.org/10.1145/3490100.3516474}
 
 \bibitem{ref:garcia2018}
   J. Garcia-Gathright, B. St. Thomas, C. Hosey, Z. Nazari, and F. Diaz.
