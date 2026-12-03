@@ -35,7 +35,7 @@ def main() -> None:
         if exe:
             launch_kwargs["executable_path"] = exe
         browser = p.chromium.launch(**launch_kwargs)
-        page = browser.new_page(viewport={"width": 1680, "height": 1050}, device_scale_factor=2)
+        page = browser.new_page(viewport={"width": 1680, "height": 1050}, device_scale_factor=3)
 
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))

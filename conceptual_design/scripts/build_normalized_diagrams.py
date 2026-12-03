@@ -1542,13 +1542,13 @@ DIAGRAMS = [
 ]
 
 
-def export_svg_and_png(rel_path: str, svg_str: str, target_w: int = 3200):
+def export_svg_and_png(rel_path: str, svg_str: str, export_dpi: int = 288):
     svg_path = os.path.join(DIAG_ROOT, rel_path + ".svg")
     png_path = os.path.join(DIAG_ROOT, rel_path + ".png")
     with open(svg_path, "w", encoding="utf-8") as f:
         f.write(svg_str)
     res = subprocess.run(
-        ["inkscape", svg_path, "--export-area-page", "-o", png_path, f"--export-width={target_w}"],
+        ["inkscape", svg_path, "--export-area-page", f"--export-dpi={export_dpi}", "-o", png_path],
         capture_output=True,
         text=True,
     )
@@ -1808,14 +1808,14 @@ def main():
     legend_c = build_legend()
     all_warnings.extend(legend_c.check_overlaps())
     legend_svg = legend_c.render()
-    export_svg_and_png("00_legend", legend_svg, target_w=3000)
+    export_svg_and_png("00_legend", legend_svg, export_dpi=288)
 
     rendered = []
     for num, group, rel_path, title, desc, builder in DIAGRAMS:
         canvas = builder()
         all_warnings.extend(canvas.check_overlaps())
         svg_str = canvas.render()
-        export_svg_and_png(rel_path, svg_str, target_w=3200)
+        export_svg_and_png(rel_path, svg_str, export_dpi=288)
         rendered.append((num, group, rel_path, title, desc, svg_str))
 
     html_str = build_html(legend_svg, rendered)
