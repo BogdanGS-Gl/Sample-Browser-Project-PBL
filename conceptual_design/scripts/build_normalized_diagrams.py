@@ -86,6 +86,7 @@ class SvgCanvas:
         }
         self._node_boxes: List[Tuple[str, float, float, float, float]] = []
         self._label_boxes: List[Tuple[str, float, float, float, float]] = []
+        self._edge_pts: List[Tuple[float, float]] = []
         self._init_defs()
 
     def _init_defs(self):
@@ -269,6 +270,8 @@ class SvgCanvas:
         # Build rounded orthogonal SVG path
         if len(pts) < 2:
             return
+        for px, py in pts:
+            self._edge_pts.append((px, py))
         d = [f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"]
         for i in range(1, len(pts) - 1):
             p0, p1, p2 = pts[i - 1], pts[i], pts[i + 1]
@@ -341,6 +344,13 @@ class SvgCanvas:
                 n2, x2a, y2a, x2b, y2b = self._label_boxes[j]
                 if x1a < x2b - 2 and x1b > x2a + 2 and y1a < y2b - 2 and y1b > y2a + 2:
                     warnings.append(f"LABEL-LABEL OVERLAP [{self.badge}]: '{n1}' vs '{n2}'")
+        margin = 24.0
+        for name, x1, y1, x2, y2 in self._node_boxes + self._label_boxes:
+            if x1 < margin or x2 > self.w - margin or y1 < 60 + 8 or y2 > self.h - margin:
+                warnings.append(f"MARGIN VIOLATION [{self.badge}]: '{name}' ({x1:.1f},{y1:.1f})..({x2:.1f},{y2:.1f}) vs {self.w}x{self.h}")
+        for px, py in self._edge_pts:
+            if px < margin or px > self.w - margin or py < 60 + 8 or py > self.h - margin:
+                warnings.append(f"EDGE MARGIN VIOLATION [{self.badge}]: ({px:.1f},{py:.1f}) vs {self.w}x{self.h}")
         return warnings
 
     def stickman(self, cx: float, cy: float, label_lines: List[str], color: str = "#0F172A") -> dict:
@@ -354,19 +364,22 @@ class SvgCanvas:
         return self._geom(cx - 32, cy - 38, 64, 88, cx, cy)
 
     def render(self) -> str:
-        # Background + header bar
+        # Background + header bar (clipped cleanly with >= 28 px side margins)
         header_h = 60
         total_h = self.h
+        bw = est_text_w(self.badge, 12.0, True) + 24
+        bx = self.w - bw - 28
         bg = [
-            f'<rect width="{self.w}" height="{total_h}" fill="#FFFFFF" rx="12"/>',
+            f'<clipPath id="cardClip"><rect width="{self.w}" height="{total_h}" rx="12"/></clipPath>',
+            f'<g clip-path="url(#cardClip)">',
+            f'<rect width="{self.w}" height="{total_h}" fill="#FFFFFF"/>',
             f'<rect width="{self.w}" height="{header_h}" fill="#F8FAFC"/>',
             f'<line x1="0" y1="{header_h}" x2="{self.w}" y2="{header_h}" stroke="#E2E8F0" stroke-width="1.5"/>',
+            f'</g>',
             f'<text x="28" y="38" font-family="{FONT_SANS}" font-size="18" font-weight="700" fill="#0F172A">{esc(self.title)}</text>',
+            f'<rect x="{bx:.1f}" y="16" width="{bw:.1f}" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>',
+            f'<text x="{bx + bw/2:.1f}" y="34.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="#1D4ED8">{esc(self.badge)}</text>',
         ]
-        bw = est_text_w(self.badge, 12.0, True) + 24
-        bx = self.w - bw - 24
-        bg.append(f'<rect x="{bx:.1f}" y="16" width="{bw:.1f}" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>')
-        bg.append(f'<text x="{bx + bw/2:.1f}" y="34.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="#1D4ED8">{esc(self.badge)}</text>')
 
         parts = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {total_h}" width="{self.w}" height="{total_h}" role="img" aria-label="{esc(self.title)}">',
@@ -388,10 +401,10 @@ class SvgCanvas:
 # 0. LEGEND
 # =========================================================================
 def build_legend() -> SvgCanvas:
-    c = SvgCanvas(1180, 650, "Notation & Visual Hierarchy Legend", "00_legend · normalized")
+    c = SvgCanvas(1180, 650, "Notation and Visual Hierarchy Legend", "00_legend · normalized")
     # 3 Panels
     c.add("frames", '<rect x="28" y="84" width="560" height="538" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>')
-    c.add("frames", '<text x="48" y="114" font-family="' + FONT_SANS + '" font-size="12.5" font-weight="700" fill="#475569" letter-spacing="0.8">UFD SYMBOLS &amp; GRAMMAR (FOLLOW THE USER ONLY)</text>')
+    c.add("frames", '<text x="48" y="114" font-family="' + FONT_SANS + '" font-size="12.5" font-weight="700" fill="#475569" letter-spacing="0.8">UFD SYMBOLS AND GRAMMAR (FOLLOW THE USER ONLY)</text>')
 
     s = c.box(165, 165, ["Start: Trigger"], "start", min_w=155, min_h=42, pill=True, bold=True)
     scr = c.box(165, 245, ["Screen · Noun phrase", "Visible UI state"], "screen", min_w=195, min_h=52, left_stripe="#1D4ED8", bold_first=True)
@@ -450,18 +463,18 @@ def build_legend() -> SvgCanvas:
 
 
 # =========================================================================
-# 1. UML ACTIVITY-1: Passage Discovery & Filtering
+# 1. UML ACTIVITY-1: Passage Discovery and Filtering
 # =========================================================================
 def build_uml_activity_1() -> SvgCanvas:
-    c = SvgCanvas(900, 930, "UML Activity-1: Passage Discovery & Filtering", "M1 · System Only")
+    c = SvgCanvas(900, 930, "UML Activity-1: Passage Discovery and Filtering", "M1 · System Only")
     init = c.uml_init(450, 100)
-    a1 = c.box(450, 178, ["Parse & normalize query, tags & sort options"], "uml_sys", min_w=330, bold=True)
-    a2 = c.box(450, 272, ["Filter passages by query & Tier-1 (objective)", "/ Tier-2 (contextual) tags"], "uml_sys", min_w=350, bold=True)
+    a1 = c.box(450, 178, ["Parse and normalize query, tags, and sort options"], "uml_sys", min_w=350, bold=True)
+    a2 = c.box(450, 272, ["Query database for passages matching query and tags"], "uml_sys", min_w=365, bold=True)
     d1 = c.diamond(450, 388, ["Matches", "found?"], "uml_dec", min_w=160, min_h=92)
 
     no = c.box(210, 520, ["Prepare empty-state response"], "uml_sys", min_w=240, bold=True)
     y1 = c.box(680, 495, ["Sort passages", "(by relevance or selected order)"], "uml_sys", min_w=250, bold=True)
-    y2 = c.box(680, 598, ["Prepare passage list", "(timestamps, duration & tags)"], "uml_sys", min_w=250, bold=True)
+    y2 = c.box(680, 598, ["Prepare passage list", "(timestamps, duration, and tags)"], "uml_sys", min_w=250, bold=True)
 
     m1 = c.merge_diamond(450, 700, 34)
     ret = c.box(450, 790, ["Return search results"], "uml_sys", min_w=230, bold=True)
@@ -481,18 +494,18 @@ def build_uml_activity_1() -> SvgCanvas:
 
 
 # =========================================================================
-# 2. UML ACTIVITY-2: Sub-Track Playback & Auto-Looping
+# 2. UML ACTIVITY-2: Sub-Track Playback and Auto-Looping
 # =========================================================================
 def build_uml_activity_2() -> SvgCanvas:
-    c = SvgCanvas(980, 1040, "UML Activity-2: Sub-Track Playback & Auto-Looping", "M2 · System Only")
+    c = SvgCanvas(980, 1040, "UML Activity-2: Sub-Track Playback and Auto-Looping", "M2 · System Only")
     init = c.uml_init(450, 100)
-    a1 = c.box(450, 178, ["Fetch passage metadata", "(video ID, start & end time)"], "uml_sys", min_w=280, bold=True)
+    a1 = c.box(450, 178, ["Fetch passage metadata", "(video ID, start and end time)"], "uml_sys", min_w=280, bold=True)
     a2 = c.box(450, 272, ["Initialize YouTube IFrame Player"], "uml_sys", min_w=280, bold=True)
     d1 = c.diamond(450, 380, ["Stream", "available?"], "uml_dec", min_w=165, min_h=92)
 
     e1 = c.box(195, 520, ["Return unavailability notice"], "uml_sys", min_w=220, bold=True)
     m1 = c.merge_diamond(630, 495, 34)
-    a3 = c.box(630, 582, ["Seek to start time & play"], "uml_sys", min_w=250, bold=True)
+    a3 = c.box(630, 582, ["Seek to start time and play"], "uml_sys", min_w=250, bold=True)
     a4 = c.box(630, 672, ["Play passage until end boundary"], "uml_sys", min_w=250, bold=True)
     d2 = c.diamond(630, 778, ["Repeat", "loop?"], "uml_dec", min_w=160, min_h=90)
 
@@ -515,7 +528,7 @@ def build_uml_activity_2() -> SvgCanvas:
         [d2["right"], (855, d2["cy"]), (855, m1["cy"]), m1["right"]],
         color="#4F46E5",
         marker="arrowIndigo",
-        label="[end reached & loop on]",
+        label="[end reached and loop on]",
         label_pos=(855, 635),
         label_color="#4F46E5",
     )
@@ -529,23 +542,23 @@ def build_uml_activity_2() -> SvgCanvas:
 
 
 # =========================================================================
-# 3. UML ACTIVITY-3: Save & Publish Passage
+# 3. UML ACTIVITY-3: Save and Publish Passage
 # =========================================================================
 def build_uml_activity_3() -> SvgCanvas:
-    c = SvgCanvas(1240, 1290, "UML Activity-3: Save & Publish Passage", "M3 · System Only · Model A")
+    c = SvgCanvas(1240, 1290, "UML Activity-3: Save and Publish Passage", "M3 · System Only")
     init = c.uml_init(480, 95)
     a1 = c.box(480, 170, ["Receive passage submission"], "uml_sys", min_w=250, bold=True)
     d1 = c.diamond(480, 275, ["Authenticated?"], "uml_dec", min_w=175, min_h=88)
 
     e1 = c.box(180, 415, ["Reject unauthenticated request"], "uml_sys", min_w=240, bold=True)
-    a2 = c.box(695, 395, ["Validate passage data", "(4–30 s bounds, tags & private note)"], "uml_sys", min_w=295, bold=True)
+    a2 = c.box(695, 395, ["Validate passage data", "(4–30 s bounds and tags)"], "uml_sys", min_w=275, bold=True)
     d2 = c.diamond(695, 515, ["Valid?"], "uml_dec", min_w=155, min_h=88)
 
     e2 = c.box(390, 645, ["Return validation error"], "uml_sys", min_w=210, bold=True)
     a3 = c.box(865, 635, ["Save passage to Personal Crate"], "uml_sys", min_w=250, bold=True)
     d3 = c.diamond(865, 745, ["Publish", "publicly?"], "uml_dec", min_w=160, min_h=88)
 
-    a4 = c.box(1045, 875, ["Add to Public Catalog (without note)", "& update search index"], "uml_sys", min_w=280, bold=True)
+    a4 = c.box(1045, 875, ["Add to Public Catalog (without note),", "then update search index"], "uml_sys", min_w=285, bold=True)
     mok = c.merge_diamond(865, 985, 34)
     a5 = c.box(865, 1070, ["Return confirmation"], "uml_sys", min_w=220, bold=True)
     mend = c.merge_diamond(480, 1155, 34)
@@ -574,17 +587,17 @@ def build_uml_activity_3() -> SvgCanvas:
 
 
 # =========================================================================
-# 4. UML ACTIVITY-4: Tag Moderation
+# 4. UML ACTIVITY-4: Issue Moderation (Secondary Process SP1)
 # =========================================================================
 def build_uml_activity_4() -> SvgCanvas:
-    c = SvgCanvas(1040, 925, "UML Activity-4: Issue Moderation", "S3 · System Only")
+    c = SvgCanvas(1040, 925, "UML Activity-4: Issue Moderation", "SP1 · System Only")
     init = c.uml_init(520, 95)
-    a1 = c.box(520, 175, ["Load queued report &", "passage details"], "uml_sys", min_w=260, bold=True)
+    a1 = c.box(520, 175, ["Load queued report and", "passage details"], "uml_sys", min_w=260, bold=True)
     a2 = c.box(520, 270, ["Receive moderator decision"], "uml_sys", min_w=260, bold=True)
     d1 = c.diamond(520, 380, ["Decision?"], "uml_dec", min_w=170, min_h=92)
 
     no = c.box(180, 555, ["Dismiss report"], "uml_sys", min_w=190, bold=True)
-    fix = c.box(520, 555, ["Update passage tags & bounds", "& re-index"], "uml_sys", min_w=250, bold=True)
+    fix = c.box(520, 555, ["Update passage tags and bounds,", "then re-index"], "uml_sys", min_w=270, bold=True)
     rem = c.box(860, 555, ["Remove passage from", "Public Catalog"], "uml_sys", min_w=230, bold=True)
 
     m1 = c.merge_diamond(520, 695, 34)
@@ -611,7 +624,7 @@ def build_uml_activity_4() -> SvgCanvas:
 # 5. UML USE CASE DIAGRAM
 # =========================================================================
 def build_uml_use_case() -> SvgCanvas:
-    c = SvgCanvas(1280, 1020, "UML Use Case Diagram — Sample Browser (Model A)", "UML 2.5 · Use Case")
+    c = SvgCanvas(1280, 1020, "UML Use Case Diagram — Sample Browser", "UML 2.5 · Use Case")
 
     # System boundary
     c.add("frames", '<rect x="275" y="84" width="720" height="908" rx="14" fill="#F8FAFC" stroke="#334155" stroke-width="2.2"/>')
@@ -626,8 +639,8 @@ def build_uml_use_case() -> SvgCanvas:
 
     ovals_spec = [
         ("UC3", "Authenticate", 160),
-        ("UC1", "Discover & filter passages", 238),
-        ("UC2", "Audition & auto-loop passage", 316),
+        ("UC1", "Discover and filter passages", 238),
+        ("UC2", "Audition and auto-loop passage", 316),
         ("UC4", "Save passage to crate", 392),
         ("UC6", "Publish passage", 524),
         ("UC7", "Manage personal crate", 604),
@@ -867,9 +880,9 @@ def build_uml_sequence_1() -> SvgCanvas:
         {"id": "db", "label": "Database", "x": 1005},
     ]
     events = [
-        {"kind": "msg", "from": "user", "to": "ui", "text": "enter query, tags & sort options", "activate": ["ui"]},
+        {"kind": "msg", "from": "user", "to": "ui", "text": "enter query, tags, and sort options", "activate": ["ui"]},
         {"kind": "msg", "from": "ui", "to": "api", "text": "GET /passages?q=...&tags=...&sort=...", "activate": ["api"]},
-        {"kind": "msg", "from": "api", "to": "db", "text": "query matching passages & sort", "activate": ["db"]},
+        {"kind": "msg", "from": "api", "to": "db", "text": "query matching passages and sort", "activate": ["db"]},
         {"kind": "msg", "from": "db", "to": "api", "text": "passage list", "dashed": True, "deactivate": ["db"]},
         {"kind": "note", "p1": "ui", "p2": "api", "text": "Target API response <= 200 ms (p95)"},
         {"kind": "block_start", "tag": "alt", "cond": "matches found", "x0": 65, "x1": 790, "stroke": "#2563EB", "fill": "#EFF6FF", "fill_op": "0.45"},
@@ -881,7 +894,7 @@ def build_uml_sequence_1() -> SvgCanvas:
         {"kind": "block_end"},
         {"kind": "deactivate", "participants": ["api", "ui"]},
     ]
-    return build_sequence_diagram(1140, "UML Sequence-1: Passage Search & Filtering", "UML 2.5 · Sequence", parts, events)
+    return build_sequence_diagram(1140, "UML Sequence-1: Passage Search and Filtering", "UML 2.5 · Sequence", parts, events)
 
 
 def build_uml_sequence_2() -> SvgCanvas:
@@ -899,7 +912,7 @@ def build_uml_sequence_2() -> SvgCanvas:
         {"kind": "block_start", "tag": "alt", "cond": "video available", "x0": 55, "x1": 935, "stroke": "#2563EB", "fill": "#EFF6FF", "fill_op": "0.38"},
         {"kind": "msg", "from": "yt", "to": "ui", "text": "onReady", "async": True, "color": "#0F172A", "marker": "arrowDark_open"},
         {"kind": "msg", "from": "ui", "to": "yt", "text": "seekTo(startTime, true)"},
-        {"kind": "msg", "from": "ui", "to": "user", "text": "play & auto-loop passage", "dashed": True},
+        {"kind": "msg", "from": "ui", "to": "user", "text": "play and auto-loop passage", "dashed": True},
         {"kind": "block_start", "tag": "loop", "cond": "auto-loop enabled", "x0": 180, "x1": 915, "stroke": "#4F46E5", "fill": "#EEF2FF", "fill_op": "0.52"},
         {"kind": "msg", "from": "ui", "to": "yt", "text": "getCurrentTime()"},
         {"kind": "msg", "from": "yt", "to": "ui", "text": "currentTime", "dashed": True},
@@ -909,12 +922,12 @@ def build_uml_sequence_2() -> SvgCanvas:
         {"kind": "block_end"},
         {"kind": "block_else", "cond": "unavailable / error"},
         {"kind": "msg", "from": "yt", "to": "ui", "text": "onError(code)", "async": True, "color": "#DC2626", "marker": "arrowRed_open"},
-        {"kind": "msg", "from": "ui", "to": "user", "text": "show unavailable notice & return", "dashed": True},
+        {"kind": "msg", "from": "ui", "to": "user", "text": "show unavailable notice and return", "dashed": True},
         {"kind": "block_end"},
         {"kind": "deactivate", "participants": ["yt", "ui"]},
         {"kind": "note", "p1": "ui", "p2": "yt", "text": "Client-side YouTube IFrame playback only · cue drift <= 1.5–2.0 s · loop ~100–300 ms"},
     ]
-    return build_sequence_diagram(1250, "UML Sequence-2: Cue Seeking & Auto-Loop", "UML 2.5 · Sequence", parts, events)
+    return build_sequence_diagram(1250, "UML Sequence-2: Cue Seeking and Auto-Loop", "UML 2.5 · Sequence", parts, events)
 
 
 def build_uml_sequence_3() -> SvgCanvas:
@@ -926,9 +939,9 @@ def build_uml_sequence_3() -> SvgCanvas:
     ]
     events = [
         {"kind": "note", "p1": "user", "p2": "ui", "text": "Precondition: user is authenticated (guest flow in UFD-4)"},
-        {"kind": "msg", "from": "user", "to": "ui", "text": "submit timestamps, tags, note & publish flag", "activate": ["ui"]},
+        {"kind": "msg", "from": "user", "to": "ui", "text": "submit timestamps, tags, note, and publish flag", "activate": ["ui"]},
         {"kind": "msg", "from": "ui", "to": "api", "text": "POST /passages", "activate": ["api"]},
-        {"kind": "msg", "from": "api", "to": "db", "text": "save passage & note to personal crate", "activate": ["db"]},
+        {"kind": "msg", "from": "api", "to": "db", "text": "save passage and note to personal crate", "activate": ["db"]},
         {"kind": "msg", "from": "db", "to": "api", "text": "saved", "dashed": True, "deactivate": ["db"]},
         {"kind": "block_start", "tag": "opt", "cond": "publish publicly", "x0": 635, "x1": 1105, "stroke": "#4F46E5", "fill": "#EEF2FF", "fill_op": "0.50"},
         {"kind": "msg", "from": "api", "to": "db", "text": "publish passage to catalog (without note)", "activate": ["db"]},
@@ -937,143 +950,296 @@ def build_uml_sequence_3() -> SvgCanvas:
         {"kind": "msg", "from": "api", "to": "ui", "text": "201 Created", "dashed": True, "deactivate": ["api"]},
         {"kind": "msg", "from": "ui", "to": "user", "text": "show confirmation", "dashed": True, "deactivate": ["ui"]},
     ]
-    return build_sequence_diagram(1160, "UML Sequence-3: Save & Publish Passage", "UML 2.5 · Sequence · Model A", parts, events)
+    return build_sequence_diagram(1160, "UML Sequence-3: Save and Publish Passage", "UML 2.5 · Sequence", parts, events)
 
 
 # =========================================================================
-# 9. UFD-0: End-to-End Product Wireflow
+# 9. UFD-0: End-to-End Product Wireflow (Low-Fi PCAS Wireframes, 2 Rows)
 # =========================================================================
-def wireflow_card(c: SvgCanvas, x: float, y: float, w: float, h: float, code: str, title: str, accent: str, body_lines: List[str], sketch_fn) -> dict:
-    c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#FFFFFF" stroke="{accent}" stroke-width="2"/>')
+def wireflow_card(
+    c: SvgCanvas,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    code: str,
+    title: str,
+    accent: str,
+    sketch_fn,
+) -> dict:
+    c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#FFFFFF" stroke="{accent}" stroke-width="2"/>')
     c._node_boxes.append((f"{code} {title}", x, y, x + w, y + h))
-    c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="12" fill="#F8FAFC"/>')
-    c.add("nodes", f'<rect x="{x}" y="{y + 22}" width="{w}" height="12" fill="#F8FAFC"/>')
-    c.add("nodes", f'<line x1="{x}" y1="{y + 34}" x2="{x + w}" y2="{y + 34}" stroke="#E2E8F0" stroke-width="1"/>')
-    # Code pill
-    cw = est_text_w(code, 11.0, True) + 14
-    c.add("nodes", f'<rect x="{x + 10}" y="{y + 7}" width="{cw:.1f}" height="20" rx="5" fill="{accent}"/>')
-    c.add("nodes", f'<text x="{x + 10 + cw/2:.1f}" y="{y + 21}" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="#FFFFFF">{esc(code)}</text>')
-    c.add("nodes", f'<text x="{x + 18 + cw:.1f}" y="{y + 21.5}" font-family="{FONT_SANS}" font-size="13" font-weight="700" fill="#0F172A">{esc(title)}</text>')
-    sketch_fn(x + 12, y + 42, w - 24, 72)
-    c.text_lines(x + w / 2.0, y + 148, body_lines, color="#475569", font_size=11.5, line_height=15.5)
+    # Header bar (clipped inside top border)
+    c.add("nodes", f'<rect x="{x + 1}" y="{y + 1}" width="{w - 2}" height="31" rx="8" fill="#F8FAFC"/>')
+    c.add("nodes", f'<rect x="{x + 1}" y="{y + 20}" width="{w - 2}" height="12" fill="#F8FAFC"/>')
+    c.add("nodes", f'<line x1="{x}" y1="{y + 32}" x2="{x + w}" y2="{y + 32}" stroke="#E2E8F0" stroke-width="1"/>')
+    cw = est_text_w(code, 10.5, True) + 12
+    c.add("nodes", f'<rect x="{x + 9}" y="{y + 6.5}" width="{cw:.1f}" height="19" rx="4" fill="{accent}"/>')
+    c.add("nodes", f'<text x="{x + 9 + cw/2:.1f}" y="{y + 19.5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="#FFFFFF">{esc(code)}</text>')
+    c.add("nodes", f'<text x="{x + 16 + cw:.1f}" y="{y + 20}" font-family="{FONT_SANS}" font-size="12.5" font-weight="700" fill="#0F172A">{esc(title)}</text>')
+    sketch_fn(x + 10, y + 38, w - 20, h - 46)
     return c._geom(x, y, w, h, x + w / 2.0, y + h / 2.0)
 
 
-def build_ufd_0() -> SvgCanvas:
-    c = SvgCanvas(1600, 620, "UFD-0: End-to-End Product Wireflow — Sample Browser (Model A)", "UFD-0 · Wireflow")
+def _wf_img_box(c: SvgCanvas, x: float, y: float, w: float, h: float, stroke: str = "#94A3B8", fill: str = "#F1F5F9"):
+    c.add("nodes", f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="2" fill="{fill}" stroke="{stroke}" stroke-width="1"/>')
+    c.add("nodes", f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x + w:.1f}" y2="{y + h:.1f}" stroke="#CBD5E1" stroke-width="0.9"/>')
+    c.add("nodes", f'<line x1="{x + w:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{y + h:.1f}" stroke="#CBD5E1" stroke-width="0.9"/>')
 
-    start = c.box(98, 202, ["Visitor enters", "Sample Browser"], "start", min_w=135, min_h=48, pill=True, bold=True)
+
+def _wf_txt(c: SvgCanvas, x: float, y: float, text: str, size: float = 8.0, color: str = "#475569", anchor: str = "start", bold: bool = False):
+    fw = "700" if bold else "500"
+    c.add("nodes", f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-family="{FONT_SANS}" font-size="{size:.1f}" font-weight="{fw}" fill="{color}">{esc(text)}</text>')
+
+
+def build_ufd_0() -> SvgCanvas:
+    c = SvgCanvas(1425, 748, "UFD-0: End-to-End Product Wireflow — Sample Browser", "UFD-0 · Wireflow")
+
+    start = c.box(108, 250, ["Visitor enters", "Sample Browser"], "start", min_w=126, min_h=48, pill=True, bold=True)
 
     def sk_s1(x, y, w, h):
-        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+8}" width="{w-54}" height="14" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>')
-        c.add("nodes", f'<rect x="{x+w-40}" y="{y+8}" width="32" height="14" rx="4" fill="#2563EB"/>')
-        for i, cw in enumerate([44, 52, 48]):
-            c.add("nodes", f'<rect x="{x+8 + i*54}" y="{y+28}" width="{cw}" height="12" rx="4" fill="#DBEAFE"/>')
-        for i in range(3):
-            c.add("nodes", f'<rect x="{x+8 + i*69}" y="{y+46}" width="62" height="18" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        # Top nav
+        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#FAFAFA" stroke="#E2E8F0"/>')
+        c.add("nodes", f'<line x1="{x}" y1="{y+18}" x2="{x+w}" y2="{y+18}" stroke="#E2E8F0" stroke-width="1"/>')
+        _wf_txt(c, x + 6, y + 12, "Sample Browser", 7.8, "#0F172A", bold=True)
+        c.add("nodes", f'<rect x="{x+w-78}" y="{y+3}" width="38" height="12" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        _wf_txt(c, x + w - 59, y + 11.5, "Crate", 6.8, "#334155", "middle")
+        c.add("nodes", f'<rect x="{x+w-36}" y="{y+3}" width="31" height="12" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        _wf_txt(c, x + w - 20.5, y + 11.5, "Sign In", 6.8, "#334155", "middle")
+        # Headline + Search bar
+        c.add("nodes", f'<rect x="{x+8}" y="{y+24}" width="110" height="7" rx="2" fill="#0F172A"/>')
+        c.add("nodes", f'<rect x="{x+8}" y="{y+36}" width="{w-98}" height="17" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, x + 13, y + 47, "Search tags...", 7.2, "#64748B")
+        c.add("nodes", f'<rect x="{x+w-86}" y="{y+36}" width="32" height="17" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        _wf_txt(c, x + w - 70, y + 47, "Tags", 6.8, "#334155", "middle")
+        c.add("nodes", f'<rect x="{x+w-51}" y="{y+36}" width="24" height="17" rx="3" fill="#0F172A"/>')
+        _wf_txt(c, x + w - 39, y + 47, "Go", 6.8, "#FFFFFF", "middle")
+        c.add("nodes", f'<rect x="{x+w-24}" y="{y+36}" width="18" height="17" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, x + w - 15, y + 47, "Shf", 6.2, "#334155", "middle")
+        # Checkboxes
+        c.add("nodes", f'<rect x="{x+8}" y="{y+59}" width="7" height="7" rx="1" fill="#0F172A"/>')
+        _wf_txt(c, x + 18, y + 65.5, "Isolated", 7.0, "#475569")
+        c.add("nodes", f'<rect x="{x+58}" y="{y+59}" width="7" height="7" rx="1" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, x + 68, y + 65.5, "Free-to-use", 7.0, "#475569")
+        # Recently indexed table rows
+        _wf_txt(c, x + 8, y + 79, "Recently indexed passages", 7.2, "#0F172A", bold=True)
+        for r in range(3):
+            ry = y + 84 + r * 24
+            c.add("nodes", f'<rect x="{x+8}" y="{ry}" width="{w-16}" height="20" rx="2" fill="#FFFFFF" stroke="#E2E8F0"/>')
+            _wf_img_box(c, x + 11, ry + 3, 24, 14)
+            c.add("nodes", f'<rect x="{x+40}" y="{ry+5}" width="72" height="4" rx="1" fill="#334155"/>')
+            c.add("nodes", f'<rect x="{x+40}" y="{ry+12}" width="46" height="3.5" rx="1" fill="#CBD5E1"/>')
+            _wf_txt(c, x + w - 12, ry + 13, f"{r+1}:10-{r+1}:22", 6.6, "#64748B", "end")
 
     def sk_s2(x, y, w, h):
-        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+8}" width="{w-16}" height="32" rx="4" fill="#1E293B"/>')
-        c.add("nodes", f'<polygon points="{x+w/2-6},{y+17} {x+w/2+8},{y+24} {x+w/2-6},{y+31}" fill="#FFFFFF"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+46}" width="{w-16}" height="8" rx="4" fill="#E2E8F0"/>')
-        c.add("nodes", f'<rect x="{x+46}" y="{y+46}" width="66" height="8" rx="4" fill="#EF4444"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+58}" width="54" height="10" rx="3" fill="#DCFCE7"/>')
-        c.add("nodes", f'<rect x="{x+68}" y="{y+58}" width="54" height="10" rx="3" fill="#EDE9FE"/>')
-        c.add("nodes", f'<rect x="{x+128}" y="{y+58}" width="62" height="10" rx="3" fill="#FEE2E2"/>')
+        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#FAFAFA" stroke="#E2E8F0"/>')
+        # Left category sidebar
+        sw = 62
+        c.add("nodes", f'<rect x="{x}" y="{y}" width="{sw}" height="{h}" rx="4" fill="#F1F5F9" stroke="#E2E8F0"/>')
+        _wf_txt(c, x + 6, y + 13, "Categories", 7.2, "#0F172A", bold=True)
+        for i, cat in enumerate(["Genre", "Instrument", "Vibe", "Section", "Key", "Length"]):
+            cy_t = y + 27 + i * 19
+            _wf_txt(c, x + 6, cy_t, cat, 7.0, "#0F172A" if cat == "Section" else "#475569", bold=(cat == "Section"))
+        # Search + Active chip + Sort
+        mx = x + sw + 6
+        mw = w - sw - 12
+        c.add("nodes", f'<rect x="{mx}" y="{y+6}" width="{mw-40}" height="14" rx="2" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, mx + 4, y + 15.5, "Search...", 6.8, "#64748B")
+        c.add("nodes", f'<rect x="{mx+mw-37}" y="{y+6}" width="37" height="14" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        _wf_txt(c, mx + mw - 18.5, y + 15.5, "Sort v", 6.6, "#334155", "middle")
+        c.add("nodes", f'<rect x="{mx}" y="{y+24}" width="38" height="11" rx="5.5" fill="#0F172A"/>')
+        _wf_txt(c, mx + 19, y + 32, "Break x", 6.5, "#FFFFFF", "middle")
+        # 3x2 grid of 16:9 crossed cards
+        cw = (mw - 8) / 3.0
+        for row in range(2):
+            for col in range(3):
+                cx_c = mx + col * (cw + 4)
+                cy_c = y + 40 + row * 57
+                c.add("nodes", f'<rect x="{cx_c:.1f}" y="{cy_c:.1f}" width="{cw:.1f}" height="52" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>')
+                _wf_img_box(c, cx_c + 2, cy_c + 2, cw - 4, 29)
+                c.add("nodes", f'<rect x="{cx_c+cw-21:.1f}" y="{cy_c+22:.1f}" width="17" height="7" rx="1.5" fill="#0F172A"/>')
+                _wf_txt(c, cx_c + cw - 12.5, cy_c + 27.5, "0:12", 5.5, "#FFFFFF", "middle")
+                c.add("nodes", f'<rect x="{cx_c+3:.1f}" y="{cy_c+35:.1f}" width="{cw-12:.1f}" height="4" rx="1" fill="#334155"/>')
+                c.add("nodes", f'<rect x="{cx_c+3:.1f}" y="{cy_c+42:.1f}" width="20" height="6" rx="3" fill="#E2E8F0"/>')
+
+    def sk_s3(x, y, w, h):
+        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#FAFAFA" stroke="#E2E8F0"/>')
+        # Left mini-nav
+        lw = 42
+        c.add("nodes", f'<rect x="{x}" y="{y}" width="{lw}" height="{h}" rx="4" fill="#F1F5F9" stroke="#E2E8F0"/>')
+        c.add("nodes", f'<rect x="{x+4}" y="{y+10}" width="34" height="12" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        _wf_txt(c, x + 21, y + 18.5, "Back", 6.5, "#334155", "middle")
+        c.add("nodes", f'<rect x="{x+4}" y="{y+26}" width="34" height="12" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        _wf_txt(c, x + 21, y + 34.5, "Crate", 6.5, "#334155", "middle")
+        # Center 16:9 player
+        px = x + lw + 6
+        pw = 128
+        _wf_img_box(c, px, y + 8, pw, 74, stroke="#334155", fill="#E2E8F0")
+        c.add("nodes", f'<circle cx="{px + pw/2:.1f}" cy="{y+45}" r="11" fill="#0F172A" fill-opacity="0.85"/>')
+        c.add("nodes", f'<polygon points="{px+pw/2-3:.1f},{y+40} {px+pw/2+5:.1f},{y+45} {px+pw/2-3:.1f},{y+50}" fill="#FFFFFF"/>')
+        # Bounds scrub bar (4-30s)
+        c.add("nodes", f'<rect x="{px}" y="{y+88}" width="{pw}" height="7" rx="3.5" fill="#E2E8F0"/>')
+        c.add("nodes", f'<rect x="{px+36}" y="{y+88}" width="44" height="7" rx="3.5" fill="#DC2626"/>')
+        _wf_txt(c, px, y + 107, "Tags:  2:10–2:18", 6.8, "#0F172A", bold=True)
+        for i, tg in enumerate(["Break", "Rhodes", "Jazz"]):
+            c.add("nodes", f'<rect x="{px + i*38}" y="{y+113}" width="34" height="12" rx="6" fill="{"#0F172A" if i==0 else "#E2E8F0"}"/>')
+            _wf_txt(c, px + i*38 + 17, y + 121.5, tg, 6.2, "#FFFFFF" if i == 0 else "#334155", "middle")
+        # Right inspector panel
+        rx = px + pw + 6
+        rw = w - (rx - x) - 5
+        c.add("nodes", f'<rect x="{rx}" y="{y+6}" width="{rw}" height="{h-12}" rx="3" fill="#FFFFFF" stroke="#E2E8F0"/>')
+        _wf_txt(c, rx + 5, y + 18, "Loop range", 6.8, "#0F172A", bold=True)
+        c.add("nodes", f'<rect x="{rx+5}" y="{y+23}" width="{rw-10}" height="13" rx="2" fill="#F8FAFC" stroke="#CBD5E1"/>')
+        _wf_txt(c, rx + rw/2, y + 32, "2:10 – 2:18", 6.6, "#334155", "middle")
+        _wf_txt(c, rx + 5, y + 50, "Auto-Loop", 6.6, "#0F172A", bold=True)
+        c.add("nodes", f'<rect x="{rx+rw-22}" y="{y+42}" width="17" height="9" rx="4.5" fill="#DC2626"/>')
+        c.add("nodes", f'<circle cx="{rx+rw-9}" cy="{y+46.5}" r="3.2" fill="#FFFFFF"/>')
+        c.add("nodes", f'<rect x="{rx+5}" y="{y+104}" width="{rw-10}" height="18" rx="3" fill="#0F172A"/>')
+        _wf_txt(c, rx + rw/2, y + 115.5, "Save / Tag", 6.8, "#FFFFFF", "middle", bold=True)
+        c.add("nodes", f'<rect x="{rx+5}" y="{y+126}" width="{rw-10}" height="18" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, rx + rw/2, y + 137.5, "Report Issue", 6.6, "#334155", "middle")
 
     def sk_s4(x, y, w, h):
-        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#FAF5FF" stroke="#E9D5FF"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+8}" width="92" height="12" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>')
-        c.add("nodes", f'<rect x="{x+106}" y="{y+8}" width="102" height="12" rx="3" fill="#EDE9FE"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+26}" width="{w-16}" height="16" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+48}" width="96" height="16" rx="4" fill="#2563EB"/>')
-        c.add("nodes", f'<rect x="{x+110}" y="{y+48}" width="98" height="16" rx="4" fill="#7C3AED"/>')
-
-    def sk_auth(x, y, w, h):
-        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+8}" width="78" height="12" rx="3" fill="#F59E0B"/>')
-        c.add("nodes", f'<rect x="{x+92}" y="{y+8}" width="78" height="12" rx="3" fill="#FFFFFF" stroke="#FCD34D"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+26}" width="{w-16}" height="12" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+42}" width="{w-16}" height="12" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+58}" width="{w-16}" height="10" rx="3" fill="#D97706"/>')
+        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        _wf_txt(c, x + 8, y + 13, "Save passage", 7.8, "#0F172A", bold=True)
+        _wf_txt(c, x + w - 10, y + 13, "x", 8.0, "#64748B", "end")
+        # Start / End slider
+        _wf_txt(c, x + 8, y + 27, "Time range:  Start [2:10]  End [2:18]", 6.8, "#475569")
+        c.add("nodes", f'<line x1="{x+10}" y1="{y+36}" x2="{x+w-10}" y2="{y+36}" stroke="#E2E8F0" stroke-width="3"/>')
+        c.add("nodes", f'<line x1="{x+55}" y1="{y+36}" x2="{x+130}" y2="{y+36}" stroke="#0F172A" stroke-width="3"/>')
+        c.add("nodes", f'<circle cx="{x+55}" cy="{y+36}" r="3.5" fill="#0F172A"/>')
+        c.add("nodes", f'<circle cx="{x+130}" cy="{y+36}" r="3.5" fill="#0F172A"/>')
+        # Tag chip rows
+        _wf_txt(c, x + 8, y + 51, "Tags", 7.0, "#0F172A", bold=True)
+        for row, chips in enumerate([["No Vocals", "No Drums", "Solo"], ["Rhodes", "Break", "Guitar"]]):
+            for i, ch in enumerate(chips):
+                active = (row == 0 and i < 2) or (row == 1 and i < 2)
+                cx_t = x + 8 + i * 66
+                cy_t = y + 56 + row * 16
+                c.add("nodes", f'<rect x="{cx_t}" y="{cy_t}" width="60" height="12" rx="6" fill="{"#0F172A" if active else "#F1F5F9"}" stroke="{"#0F172A" if active else "#CBD5E1"}"/>')
+                _wf_txt(c, cx_t + 30, cy_t + 8.5, ch, 6.4, "#FFFFFF" if active else "#334155", "middle")
+        # Private note + Publish checkbox
+        _wf_txt(c, x + 8, y + 97, "Private note", 6.8, "#475569")
+        c.add("nodes", f'<rect x="{x+8}" y="{y+101}" width="{w-16}" height="16" rx="2" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, x + 13, y + 111.5, "clean Rhodes break...", 6.6, "#64748B")
+        c.add("nodes", f'<rect x="{x+8}" y="{y+122}" width="7" height="7" rx="1" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, x + 19, y + 128, "Publish to public catalog", 6.8, "#475569")
+        # Footer buttons
+        c.add("nodes", f'<rect x="{x+w-128}" y="{y+137}" width="50" height="16" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, x + w - 103, y + 147.5, "Cancel", 6.8, "#334155", "middle")
+        c.add("nodes", f'<rect x="{x+w-74}" y="{y+137}" width="66" height="16" rx="3" fill="#0F172A"/>')
+        _wf_txt(c, x + w - 41, y + 147.5, "Save to crate", 6.8, "#FFFFFF", "middle", bold=True)
 
     def sk_s5(x, y, w, h):
-        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>')
-        c.add("nodes", f'<rect x="{x+8}" y="{y+8}" width="54" height="56" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>')
+        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        # Tabs
+        tw_t = (w - 16) / 2.0
+        c.add("nodes", f'<rect x="{x+8}" y="{y+8}" width="{w-16}" height="18" rx="3" fill="#F1F5F9"/>')
+        c.add("nodes", f'<rect x="{x+10}" y="{y+10}" width="{tw_t-2:.1f}" height="14" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        _wf_txt(c, x + 10 + tw_t / 2, y + 20, "Sign Up", 7.0, "#0F172A", "middle", bold=True)
+        _wf_txt(c, x + 10 + tw_t * 1.5, y + 20, "Sign In", 7.0, "#475569", "middle")
+        # Draft notice
+        c.add("nodes", f'<rect x="{x+8}" y="{y+32}" width="{w-16}" height="20" rx="3" fill="#FFFBEB" stroke="#FDE68A"/>')
+        _wf_txt(c, x + w / 2, y + 44.5, "Your draft will be kept.", 6.8, "#92400E", "middle")
+        # Email & Password
+        _wf_txt(c, x + 8, y + 63, "Email", 6.8, "#475569")
+        c.add("nodes", f'<rect x="{x+8}" y="{y+67}" width="{w-16}" height="15" rx="2" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, x + 13, y + 77, "you@example.com", 6.6, "#64748B")
+        _wf_txt(c, x + 8, y + 92, "Password", 6.8, "#475569")
+        c.add("nodes", f'<rect x="{x+8}" y="{y+96}" width="{w-16}" height="15" rx="2" fill="#FFFFFF" stroke="#94A3B8"/>')
+        # Buttons
+        c.add("nodes", f'<rect x="{x+8}" y="{y+117}" width="{w-16}" height="17" rx="3" fill="#0F172A"/>')
+        _wf_txt(c, x + w / 2, y + 128, "Sign Up", 7.2, "#FFFFFF", "middle", bold=True)
+        c.add("nodes", f'<rect x="{x+8}" y="{y+138}" width="{w-16}" height="16" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, x + w / 2, y + 148.5, "Continue as guest", 6.8, "#334155", "middle")
+
+    def sk_s6(x, y, w, h):
+        c.add("nodes", f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#FAFAFA" stroke="#E2E8F0"/>')
+        sw = 68
+        c.add("nodes", f'<rect x="{x}" y="{y}" width="{sw}" height="{h}" rx="4" fill="#F1F5F9" stroke="#E2E8F0"/>')
+        _wf_txt(c, x + 6, y + 13, "Crates", 7.2, "#0F172A", bold=True)
+        c.add("nodes", f'<rect x="{x+5}" y="{y+18}" width="{sw-10}" height="13" rx="2" fill="#0F172A"/>')
+        _wf_txt(c, x + 9, y + 27, "All Passages  5", 6.4, "#FFFFFF")
+        _wf_txt(c, x + 9, y + 43, "Rhodes Breaks 3", 6.3, "#475569")
+        _wf_txt(c, x + 6, y + 63, "Filter by tag", 6.8, "#0F172A", bold=True)
+        c.add("nodes", f'<rect x="{x+5}" y="{y+68}" width="32" height="10" rx="5" fill="#0F172A"/>')
+        _wf_txt(c, x + 21, y + 75.5, "Rhodes", 5.8, "#FFFFFF", "middle")
+        _wf_txt(c, x + 6, y + 95, "Sort", 6.8, "#0F172A", bold=True)
+        c.add("nodes", f'<rect x="{x+5}" y="{y+100}" width="{sw-10}" height="13" rx="2" fill="#FFFFFF" stroke="#CBD5E1"/>')
+        _wf_txt(c, x + 9, y + 109, "Recent v", 6.2, "#475569")
+        # Right table
+        mx = x + sw + 6
+        mw = w - sw - 12
+        _wf_txt(c, mx, y + 14, "My Crate", 7.8, "#0F172A", bold=True)
+        c.add("nodes", f'<rect x="{mx+55}" y="{y+5}" width="{mw-55}" height="14" rx="2" fill="#FFFFFF" stroke="#94A3B8"/>')
+        _wf_txt(c, mx + 60, y + 14.5, "Search crate...", 6.5, "#64748B")
         for r in range(3):
-            c.add("nodes", f'<rect x="{x+68}" y="{y+8 + r*19}" width="{w-76}" height="15" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>')
+            ry = y + 26 + r * 42
+            c.add("nodes", f'<rect x="{mx}" y="{ry}" width="{mw}" height="36" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>')
+            _wf_img_box(c, mx + 4, ry + 5, 24, 24)
+            c.add("nodes", f'<rect x="{mx+33}" y="{ry+7}" width="72" height="4.5" rx="1" fill="#0F172A"/>')
+            c.add("nodes", f'<rect x="{mx+33}" y="{ry+15}" width="54" height="3.5" rx="1" fill="#64748B"/>')
+            c.add("nodes", f'<rect x="{mx+33}" y="{ry+23}" width="34" height="7" rx="3.5" fill="#E2E8F0"/>')
+            c.add("nodes", f'<circle cx="{mx+mw-28}" cy="{ry+18}" r="7" fill="#0F172A"/>')
+            c.add("nodes", f'<polygon points="{mx+mw-30},{ry+15} {mx+mw-25},{ry+18} {mx+mw-30},{ry+21}" fill="#FFFFFF"/>')
+            c.add("nodes", f'<rect x="{mx+mw-17}" y="{ry+13}" width="10" height="10" rx="2" fill="#F1F5F9" stroke="#CBD5E1"/>')
 
-    s1 = wireflow_card(
-        c, 220, 110, 240, 185, "S1", "Discovery & Search", "#1D4ED8",
-        ["Search & tag folders", "Passage cards (4–30 s) · Sort & Shuffle"],
-        sk_s1,
-    )
-    s2 = wireflow_card(
-        c, 695, 110, 240, 185, "S2", "Track View", "#1D4ED8",
-        ["YouTube player + bounds bar (4–30 s)", "Auto-loop · Save / Tag · Report Issue"],
-        sk_s2,
-    )
-    s4 = wireflow_card(
-        c, 1085, 110, 240, 185, "S4", "Tagging Modal", "#7C3AED",
-        ["Bounds (4–30 s) · Objective & context tags", "Private note · Save to Crate / Publish"],
-        sk_s4,
-    )
+    s1 = wireflow_card(c, 220, 148, 260, 204, "S1", "Landing", "#1D4ED8", sk_s1)
+    s2 = wireflow_card(c, 640, 148, 268, 204, "S2", "Discovery", "#1D4ED8", sk_s2)
+    s3 = wireflow_card(c, 1086, 148, 286, 204, "S3", "Track View", "#1D4ED8", sk_s3)
 
-    auth_chk = c.diamond(730, 465, ["Signed", "in?"], "dec", min_w=135, min_h=88)
-    auth_mod = wireflow_card(
-        c, 905, 375, 220, 180, "Auth", "Auth Modal", "#D97706",
-        ["Sign in / Sign up", "Draft preserved across auth"],
-        sk_auth,
-    )
-    s5 = wireflow_card(
-        c, 1215, 375, 235, 180, "S5", "Personal Crate", "#1D4ED8",
-        ["Filter saved passages & notes", "Create / rename / remove items"],
-        sk_s5,
-    )
-    exit_n = c.box(1535, 465, ["Exit"], "out", min_w=85, min_h=44, pill=True, bold=True)
+    s4 = wireflow_card(c, 36, 468, 240, 206, "S4", "Tagging Modal", "#7C3AED", sk_s4)
+    auth_chk = c.diamond(452, 571, ["Signed", "in?"], "dec", min_w=118, min_h=80)
+    s5 = wireflow_card(c, 568, 468, 244, 206, "S5", "Auth Modal", "#D97706", sk_s5)
+    s6 = wireflow_card(c, 914, 468, 276, 206, "S6", "Personal Crate", "#1D4ED8", sk_s6)
+    exit_n = c.box(1300, 571, ["Exit"], "out", min_w=96, min_h=46, pill=True, bold=True)
 
-    # Top flow
+    # Row 1 horizontal
     c.edge([start["right"], s1["left"]])
-    c.edge([s1["right"], s2["left"]], label="Select passage card / Shuffle", label_pos=(577.5, 202))
-    c.edge([s2["top"], (s2["cx"], 76), (s1["cx"], 76), s1["top"]], dashed=True, color="#64748B", marker="arrowMuted", label="Explore similar tags", label_pos=(577.5, 76))
-    c.edge([s2["right"], s4["left"]], label="Click Save / Tag", label_pos=(1010, 202))
+    c.edge([s1["right"], s2["left"]], label="Search or select tags", label_pos=(560, 250))
+    c.edge([s2["right"], s3["left"]], label="Click passage card", label_pos=(997, 250))
 
-    # Crate / Auth routing
-    c.edge([s1["bottom"], (s1["cx"], 465), auth_chk["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Open Crate", label_pos=(495, 465))
-    c.edge([s4["bottom"], (s4["cx"], 335), (730, 335), auth_chk["top"]], label="Save / Publish", label_pos=(965, 335))
+    # Row 1 upper loops (separate non-overlapping top lanes)
+    c.edge([s1["top"], (s1["cx"], 82), (1279, 82), (1279, s3["top"][1])], dashed=True, color="#2563EB", marker="arrowBlue", label="Shuffle or recent passage", label_pos=(814, 82), label_color="#1D4ED8")
+    c.edge([(1179, s3["top"][1]), (1179, 114), (s2["cx"], 114), s2["top"]], dashed=True, color="#64748B", marker="arrowMuted", label="Explore similar tags", label_pos=(989, 114))
 
-    c.edge([auth_chk["right"], auth_mod["left"]], dashed=True, color="#D97706", marker="arrowAmber", label="No", label_pos=(850, 465), label_color="#92400E")
-    c.edge([auth_mod["right"], s5["left"]], label="Continue", label_pos=(1170, 465))
-    c.edge([auth_chk["bottom"], (auth_chk["cx"], 582), (s5["cx"], 582), s5["bottom"]], dashed=True, color="#16A34A", marker="arrowGreen", label="Yes", label_pos=(1030, 582), label_color="#16A34A")
-    c.edge([s5["right"], exit_n["left"]])
+    # Row 1 -> Row 2 clean corridor (no card crossings)
+    c.edge([s1["bottom"], (s1["cx"], 386), (auth_chk["cx"], 386), auth_chk["top"]], dashed=True, color="#64748B", marker="arrowMuted", label="My Crate", label_pos=(614, 386))
+    c.edge([s2["bottom"], (s2["cx"], 386), (auth_chk["cx"], 386)], dashed=True, color="#64748B", arrow=False)
+    c.edge([s3["bottom"], (s3["cx"], 426), (s4["cx"], 426), s4["top"]], label="Click Save / Tag", label_pos=(994, 426))
+
+    # Row 2 flow
+    c.edge([s4["right"], auth_chk["left"]], label="Save / Publish", label_pos=(334.5, 571))
+    c.edge([auth_chk["right"], s5["left"]], dashed=True, color="#D97706", marker="arrowAmber", label="No", label_pos=(539.5, 571), label_color="#92400E")
+    c.edge([s5["right"], s6["left"]], label="Continue", label_pos=(863, 571))
+    c.edge([auth_chk["bottom"], (auth_chk["cx"], 706), (s6["cx"], 706), s6["bottom"]], dashed=True, color="#16A34A", marker="arrowGreen", label="Yes", label_pos=(744, 706), label_color="#16A34A")
+    c.edge([s6["right"], exit_n["left"]])
     return c
 
 
 # =========================================================================
-# 10. UFD-1: Discovery & Search Flow
+# 10. UFD-1: Discovery and Search Flow
 # =========================================================================
 def build_ufd_1() -> SvgCanvas:
-    c = SvgCanvas(1960, 640, "UFD-1: Discovery & Search Flow (S1 · Discovery & Search)", "UFD-1 · Discovery")
-    start = c.box(135, 290, ["Start: Enter Sample Browser", "or open Discovery (S1)"], "start", min_w=190, min_h=54, pill=True, bold=True)
-    s1 = c.box(450, 290, ["Screen · Discovery & Search (S1)", "Query input, tag folders & sort / shuffle"], "screen", min_w=230, left_stripe="#1D4ED8", bold_first=True)
-    flt = c.box(740, 290, ["Select tags in folders", "& enter search query"], "action", min_w=195, bold=True)
+    c = SvgCanvas(1960, 640, "UFD-1: Discovery and Search Flow (S1 -> S2)", "UFD-1 · Discovery")
+    start = c.box(140, 290, ["Start: Enter Sample", "Browser (S1)"], "start", min_w=185, min_h=54, pill=True, bold=True)
+    s1 = c.box(445, 290, ["Screen · Landing (S1)", "Search input, Select Tags, Shuffle, recent"], "screen", min_w=235, left_stripe="#1D4ED8", bold_first=True)
+    flt = c.box(740, 290, ["Select tags in folders", "or enter search query"], "action", min_w=195, bold=True)
     d_res = c.diamond(1010, 290, ["Results", "found?"], "dec", min_w=136, min_h=88)
 
     # Yes branch (top)
     d_mode = c.diamond(1225, 165, ["Browse list or", "Shuffle?"], "dec", min_w=160, min_h=92)
-    lst = c.box(1565, 115, ["Screen · Search Results", "Sorted passage cards (4–30 s)"], "screen", min_w=205, left_stripe="#1D4ED8", bold_first=True)
-    pick = c.box(1565, 200, ["Sort & click a passage card"], "action", min_w=205, bold=True)
+    lst = c.box(1565, 115, ["Screen · Discovery Results (S2)", "Sorted passage cards (4–30 s)"], "screen", min_w=215, left_stripe="#1D4ED8", bold_first=True)
+    pick = c.box(1565, 200, ["Sort and click a passage card"], "action", min_w=215, bold=True)
     shuf = c.box(1565, 290, ["Click \"Shuffle\" for", "random match"], "action", min_w=195, bold=True)
-    success = c.box(1825, 200, ["Success: Open", "Track View (S2)"], "ok", min_w=140, min_h=54, pill=True, bold=True)
+    success = c.box(1825, 200, ["Success: Open", "Track View (S3)"], "ok", min_w=145, min_h=54, pill=True, bold=True)
 
     # No branch (bottom)
-    empty = c.box(1230, 445, ["Screen · Empty Results", "Active filter chips & reset option"], "screen_empty", min_w=215, left_stripe="#334155", bold_first=True)
+    empty = c.box(1230, 445, ["Screen · Empty Results (S2)", "Active filter chips and reset option"], "screen_empty", min_w=215, left_stripe="#334155", bold_first=True)
     d_ref = c.diamond(1485, 445, ["Refine or", "reset filters?"], "dec", min_w=155, min_h=92)
     refine = c.box(1230, 570, ["Adjust or clear active", "filter chips"], "action", min_w=195, bold=True)
-    leave = c.box(1735, 445, ["Click \"Open Crate\" or exit"], "action_alt", min_w=185, bold=True)
-    wayout = c.box(1735, 570, ["Way Out: Open Crate (S5)", "or Exit"], "out", min_w=185, min_h=54, pill=True, bold=True)
+    leave = c.box(1735, 445, ["Click \"My Crate\" or exit"], "action_alt", min_w=185, bold=True)
+    wayout = c.box(1735, 570, ["Way Out: Open My Crate (S6)", "or Exit"], "out", min_w=195, min_h=54, pill=True, bold=True)
 
     c.edge([start["right"], s1["left"]])
     c.edge([s1["right"], flt["left"]])
@@ -1087,7 +1253,7 @@ def build_ufd_1() -> SvgCanvas:
     c.edge([d_mode["bottom"], (d_mode["cx"], shuf["cy"]), shuf["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Shuffle", label_pos=(1375, 290))
     c.edge([shuf["right"], (success["cx"], shuf["cy"]), success["bottom"]], dashed=True, color="#16A34A", marker="arrowGreen")
 
-    # No (separate X=1010 for downward No vs X=890 for upward blue return loop)
+    # No
     c.edge([d_res["bottom"], (d_res["cx"], empty["cy"]), empty["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="No", label_pos=(1010, 395))
     c.edge([empty["right"], d_ref["left"]], dashed=True, color="#64748B", marker="arrowMuted")
     c.edge([d_ref["bottom"], (d_ref["cx"], refine["cy"]), refine["right"]], dashed=True, color="#2563EB", marker="arrowBlue", label="Yes", label_pos=(1410, 570), label_color="#2563EB")
@@ -1100,131 +1266,129 @@ def build_ufd_1() -> SvgCanvas:
 
 
 # =========================================================================
-# 11. UFD-2: Track Audition & Auto-Loop Flow
+# 11. UFD-2: Track Audition and Auto-Loop Flow
 # =========================================================================
 def build_ufd_2() -> SvgCanvas:
-    c = SvgCanvas(1900, 640, "UFD-2: Track Audition & Auto-Loop Flow (S2 · Track View)", "UFD-2 · Audition")
-    start = c.box(120, 250, ["Start: Select card", "in Discovery (S1)"], "start", min_w=155, min_h=54, pill=True, bold=True)
-    s2 = c.box(370, 250, ["Screen · Track View (S2)", "Player + 4–30 s bounds bar"], "screen", min_w=195, left_stripe="#1D4ED8", bold_first=True)
-    d_play = c.diamond(595, 250, ["Video", "plays?"], "dec", min_w=135, min_h=86)
+    c = SvgCanvas(2005, 640, "UFD-2: Track Audition and Auto-Loop Flow (S3 · Track View)", "UFD-2 · Audition")
+    start = c.box(155, 250, ["Start: Select passage in", "Discovery (S2) or Landing (S1)"], "start", min_w=195, min_h=54, pill=True, bold=True)
+    s3 = c.box(439, 250, ["Screen · Track View (S3)", "Player and segment bounds bar"], "screen", min_w=205, left_stripe="#1D4ED8", bold_first=True)
+    d_play = c.diamond(659, 250, ["Video", "plays?"], "dec", min_w=135, min_h=86)
 
     # No branch (bottom-left)
-    err = c.box(595, 435, ["Screen · Unavailable Notice", "Metadata & tags remain visible"], "screen_err", min_w=215, left_stripe="#DC2626", bold_first=True)
-    back_err = c.box(595, 545, ["Click \"Back\""], "action_alt", min_w=140, bold=True)
-    out1 = c.box(840, 545, ["Way Out: Return to", "Discovery (S1)"], "out", min_w=165, min_h=52, pill=True, bold=True)
+    err = c.box(659, 435, ["Screen · Unavailable Notice", "Metadata and tags remain visible"], "screen_err", min_w=220, left_stripe="#DC2626", bold_first=True)
+    back_err = c.box(659, 545, ["Click \"Back to Discovery\""], "action_alt", min_w=180, bold=True)
+    out1 = c.box(919, 545, ["Way Out: Return to", "Discovery (S2)"], "out", min_w=165, min_h=52, pill=True, bold=True)
 
-    # Yes branch (clean clearance around loop_act)
-    listen = c.box(845, 250, ["Listen to passage (4–30 s)", "in auto-loop"], "action", min_w=195, bold=True)
-    d_adj = c.diamond(1175, 250, ["Adjust loop", "or bounds?"], "dec", min_w=145, min_h=90)
-    loop_act = c.box(1010, 105, ["Toggle auto-loop or drag", "start / end bounds (4–30 s)"], "action", min_w=215, bold=True)
+    # Yes branch
+    listen = c.box(899, 250, ["Listen to passage", "in auto-loop"], "action", min_w=175, bold=True)
+    d_adj = c.diamond(1229, 250, ["Adjust loop", "or bounds?"], "dec", min_w=145, min_h=90)
+    loop_act = c.box(1064, 105, ["Toggle auto-loop or adjust", "start / end bounds (4–30 s)"], "action", min_w=220, bold=True)
 
-    d_fit = c.diamond(1385, 250, ["Passage", "fits?"], "dec", min_w=135, min_h=86)
-    save_act = c.box(1585, 175, ["Click \"Save / Tag\""], "action_ok", min_w=155, bold=True)
-    success = c.box(1790, 175, ["Success: Open", "Tagging Modal (S4)"], "ok", min_w=140, min_h=54, pill=True, bold=True)
+    d_fit = c.diamond(1439, 250, ["Passage", "fits?"], "dec", min_w=135, min_h=86)
+    save_act = c.box(1644, 175, ["Click \"Save / Tag passage\""], "action_ok", min_w=190, bold=True)
+    success = c.box(1880, 175, ["Success: Open", "Tagging Modal (S4)"], "ok", min_w=145, min_h=54, pill=True, bold=True)
 
-    leave = c.box(1585, 345, ["Click tag chip or \"Back\""], "action_alt", min_w=185, bold=True)
-    out2 = c.box(1785, 475, ["Way Out: Return to", "Discovery (S1)"], "out", min_w=150, min_h=54, pill=True, bold=True)
+    leave = c.box(1644, 345, ["Click tag chip or", "\"Back to Discovery\""], "action_alt", min_w=185, bold=True)
+    out2 = c.box(1875, 475, ["Way Out: Return to", "Discovery (S2)"], "out", min_w=155, min_h=54, pill=True, bold=True)
 
-    c.edge([start["right"], s2["left"]])
-    c.edge([s2["right"], d_play["left"]])
+    c.edge([start["right"], s3["left"]])
+    c.edge([s3["right"], d_play["left"]])
 
     # No -> Error
-    c.edge([d_play["bottom"], err["top"]], dashed=True, color="#DC2626", marker="arrowRed", label="No", label_pos=(595, 340), label_color="#DC2626")
+    c.edge([d_play["bottom"], err["top"]], dashed=True, color="#DC2626", marker="arrowRed", label="No", label_pos=(659, 340), label_color="#DC2626")
     c.edge([err["bottom"], back_err["top"]])
     c.edge([back_err["right"], out1["left"]], dashed=True, color="#64748B", marker="arrowMuted")
 
-    # Yes -> Listen -> Adjust (routes outside loop_act border!)
-    c.edge([d_play["right"], listen["left"]], label="Yes", label_pos=(698, 250))
+    # Yes -> Listen -> Adjust
+    c.edge([d_play["right"], listen["left"]], label="Yes", label_pos=(762, 250))
     c.edge([listen["right"], d_adj["left"]])
-    c.edge([d_adj["top"], (d_adj["cx"], loop_act["cy"]), loop_act["right"]], dashed=True, color="#2563EB", marker="arrowBlue", label="Yes", label_pos=(1175, 158), label_color="#2563EB")
-    c.edge([loop_act["left"], (listen["cx"], loop_act["cy"]), listen["top"]], dashed=True, color="#2563EB", marker="arrowBlue", label="re-audition", label_pos=(845, 158), label_color="#2563EB")
+    c.edge([d_adj["top"], (d_adj["cx"], loop_act["cy"]), loop_act["right"]], dashed=True, color="#2563EB", marker="arrowBlue", label="Yes", label_pos=(1229, 158), label_color="#2563EB")
+    c.edge([loop_act["left"], (listen["cx"], loop_act["cy"]), listen["top"]], dashed=True, color="#2563EB", marker="arrowBlue", label="re-audition", label_pos=(899, 158), label_color="#2563EB")
 
     # No adjust -> Fits?
-    c.edge([d_adj["right"], d_fit["left"]], label="No", label_pos=(1280, 250))
-    c.edge([d_fit["top"], (d_fit["cx"], save_act["cy"]), save_act["left"]], label="Yes", label_pos=(1435, 175))
+    c.edge([d_adj["right"], d_fit["left"]], label="No", label_pos=(1334, 250))
+    c.edge([d_fit["top"], (d_fit["cx"], save_act["cy"]), save_act["left"]], label="Yes", label_pos=(1489, 175))
     c.edge([save_act["right"], success["left"]])
-    c.edge([d_fit["bottom"], (d_fit["cx"], leave["cy"]), leave["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="No", label_pos=(1435, 345))
+    c.edge([d_fit["bottom"], (d_fit["cx"], leave["cy"]), leave["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="No", label_pos=(1489, 345))
     c.edge([leave["bottom"], (leave["cx"], out2["cy"]), out2["left"]], dashed=True, color="#64748B", marker="arrowMuted")
     return c
 
 
 # =========================================================================
-# 12. UFD-3: Passage Tagging, Crate Save & Publishing Flow
+# 12. UFD-3: Passage Tagging, Crate Save and Publishing Flow
 # =========================================================================
 def build_ufd_3() -> SvgCanvas:
-    c = SvgCanvas(1960, 575, "UFD-3: Passage Tagging, Crate Save & Publishing Flow (S4 -> S5)", "UFD-3 · Save & Publish")
-    start = c.box(125, 240, ["Start: Click \"Save / Tag\"", "in Track View (S2)"], "start", min_w=175, min_h=54, pill=True, bold=True)
-    s4 = c.box(395, 240, ["Screen · Tagging Modal (S4)", "Bounds · tags · private note"], "screen_modal", min_w=205, left_stripe="#7C3AED", bold_first=True)
-    edit = c.box(675, 240, ["Adjust bounds (4–30 s),", "select tags & optional note"], "action", min_w=195, bold=True)
-    d_act = c.diamond(920, 240, ["Save choice", "in S4?"], "dec", min_w=150, min_h=92)
+    c = SvgCanvas(2015, 590, "UFD-3: Passage Tagging, Crate Save and Publishing Flow (S4 -> S6)", "UFD-3 · Save and Publish")
+    start = c.box(165, 240, ["Start: Click \"Save / Tag passage\"", "in Track View (S3)"], "start", min_w=210, min_h=54, pill=True, bold=True)
+    s4 = c.box(445, 240, ["Screen · Tagging Modal (S4)", "Bounds, tags, private note"], "screen_modal", min_w=205, left_stripe="#7C3AED", bold_first=True)
+    edit = c.box(720, 240, ["Adjust bounds (4–30 s),", "select tags, optional note"], "action", min_w=195, bold=True)
+    d_act = c.diamond(960, 240, ["Save choice", "in S4?"], "dec", min_w=150, min_h=92)
 
-    crate = c.box(1255, 145, ["Click \"Save to Crate\""], "action", min_w=185, bold=True)
-    pub = c.box(1255, 275, ["Enable \"Publish\" (note stays", "private) & click \"Save\""], "action_pub", min_w=220, bold=True)
-    cancel = c.box(1255, 505, ["Click \"Cancel\""], "action_alt", min_w=155, bold=True)
-    wayout = c.box(1545, 505, ["Way Out: Return to", "Track View (S2)"], "out", min_w=165, min_h=54, pill=True, bold=True)
+    crate = c.box(1290, 145, ["Click \"Save to crate\""], "action", min_w=185, bold=True)
+    pub = c.box(1290, 275, ["Enable publish checkbox (note stays", "private), click \"Save and publish\""], "action_pub", min_w=240, bold=True)
+    cancel = c.box(1290, 505, ["Click \"Cancel\""], "action_alt", min_w=155, bold=True)
+    wayout = c.box(1580, 505, ["Way Out: Return to", "Track View (S3)"], "out", min_w=165, min_h=54, pill=True, bold=True)
 
-    d_auth = c.diamond(1540, 210, ["Signed", "in?"], "dec", min_w=135, min_h=86)
-    auth = c.box(1540, 345, ["Sub-flow · Auth Modal (UFD-4)", "Sign in · draft kept"], "screen_auth", min_w=205, left_stripe="#D97706", bold_first=True)
-    wayout_auth = c.box(1815, 420, ["Way Out: Stay guest", "(return to S4 with draft)"], "out", min_w=215, min_h=54, pill=True, bold=True)
-    success = c.box(1815, 210, ["Success: Passage", "saved in Crate (S5)"], "ok", min_w=155, min_h=54, pill=True, bold=True)
+    d_auth = c.diamond(1580, 210, ["Signed", "in?"], "dec", min_w=135, min_h=86)
+    auth = c.box(1580, 345, ["Sub-flow · Auth Modal (S5 / UFD-4)", "Sign in, draft kept"], "screen_auth", min_w=225, left_stripe="#D97706", bold_first=True)
+    wayout_auth = c.box(1865, 420, ["Way Out: Stay guest", "(return to S4 with draft)"], "out", min_w=215, min_h=54, pill=True, bold=True)
+    success = c.box(1865, 210, ["Success: Passage", "saved in My Crate (S6)"], "ok", min_w=175, min_h=54, pill=True, bold=True)
 
     c.edge([start["right"], s4["left"]])
     c.edge([s4["right"], edit["left"]])
     c.edge([edit["right"], d_act["left"]])
 
-    c.edge([d_act["top"], (d_act["cx"], crate["cy"]), crate["left"]], label="Crate only", label_pos=(1035, 145))
-    c.edge([d_act["right"], (1035, d_act["cy"]), (1035, pub["cy"]), pub["left"]], dashed=True, color="#4F46E5", marker="arrowIndigo", label="Publish too", label_pos=(1065, 275), label_color="#4F46E5")
-    c.edge([d_act["bottom"], (d_act["cx"], cancel["cy"]), cancel["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(1035, 505))
+    c.edge([d_act["top"], (d_act["cx"], crate["cy"]), crate["left"]], label="Crate only", label_pos=(1075, 145))
+    c.edge([d_act["right"], (1075, d_act["cy"]), (1075, pub["cy"]), pub["left"]], dashed=True, color="#4F46E5", marker="arrowIndigo", label="Publish too", label_pos=(1100, 275), label_color="#4F46E5")
+    c.edge([d_act["bottom"], (d_act["cx"], cancel["cy"]), cancel["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(1075, 505))
     c.edge([cancel["right"], wayout["left"]], dashed=True, color="#64748B", marker="arrowMuted")
 
-    # Merge Crate and Publish cleanly at diamond's exact left vertex (y = d_auth["cy"])
-    c.edge([crate["right"], (1415, crate["cy"]), (1415, d_auth["cy"]), d_auth["left"]])
-    c.edge([pub["right"], (1415, pub["cy"]), (1415, d_auth["cy"])], dashed=True, color="#4F46E5", arrow=False)
+    # Merge Crate and Publish cleanly at diamond's exact left vertex
+    c.edge([crate["right"], (1455, crate["cy"]), (1455, d_auth["cy"]), d_auth["left"]])
+    c.edge([pub["right"], (1455, pub["cy"]), (1455, d_auth["cy"])], dashed=True, color="#4F46E5", arrow=False)
 
-    c.edge([d_auth["right"], success["left"]], color="#16A34A", marker="arrowGreen", label="Yes", label_pos=(1665, 182), label_color="#16A34A")
-    c.edge([d_auth["bottom"], auth["top"]], dashed=True, color="#D97706", marker="arrowAmber", label="No", label_pos=(1540, 276), label_color="#92400E")
-    c.edge([auth["right"], (success["cx"], auth["cy"]), success["bottom"]], color="#16A34A", marker="arrowGreen", label="Signed in", label_pos=(1815, 295), label_color="#16A34A")
-    c.edge([auth["bottom"], (auth["cx"], wayout_auth["cy"]), wayout_auth["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(1622, wayout_auth["cy"]))
+    c.edge([d_auth["right"], success["left"]], color="#16A34A", marker="arrowGreen", label="Yes", label_pos=(1705, 182), label_color="#16A34A")
+    c.edge([d_auth["bottom"], auth["top"]], dashed=True, color="#D97706", marker="arrowAmber", label="No", label_pos=(1580, 276), label_color="#92400E")
+    c.edge([auth["right"], (success["cx"], auth["cy"]), success["bottom"]], color="#16A34A", marker="arrowGreen", label="Signed in", label_pos=(1865, 295), label_color="#16A34A")
+    c.edge([auth["bottom"], (auth["cx"], wayout_auth["cy"]), wayout_auth["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(1665, wayout_auth["cy"]))
     return c
 
 
 # =========================================================================
-# 13. UFD-4: Sign-In, Sign-Up & Draft Preservation Flow
+# 13. UFD-4: Sign-In, Sign-Up, and Draft Preservation Flow
 # =========================================================================
 def build_ufd_4() -> SvgCanvas:
-    c = SvgCanvas(1610, 560, "UFD-4: Sign-In, Sign-Up & Draft Preservation Flow (Auth Modal -> S5 / S2)", "UFD-4 · Auth")
-    start = c.box(145, 265, ["Start: Guest clicks Save (S4),", "Crate (S1), or Report (S3)"], "start", min_w=205, min_h=54, pill=True, bold=True)
-    auth = c.box(425, 265, ["Screen · Auth Modal", "Sign In / Sign Up · draft kept"], "screen_auth", min_w=210, left_stripe="#D97706", bold_first=True)
-    d_choice = c.diamond(655, 265, ["Choice in", "Auth Modal?"], "dec", min_w=155, min_h=92)
+    c = SvgCanvas(1660, 595, "UFD-4: Sign-In, Sign-Up, and Draft Preservation Flow (S5 -> S6 / S3)", "UFD-4 · Auth")
+    start = c.box(165, 285, ["Start: Guest clicks Save (S4),", "My Crate (S1–S3), or Report (S7)"], "start", min_w=220, min_h=54, pill=True, bold=True)
+    auth = c.box(450, 285, ["Screen · Auth Modal (S5)", "Sign Up / Sign In, draft kept"], "screen_auth", min_w=210, left_stripe="#D97706", bold_first=True)
+    d_choice = c.diamond(680, 285, ["Choice in", "Auth Modal?"], "dec", min_w=155, min_h=92)
 
-    signin = c.box(905, 200, ["Enter email & password,", "click \"Sign In\""], "action", min_w=195, bold=True)
-    signup = c.box(905, 325, ["Switch to \"Sign Up\",", "enter details & submit"], "action_pub", min_w=195, bold=True)
-    cancel = c.box(905, 465, ["Click \"Cancel\" / close"], "action_alt", min_w=175, bold=True)
-    wayout = c.box(1235, 465, ["Way Out: Stay guest", "(return to S1, S3, or S4 with draft)"], "out", min_w=230, min_h=54, pill=True, bold=True)
+    signin = c.box(930, 220, ["Enter email and password,", "click \"Sign In\""], "action", min_w=195, bold=True)
+    signup = c.box(930, 345, ["Switch to \"Sign Up\",", "enter details, submit"], "action_pub", min_w=195, bold=True)
+    cancel = c.box(930, 485, ["Click \"Continue as guest\""], "action_alt", min_w=185, bold=True)
+    wayout = c.box(1265, 485, ["Way Out: Stay guest (return to", "S1–S4, or S7 with draft)"], "out", min_w=230, min_h=54, pill=True, bold=True)
 
-    err = c.box(1170, 95, ["Fix inline error", "(wrong password / email taken)"], "action_err", min_w=215, bold=True)
-    d_ok = c.diamond(1170, 262, ["Auth", "succeeds?"], "dec", min_w=145, min_h=88)
-    success = c.box(1445, 262, ["Success: Signed in & pending", "action completed (S5 or S2)"], "ok", min_w=225, min_h=54, pill=True, bold=True)
+    err = c.box(1195, 115, ["Fix inline error", "(wrong password / email taken)"], "action_err", min_w=215, bold=True)
+    d_ok = c.diamond(1195, 282, ["Auth", "succeeds?"], "dec", min_w=145, min_h=88)
+    success = c.box(1480, 282, ["Success: Signed in, pending", "action completed (S6 or S3)"], "ok", min_w=230, min_h=54, pill=True, bold=True)
 
     c.edge([start["right"], auth["left"]])
     c.edge([auth["right"], d_choice["left"]])
 
-    c.edge([d_choice["top"], (d_choice["cx"], signin["cy"]), signin["left"]], label="Sign in", label_pos=(755, 200))
-    c.edge([d_choice["right"], (760, d_choice["cy"]), (760, signup["cy"]), signup["left"]], dashed=True, color="#4F46E5", marker="arrowIndigo", label="Sign up", label_pos=(760, 325), label_color="#4F46E5")
-    c.edge([d_choice["bottom"], (d_choice["cx"], cancel["cy"]), cancel["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(755, 465))
+    c.edge([d_choice["top"], (d_choice["cx"], signin["cy"]), signin["left"]], label="Sign in", label_pos=(780, 220))
+    c.edge([d_choice["right"], (785, d_choice["cy"]), (785, signup["cy"]), signup["left"]], dashed=True, color="#4F46E5", marker="arrowIndigo", label="Sign up", label_pos=(785, 345), label_color="#4F46E5")
+    c.edge([d_choice["bottom"], (d_choice["cx"], cancel["cy"]), cancel["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(780, 485))
     c.edge([cancel["right"], wayout["left"]], dashed=True, color="#64748B", marker="arrowMuted")
 
-    # Merge Sign In and Sign Up cleanly at diamond's exact left vertex
-    c.edge([signin["right"], (1050, signin["cy"]), (1050, d_ok["cy"]), d_ok["left"]])
-    c.edge([signup["right"], (1050, signup["cy"]), (1050, d_ok["cy"])], dashed=True, color="#4F46E5", arrow=False)
+    c.edge([signin["right"], (1075, signin["cy"]), (1075, d_ok["cy"]), d_ok["left"]])
+    c.edge([signup["right"], (1075, signup["cy"]), (1075, d_ok["cy"])], dashed=True, color="#4F46E5", arrow=False)
 
-    c.edge([d_ok["right"], success["left"]], color="#16A34A", marker="arrowGreen", label="Yes", label_pos=(1285, 236), label_color="#16A34A")
-    c.edge([d_ok["top"], err["bottom"]], dashed=True, color="#DC2626", marker="arrowRed", label="No", label_pos=(1170, 172), label_color="#DC2626")
-    # Retry routed cleanly across the top lane above Sign In (zero crossings!)
+    c.edge([d_ok["right"], success["left"]], color="#16A34A", marker="arrowGreen", label="Yes", label_pos=(1310, 256), label_color="#16A34A")
+    c.edge([d_ok["top"], err["bottom"]], dashed=True, color="#DC2626", marker="arrowRed", label="No", label_pos=(1195, 192), label_color="#DC2626")
     c.edge(
         [err["left"], (auth["cx"], err["cy"]), auth["top"]],
         dashed=True, color="#DC2626", marker="arrowRed",
-        label="retry or switch tab", label_pos=(740, err["cy"]), label_color="#DC2626",
+        label="retry or switch tab", label_pos=(765, err["cy"]), label_color="#DC2626",
     )
     return c
 
@@ -1233,39 +1397,38 @@ def build_ufd_4() -> SvgCanvas:
 # 14. UFD-5: Issue Reporting Flow
 # =========================================================================
 def build_ufd_5() -> SvgCanvas:
-    c = SvgCanvas(1955, 575, "UFD-5: Issue Reporting Flow (S2 -> S3 · User Perspective)", "UFD-5 · Report Issue")
-    start = c.box(125, 245, ["Start: Click \"Report Issue\"", "in Track View (S2)"], "start", min_w=185, min_h=54, pill=True, bold=True)
-    s3 = c.box(420, 245, ["Screen · Report Modal (S3)", "Tagging error · Spam / broken · note"], "screen_empty", min_w=215, left_stripe="#334155", bold_first=True)
-    d_type = c.diamond(695, 245, ["Report choice", "in S3?"], "dec", min_w=155, min_h=92)
+    c = SvgCanvas(2050, 590, "UFD-5: Issue Reporting Flow (S3 -> S7 · User Perspective)", "UFD-5 · Report Issue")
+    start = c.box(142, 245, ["Start: Click \"Report Issue\"", "in Track View (S3)"], "start", min_w=190, min_h=54, pill=True, bold=True)
+    s7 = c.box(473, 245, ["Screen · Report Modal (S7)", "Tagging error, Spam / broken source, optional note"], "screen_empty", min_w=275, left_stripe="#334155", bold_first=True)
+    d_type = c.diamond(791, 245, ["Report choice", "in S7?"], "dec", min_w=155, min_h=92)
 
-    tag_err = c.box(1065, 145, ["Select wrong tag or bound", "& add optional note"], "action", min_w=215, bold=True)
-    spam = c.box(1065, 265, ["Flag as spam or broken source", "& add optional note"], "action", min_w=225, bold=True)
-    cancel = c.box(1065, 505, ["Click \"Cancel\""], "action_alt", min_w=155, bold=True)
-    wayout = c.box(1355, 505, ["Way Out: Discard &", "return to Track View (S2)"], "out", min_w=195, min_h=54, pill=True, bold=True)
+    tag_err = c.box(1146, 145, ["Select wrong tag or bound"], "action", min_w=215, bold=True)
+    spam = c.box(1146, 265, ["Flag as spam or broken source"], "action", min_w=225, bold=True)
+    cancel = c.box(1146, 505, ["Click \"Cancel\""], "action_alt", min_w=155, bold=True)
+    wayout = c.box(1436, 505, ["Way Out: Discard and", "return to Track View (S3)"], "out", min_w=195, min_h=54, pill=True, bold=True)
 
-    sub = c.box(1345, 205, ["Click \"Submit Report\""], "action", min_w=165, bold=True)
-    d_auth = c.diamond(1535, 205, ["Signed", "in?"], "dec", min_w=130, min_h=84)
-    auth = c.box(1535, 345, ["Sub-flow · Auth Modal (UFD-4)", "Sign in · report kept"], "screen_auth", min_w=205, left_stripe="#D97706", bold_first=True)
-    wayout_auth = c.box(1810, 420, ["Way Out: Stay guest", "(return to S3 with draft)"], "out", min_w=215, min_h=54, pill=True, bold=True)
-    success = c.box(1810, 205, ["Success: Report sent", "(return to Track View S2)"], "ok", min_w=175, min_h=54, pill=True, bold=True)
+    sub = c.box(1426, 205, ["Click \"Submit report\""], "action", min_w=165, bold=True)
+    d_auth = c.diamond(1616, 205, ["Signed", "in?"], "dec", min_w=130, min_h=84)
+    auth = c.box(1616, 345, ["Sub-flow · Auth Modal (S5 / UFD-4)", "Sign in, report kept"], "screen_auth", min_w=225, left_stripe="#D97706", bold_first=True)
+    wayout_auth = c.box(1896, 420, ["Way Out: Stay guest", "(return to S7 with draft)"], "out", min_w=215, min_h=54, pill=True, bold=True)
+    success = c.box(1896, 205, ["Success: Report sent", "(return to Track View S3)"], "ok", min_w=185, min_h=54, pill=True, bold=True)
 
-    c.edge([start["right"], s3["left"]])
-    c.edge([s3["right"], d_type["left"]])
+    c.edge([start["right"], s7["left"]])
+    c.edge([s7["right"], d_type["left"]])
 
-    c.edge([d_type["top"], (d_type["cx"], tag_err["cy"]), tag_err["left"]], label="Tagging error", label_pos=(845, 145))
-    c.edge([d_type["right"], (820, d_type["cy"]), (820, spam["cy"]), spam["left"]], label="Spam / broken", label_pos=(875, 265))
-    c.edge([d_type["bottom"], (d_type["cx"], cancel["cy"]), cancel["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(845, 505))
+    c.edge([d_type["top"], (d_type["cx"], tag_err["cy"]), tag_err["left"]], label="Tagging error", label_pos=(941, 145))
+    c.edge([d_type["right"], (916, d_type["cy"]), (916, spam["cy"]), spam["left"]], label="Spam / broken", label_pos=(966, 265))
+    c.edge([d_type["bottom"], (d_type["cx"], cancel["cy"]), cancel["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(941, 505))
     c.edge([cancel["right"], wayout["left"]], dashed=True, color="#64748B", marker="arrowMuted")
 
-    # Merge Tagging error and Spam / broken cleanly at sub["left"]
-    c.edge([tag_err["right"], (1220, tag_err["cy"]), (1220, sub["cy"]), sub["left"]])
-    c.edge([spam["right"], (1220, spam["cy"]), (1220, sub["cy"])], arrow=False)
+    c.edge([tag_err["right"], (1301, tag_err["cy"]), (1301, sub["cy"]), sub["left"]])
+    c.edge([spam["right"], (1301, spam["cy"]), (1301, sub["cy"])], arrow=False)
     c.edge([sub["right"], d_auth["left"]])
 
-    c.edge([d_auth["right"], success["left"]], color="#16A34A", marker="arrowGreen", label="Yes", label_pos=(1655, 182), label_color="#16A34A")
-    c.edge([d_auth["bottom"], auth["top"]], dashed=True, color="#D97706", marker="arrowAmber", label="No", label_pos=(1535, 276), label_color="#92400E")
-    c.edge([auth["right"], (success["cx"], auth["cy"]), success["bottom"]], color="#16A34A", marker="arrowGreen", label="Signed in", label_pos=(1810, 295), label_color="#16A34A")
-    c.edge([auth["bottom"], (auth["cx"], wayout_auth["cy"]), wayout_auth["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(1618, wayout_auth["cy"]))
+    c.edge([d_auth["right"], success["left"]], color="#16A34A", marker="arrowGreen", label="Yes", label_pos=(1741, 182), label_color="#16A34A")
+    c.edge([d_auth["bottom"], auth["top"]], dashed=True, color="#D97706", marker="arrowAmber", label="No", label_pos=(1616, 276), label_color="#92400E")
+    c.edge([auth["right"], (success["cx"], auth["cy"]), success["bottom"]], color="#16A34A", marker="arrowGreen", label="Signed in", label_pos=(1896, 295), label_color="#16A34A")
+    c.edge([auth["bottom"], (auth["cx"], wayout_auth["cy"]), wayout_auth["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Cancel", label_pos=(1701, wayout_auth["cy"]))
     return c
 
 
@@ -1273,24 +1436,23 @@ def build_ufd_5() -> SvgCanvas:
 # 15. UFD-6: Issue Moderation Flow
 # =========================================================================
 def build_ufd_6() -> SvgCanvas:
-    c = SvgCanvas(1825, 580, "UFD-6: Issue Moderation Flow (S6 · Moderator Perspective)", "UFD-6 · Moderation")
-    start = c.box(115, 260, ["Start: Select report", "in Queue (S6)"], "start", min_w=160, min_h=54, pill=True, bold=True)
-    s6 = c.box(375, 260, ["Screen · Report Review (S6)", "Player · reported type · note"], "screen_mod", min_w=205, left_stripe="#1E293B", bold_first=True)
-    aud = c.box(635, 260, ["Audition passage &", "inspect reported tags"], "action", min_w=185, bold=True)
+    c = SvgCanvas(1835, 585, "UFD-6: Issue Moderation Flow (S8 · Moderator Perspective)", "UFD-6 · Moderation")
+    start = c.box(115, 260, ["Start: Select report", "in Queue (S8)"], "start", min_w=160, min_h=54, pill=True, bold=True)
+    s8 = c.box(375, 260, ["Screen · Report Review (S8)", "Player, reported type, note"], "screen_mod", min_w=205, left_stripe="#1E293B", bold_first=True)
+    aud = c.box(635, 260, ["Audition passage and", "inspect reported tags"], "action", min_w=185, bold=True)
     d_act = c.diamond(845, 260, ["Action on", "report?"], "dec", min_w=145, min_h=90)
 
-    # 3 branches from d_act
     d_res = c.diamond(1080, 160, ["Fix or", "remove?"], "dec", min_w=135, min_h=86)
-    fix = c.box(1395, 105, ["Edit tags / bounds &", "click \"Apply Fix\""], "action", min_w=185, bold=True)
-    rem = c.box(1395, 225, ["Confirm & click", "\"Remove Passage\""], "action", min_w=185, bold=True)
+    fix = c.box(1395, 105, ["Edit tags or bounds,", "click \"Apply Fix\""], "action", min_w=185, bold=True)
+    rem = c.box(1395, 225, ["Confirm and click", "\"Remove Passage\""], "action", min_w=185, bold=True)
 
     dismiss = c.box(1225, 335, ["Click \"Dismiss Report\""], "action", min_w=185, bold=True)
     back = c.box(1085, 465, ["Click \"Back to Queue\""], "action_alt", min_w=185, bold=True)
-    wayout = c.box(1435, 465, ["Way Out: Leave pending", "(return to Queue S6)"], "out", min_w=185, min_h=54, pill=True, bold=True)
-    success = c.box(1685, 225, ["Success: Report resolved", "(return to Queue S6)"], "ok", min_w=175, min_h=54, pill=True, bold=True)
+    wayout = c.box(1435, 465, ["Way Out: Leave pending", "(return to Queue S8)"], "out", min_w=185, min_h=54, pill=True, bold=True)
+    success = c.box(1690, 225, ["Success: Report resolved", "(return to Queue S8)"], "ok", min_w=175, min_h=54, pill=True, bold=True)
 
-    c.edge([start["right"], s6["left"]])
-    c.edge([s6["right"], aud["left"]])
+    c.edge([start["right"], s8["left"]])
+    c.edge([s8["right"], aud["left"]])
     c.edge([aud["right"], d_act["left"]])
 
     c.edge([d_act["top"], (d_act["cx"], d_res["cy"]), d_res["left"]], label="Valid issue", label_pos=(935, 160))
@@ -1311,28 +1473,28 @@ def build_ufd_6() -> SvgCanvas:
 # 16. UFD-7: Personal Crate Management Flow
 # =========================================================================
 def build_ufd_7() -> SvgCanvas:
-    c = SvgCanvas(1960, 620, "UFD-7: Personal Crate Management Flow (S5 · User Perspective)", "UFD-7 · Crate Management")
-    start = c.box(115, 270, ["Start: Open Personal", "Crate (S5)"], "start", min_w=165, min_h=54, pill=True, bold=True)
-    s5 = c.box(385, 270, ["Screen · Personal Crate (S5)", "Passages, crates & private notes"], "screen", min_w=215, left_stripe="#1D4ED8", bold_first=True)
+    c = SvgCanvas(1990, 620, "UFD-7: Personal Crate Management Flow (S6 · User Perspective)", "UFD-7 · Crate Management")
+    start = c.box(115, 270, ["Start: Open", "My Crate (S6)"], "start", min_w=155, min_h=54, pill=True, bold=True)
+    s6 = c.box(385, 270, ["Screen · My Crate (S6)", "Passages, crates, private notes"], "screen", min_w=215, left_stripe="#1D4ED8", bold_first=True)
     d_empty = c.diamond(645, 270, ["Saved items", "exist?"], "dec", min_w=145, min_h=90)
 
     browse = c.box(865, 205, ["Browse crates or", "select passage"], "action", min_w=180, bold=True)
-    d_act = c.diamond(1090, 205, ["Action in", "Crate (S5)?"], "dec", min_w=145, min_h=90)
+    d_act = c.diamond(1090, 205, ["Action in", "Crate (S6)?"], "dec", min_w=145, min_h=90)
     d_edit = c.diamond(1345, 155, ["Edit or", "remove?"], "dec", min_w=135, min_h=84)
-    edit = c.box(1595, 105, ["Create / rename crate or", "edit private note & save"], "action", min_w=195, bold=True)
-    rem = c.box(1595, 205, ["Confirm & click", "\"Remove from Crate\""], "action", min_w=185, bold=True)
-    success = c.box(1845, 155, ["Success: Crate updated", "(stay in S5)"], "ok", min_w=155, min_h=54, pill=True, bold=True)
+    edit = c.box(1600, 105, ["Create or rename crate, or", "edit private note and save"], "action", min_w=205, bold=True)
+    rem = c.box(1600, 205, ["Confirm and click", "\"Remove from Crate\""], "action", min_w=185, bold=True)
+    success = c.box(1855, 155, ["Success: Crate updated", "(stay in S6)"], "ok", min_w=160, min_h=54, pill=True, bold=True)
 
     open_item = c.box(1400, 315, ["Click saved passage card"], "action", min_w=190, bold=True)
-    out_s2 = c.box(1825, 315, ["Way Out: Open", "Track View (S2)"], "out", min_w=150, min_h=54, pill=True, bold=True)
+    out_s3 = c.box(1835, 315, ["Way Out: Open", "Track View (S3)"], "out", min_w=155, min_h=54, pill=True, bold=True)
 
     back = c.box(1400, 420, ["Click \"Back to Discovery\""], "action_alt", min_w=190, bold=True)
     empty = c.box(865, 515, ["Screen · Empty Crate", "No saved passages yet"], "screen_empty", min_w=195, left_stripe="#334155", bold_first=True)
     explore = c.box(1145, 515, ["Click \"Browse Discovery\""], "action_alt", min_w=185, bold=True)
-    out_s1 = c.box(1825, 468, ["Way Out: Open", "Discovery (S1)"], "out", min_w=150, min_h=54, pill=True, bold=True)
+    out_s2 = c.box(1835, 468, ["Way Out: Open", "Discovery (S2)"], "out", min_w=155, min_h=54, pill=True, bold=True)
 
-    c.edge([start["right"], s5["left"]])
-    c.edge([s5["right"], d_empty["left"]])
+    c.edge([start["right"], s6["left"]])
+    c.edge([s6["right"], d_empty["left"]])
 
     # Yes
     c.edge([d_empty["top"], (d_empty["cx"], browse["cy"]), browse["left"]], label="Yes", label_pos=(695, 205))
@@ -1345,15 +1507,15 @@ def build_ufd_7() -> SvgCanvas:
     c.edge([rem["right"], (success["cx"], rem["cy"]), success["bottom"]], color="#16A34A", marker="arrowGreen")
 
     c.edge([d_act["right"], (1220, d_act["cy"]), (1220, open_item["cy"]), open_item["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Audition item", label_pos=(1225, 290))
-    c.edge([open_item["right"], out_s2["left"]], dashed=True, color="#64748B", marker="arrowMuted")
+    c.edge([open_item["right"], out_s3["left"]], dashed=True, color="#64748B", marker="arrowMuted")
 
     c.edge([d_act["bottom"], (d_act["cx"], back["cy"]), back["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="Leave crate", label_pos=(1215, 420))
-    c.edge([back["right"], (1635, back["cy"]), (1635, 456), (out_s1["left"][0], 456)], dashed=True, color="#64748B", marker="arrowMuted")
+    c.edge([back["right"], (1645, back["cy"]), (1645, 456), (out_s2["left"][0], 456)], dashed=True, color="#64748B", marker="arrowMuted")
 
     # No -> Empty Crate
     c.edge([d_empty["bottom"], (d_empty["cx"], empty["cy"]), empty["left"]], dashed=True, color="#64748B", marker="arrowMuted", label="No", label_pos=(695, 515))
     c.edge([empty["right"], explore["left"]], dashed=True, color="#64748B", marker="arrowMuted")
-    c.edge([explore["right"], (1635, explore["cy"]), (1635, 480), (out_s1["left"][0], 480)], dashed=True, color="#64748B", marker="arrowMuted")
+    c.edge([explore["right"], (1645, explore["cy"]), (1645, 480), (out_s2["left"][0], 480)], dashed=True, color="#64748B", marker="arrowMuted")
     return c
 
 
@@ -1361,22 +1523,22 @@ def build_ufd_7() -> SvgCanvas:
 # Registry, SVG/PNG Export, and Standalone HTML Generation
 # =========================================================================
 DIAGRAMS = [
-    ("01", "UML", "uml/01_uml_activity_1_discovery", "UML Activity-1: Passage Discovery & Filtering", "Main Process M1 (System Only): query normalization, Tier-1/Tier-2 filtering, sorting, and empty-state handling.", build_uml_activity_1),
-    ("02", "UML", "uml/02_uml_activity_2_playback", "UML Activity-2: Sub-Track Playback & Auto-Looping", "Main Process M2 (System Only): metadata fetch, YouTube IFrame setup, unavailability notice, and boundary loop.", build_uml_activity_2),
-    ("03", "UML", "uml/03_uml_activity_3_save_publish", "UML Activity-3: Save & Publish Passage", "Main Process M3 (System Only · Model A): auth gate, 4–30 s validation, Personal Crate storage with private note, optional Public Catalog indexing.", build_uml_activity_3),
-    ("04", "UML", "uml/04_uml_activity_4_moderation", "UML Activity-4: Issue Moderation", "Secondary Process S3 (System Only): executes moderator decision (dismiss vs fix tags/bounds vs remove spam/broken source) and resolves report.", build_uml_activity_4),
+    ("01", "UML", "uml/01_uml_activity_1_discovery", "UML Activity-1: Passage Discovery and Filtering", "Main Process M1 (System Only): query normalization, database filtering by query and tags, sorting, and empty-state handling.", build_uml_activity_1),
+    ("02", "UML", "uml/02_uml_activity_2_playback", "UML Activity-2: Sub-Track Playback and Auto-Looping", "Main Process M2 (System Only): metadata fetch, YouTube IFrame setup, unavailability notice, and boundary loop.", build_uml_activity_2),
+    ("03", "UML", "uml/03_uml_activity_3_save_publish", "UML Activity-3: Save and Publish Passage", "Main Process M3 (System Only): auth gate, 4–30 s bound and tag validation, Personal Crate storage with private note, optional Public Catalog indexing.", build_uml_activity_3),
+    ("04", "UML", "uml/04_uml_activity_4_moderation", "UML Activity-4: Issue Moderation", "Secondary Process SP1 (System Only): executes moderator decision (dismiss vs. fix tags/bounds vs. remove spam/broken source) and resolves report.", build_uml_activity_4),
     ("05", "UML", "uml/05_uml_use_case", "UML Use Case Diagram — Sample Browser", "3 actors on left (Unauthorized User, Authorized User, Moderator --|> Authorized User), YouTube IFrame API on right, «include» and «extend» links.", build_uml_use_case),
-    ("06", "UML", "uml/06_uml_sequence_1_search", "UML Sequence-1: Passage Search & Filtering", "Discovery UI -> Backend API -> Database with p95 <= 200 ms SLA, activation bars, and matches/empty alt fragment.", build_uml_sequence_1),
-    ("07", "UML", "uml/07_uml_sequence_2_playback", "UML Sequence-2: Cue Seeking & Auto-Loop", "Client-side YouTube IFrame API init YT.Player handshake, async onReady/onError events, user playback feedback, polling loop, and activation bars.", build_uml_sequence_2),
-    ("08", "UML", "uml/08_uml_sequence_3_save_publish", "UML Sequence-3: Save & Publish Passage", "Authenticated Model A save (precondition note) to Personal Crate with optional public catalog publish (private note excluded).", build_uml_sequence_3),
-    ("09", "UFD", "ufd/09_ufd_0_wireflow", "UFD-0: End-to-End Product Wireflow", "Screen wireflow S1 -> S2 -> S4 + Signed in? -> Auth Modal -> S5 -> Exit (4–30 s bounds, Report Issue).", build_ufd_0),
-    ("10", "UFD", "ufd/10_ufd_1_discovery", "UFD-1: Discovery & Search Flow (S1)", "Tag folders & query, Results found?, empty-state refinement/reset loop, Browse/Sort vs Shuffle -> Track View (S2).", build_ufd_1),
-    ("11", "UFD", "ufd/11_ufd_2_audition", "UFD-2: Track Audition & Auto-Loop Flow (S2)", "Stream availability branch, auto-loop & 4–30 s bounds adjustment loop, Passage fits? -> Save/Tag (S4) or Discovery (S1).", build_ufd_2),
-    ("12", "UFD", "ufd/12_ufd_3_tagging_save", "UFD-3: Passage Tagging, Crate Save & Publishing (S4 -> S5)", "Save choice (Crate only / Publish too / Cancel) merging into Signed in? -> Sub-flow Auth Modal (UFD-4) -> Crate (S5) or Cancel -> S2.", build_ufd_3),
-    ("13", "UFD", "ufd/13_ufd_4_auth", "UFD-4: Sign-In, Sign-Up & Draft Preservation", "Choice in Auth Modal (Sign in / Sign up / Cancel, no Forgot Password in MVP) -> Auth succeeds? -> S5/S2 or top-lane retry/stay guest.", build_ufd_4),
-    ("14", "UFD", "ufd/14_ufd_5_report_issue", "UFD-5: Issue Reporting Flow (S2 -> S3)", "Tagging error vs Spam / broken vs Cancel merging into Submit Report -> Signed in? -> Sub-flow Auth Modal (UFD-4) -> S2.", build_ufd_5),
-    ("15", "UFD", "ufd/15_ufd_6_moderation", "UFD-6: Issue Moderation Flow (S6)", "Moderator review: Valid issue (nested Fix tags/bounds vs Remove spam/broken) / Dismiss (false) / Skip -> Queue (S6).", build_ufd_6),
-    ("16", "UFD", "ufd/16_ufd_7_crate_management", "UFD-7: Personal Crate Management Flow (S5)", "Saved items exist? -> Browse crates or select passage -> Manage crate (Edit vs Remove) / Audition item (S2) / Leave crate (S1), plus Empty Crate path.", build_ufd_7),
+    ("06", "UML", "uml/06_uml_sequence_1_search", "UML Sequence-1: Passage Search and Filtering", "Discovery UI -> Backend API -> Database with p95 <= 200 ms SLA, activation bars, and matches/empty alt fragment.", build_uml_sequence_1),
+    ("07", "UML", "uml/07_uml_sequence_2_playback", "UML Sequence-2: Cue Seeking and Auto-Loop", "Client-side YouTube IFrame API init YT.Player handshake, async onReady/onError events, user playback feedback, polling loop, and activation bars.", build_uml_sequence_2),
+    ("08", "UML", "uml/08_uml_sequence_3_save_publish", "UML Sequence-3: Save and Publish Passage", "Authenticated private-first save (precondition note) to Personal Crate with optional public catalog publish (private note excluded).", build_uml_sequence_3),
+    ("09", "UFD", "ufd/09_ufd_0_wireflow", "UFD-0: End-to-End Product Wireflow", "Low-fidelity 2-row screen wireflow connecting S1 (Landing), S2 (Discovery), S3 (Track View), S4 (Tagging Modal), S5 (Auth Modal), and S6 (Personal Crate).", build_ufd_0),
+    ("10", "UFD", "ufd/10_ufd_1_discovery", "UFD-1: Discovery and Search Flow (S1 -> S2)", "Landing (S1) Search / Select Tags, Results found?, empty-state refinement loop, and Discovery (S2) Browse/Sort or Shuffle -> Track View (S3).", build_ufd_1),
+    ("11", "UFD", "ufd/11_ufd_2_audition", "UFD-2: Track Audition and Auto-Loop Flow (S3)", "Stream availability branch, auto-loop and 4–30 s bounds adjustment loop, Passage fits? -> Save / Tag passage (S4) or Discovery (S2).", build_ufd_2),
+    ("12", "UFD", "ufd/12_ufd_3_tagging_save", "UFD-3: Passage Tagging, Crate Save and Publishing (S4 -> S6)", "Save choice (Crate only / Publish too / Cancel -> Track View S3) merging into Signed in? -> Sub-flow Auth Modal (S5 / UFD-4) -> My Crate (S6) or Way Out: Stay guest (S4 with draft).", build_ufd_3),
+    ("13", "UFD", "ufd/13_ufd_4_auth", "UFD-4: Sign-In, Sign-Up, and Draft Preservation", "Choice in Auth Modal S5 (Sign in / Sign up / Continue as guest, no Forgot Password in MVP) -> Auth succeeds? -> S6/S3 or top-lane retry / stay guest.", build_ufd_4),
+    ("14", "UFD", "ufd/14_ufd_5_report_issue", "UFD-5: Issue Reporting Flow (S3 -> S7)", "Tagging error vs. Spam / broken source vs. Cancel (S3) merging into Submit report -> Signed in? -> Sub-flow Auth Modal (S5 / UFD-4) -> S3 or Way Out: Stay guest (S7 with draft).", build_ufd_5),
+    ("15", "UFD", "ufd/15_ufd_6_moderation", "UFD-6: Issue Moderation Flow (S8)", "Moderator review in S8: Valid issue (nested Fix tags/bounds vs. Remove spam/broken source) / Dismiss (false) / Back to Queue (S8).", build_ufd_6),
+    ("16", "UFD", "ufd/16_ufd_7_crate_management", "UFD-7: Personal Crate Management Flow (S6)", "Saved items exist? -> Browse crates or select passage -> Manage crate (Edit vs. Remove) / Audition item (S3) / Leave crate (S2), plus Empty Crate path.", build_ufd_7),
 ]
 
 
@@ -1386,7 +1548,7 @@ def export_svg_and_png(rel_path: str, svg_str: str, target_w: int = 3200):
     with open(svg_path, "w", encoding="utf-8") as f:
         f.write(svg_str)
     res = subprocess.run(
-        ["inkscape", svg_path, "-o", png_path, f"--export-width={target_w}"],
+        ["inkscape", svg_path, "--export-area-page", "-o", png_path, f"--export-width={target_w}"],
         capture_output=True,
         text=True,
     )
@@ -1403,7 +1565,7 @@ def build_html(legend_svg: str, rendered_items: List[Tuple[str, str, str, str, s
           <div class="diag-head">
             <div>
               <div class="diag-kicker">00 / LEGEND</div>
-              <h2>Notation &amp; Visual Hierarchy Legend</h2>
+              <h2>Notation and Visual Hierarchy Legend</h2>
               <p>UFD user-centered rules (Follow the user only, max 3 branches) and UML 2.5 quick reference.</p>
             </div>
             <button class="btn-export" onclick="exportSvg('legend', '00_legend.svg')">Export SVG</button>
@@ -1419,7 +1581,7 @@ def build_html(legend_svg: str, rendered_items: List[Tuple[str, str, str, str, s
             f'<a class="nav-item" href="#{sec_id}">'
             f'<span class="nav-num">{num}/16</span>'
             f'<span class="nav-tag {group.lower()}">{group}</span>'
-            f'<span class="nav-lbl">{esc(title.replace("UML ", "").replace("UFD-", "F"))}</span></a>'
+            f'<span class="nav-lbl">{esc(title.replace("UML ", ""))}</span></a>'
         )
         sections.append(
             f'''
@@ -1609,7 +1771,7 @@ def build_html(legend_svg: str, rendered_items: List[Tuple[str, str, str, str, s
   <aside class="sidebar">
     <div class="brand">
       <h1>Sample Browser Diagrams</h1>
-      <p>Normalized UML (01–08) &amp; UFD (09–16)<br/>Model A · 4–30 s passages</p>
+      <p>Normalized UML (01–08) and UFD (09–16)<br/>Private-first curation · 4–30 s passages</p>
     </div>
     <nav class="nav-list">
       {"".join(nav_links)}

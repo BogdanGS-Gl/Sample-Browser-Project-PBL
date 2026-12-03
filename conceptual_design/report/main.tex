@@ -10,6 +10,8 @@
 \usepackage{rotating}
 
 % Sequential chapter-based numbering for figures and tables: Figure X.Y - Title
+\counterwithout{figure}{section}
+\counterwithout{table}{section}
 \counterwithin{figure}{chapter}
 \counterwithin{table}{chapter}
 \renewcommand{\thefigure}{\thechapter.\arabic{figure}}

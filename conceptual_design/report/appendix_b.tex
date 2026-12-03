@@ -1,98 +1,89 @@
 \chapter*{Appendix B: User Flow Diagrams}
+\phantomsection
 \addcontentsline{toc}{chapter}{Appendix B: User Flow Diagrams}
+\makeatletter\def\@currentlabel{B}\makeatother
 \label{sec:appendix_b}
 
 \renewcommand{\thefigure}{B.\arabic{figure}}
 \setcounter{figure}{0}
 
-This appendix provides detailed navigational specifications for all operational user flows within Sample Browser, expanding upon the overview in Section 2.4.3. User Flow Diagrams (UFDs) adhere strictly to user-centered interaction principles ("follow the user only", max 3 outgoing branches per decision diamond): each node represents a visible screen, modal overlay, or user action, with backend internals abstracted away. Figures B.1 through B.8 trace the complete flow set (UFD-0 through UFD-7):
+This appendix provides detailed navigational specifications for the modular user flows within Sample Browser, expanding upon the End-to-End Product Wireflow (UFD-0) presented in Section~\ref{sec:user_flows}. User Flow Diagrams (UFDs) adhere strictly to user-centered interaction principles ("follow the user only", max 3 outgoing branches per decision diamond): each node represents a visible screen, modal overlay, or user action, with backend internals abstracted away. Figures B.1 through B.7 trace the seven operational sub-flows (UFD-1 through UFD-7):
 \begin{itemize}
-    \item \textbf{Figure B.1 (UFD-0):} End-to-End Product Wireflow connecting S1, S2, S4, Auth Modal, and S5.
-    \item \textbf{Figure B.2 (UFD-1):} Discovery \& Search Flow (S1): tag folders, empty-state refinement loop, and Browse/Sort vs. Shuffle.
-    \item \textbf{Figure B.3 (UFD-2):} Track Audition \& Auto-Loop Flow (S2): stream availability check, auto-loop/bounds adjustment (4--30 s), and S4 transition.
-    \item \textbf{Figure B.4 (UFD-3):} Passage Tagging, Crate Save \& Publishing Flow (S4 $\rightarrow$ S5): Crate only vs. Publish too (note stays private) and auth gate.
-    \item \textbf{Figure B.5 (UFD-4):} Sign-In, Sign-Up \& Draft Preservation Flow (Auth Modal $\rightarrow$ S5): login/signup, inline error recovery, and guest return.
-    \item \textbf{Figure B.6 (UFD-5):} Issue Reporting Flow (S2 $\rightarrow$ S3): Tagging error vs. Spam reporting, submission, and auth gate.
-    \item \textbf{Figure B.7 (UFD-6):} Issue Moderation Flow (S6): Moderator review, nested Fix tags/bounds vs. Remove spam, Dismiss, and Queue return.
-    \item \textbf{Figure B.8 (UFD-7):} Personal Crate Management Flow (S5): Crate editing/removal, re-auditioning in S2, empty crate state, and Discovery return.
+    \item \textbf{Figure B.1 (UFD-1):} Discovery and Search Flow (S1 $\rightarrow$ S2): Landing tag folders and search bar, empty-state refinement loop, and Browse/Sort vs. Shuffle into Track View (S3).
+    \item \textbf{Figure B.2 (UFD-2):} Track Audition and Auto-Loop Flow (S3): stream availability check, auto-loop/bounds adjustment (4--30 s), and S4 transition.
+    \item \textbf{Figure B.3 (UFD-3):} Passage Tagging, Crate Save and Publishing Flow (S4 $\rightarrow$ S6): Save to crate vs. Publish to public catalog (note stays private) and auth gate.
+    \item \textbf{Figure B.4 (UFD-4):} Sign-In, Sign-Up, and Draft Preservation Flow (S5 $\rightarrow$ S6 / S3): sign-up/sign-in, inline error recovery, and guest return with draft.
+    \item \textbf{Figure B.5 (UFD-5):} Issue Reporting Flow (S3 $\rightarrow$ S7): Tagging error vs. Spam / broken source reporting, submission, and auth gate.
+    \item \textbf{Figure B.6 (UFD-6):} Issue Moderation Flow (S8): Moderator review, nested Fix tags/bounds vs. Remove spam/broken source, Dismiss, and Queue return.
+    \item \textbf{Figure B.7 (UFD-7):} Personal Crate Management Flow (S6): Crate editing/removal, re-auditioning in S3, empty crate state, and Discovery (S2) return.
 \end{itemize}
 
 \clearpage
 
-\section*{B.1. End-to-End Product Wireflow (UFD-0)}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/09_ufd_0_wireflow.png}
-    \caption{User flow: End-to-End Product Wireflow (UFD-0)}
-    \label{fig:ufd_f0}
-\end{figure}
-
-\clearpage
-
-\section*{B.2. Discovery and Search Flow (UFD-1)}
+\section*{B.1. Discovery and Search Flow (UFD-1)}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/10_ufd_1_discovery.png}
-    \caption{User flow: UFD-1 Discovery \& Search (S1)}
+    \caption{User flow: UFD-1 Discovery and Search (S1 $\rightarrow$ S2)}
     \label{fig:ufd_f1}
 \end{figure}
 
 \clearpage
 
-\section*{B.3. Track Audition and Auto-Loop Flow (UFD-2)}
+\section*{B.2. Track Audition and Auto-Loop Flow (UFD-2)}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/11_ufd_2_audition.png}
-    \caption{User flow: UFD-2 Track Audition \& Auto-Loop (S2)}
+    \caption{User flow: UFD-2 Track Audition and Auto-Loop (S3)}
     \label{fig:ufd_f2}
 \end{figure}
 
 \clearpage
 
-\section*{B.4. Passage Tagging, Crate Save and Publishing Flow (UFD-3)}
+\section*{B.3. Passage Tagging, Crate Save and Publishing Flow (UFD-3)}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/12_ufd_3_tagging_save.png}
-    \caption{User flow: UFD-3 Tagging, Crate Save \& Publishing (S4 $\rightarrow$ S5)}
+    \caption{User flow: UFD-3 Tagging, Crate Save and Publishing (S4 $\rightarrow$ S6)}
     \label{fig:ufd_f3}
 \end{figure}
 
 \clearpage
 
-\section*{B.5. Sign-In, Sign-Up and Draft Preservation Flow (UFD-4)}
+\section*{B.4. Sign-In, Sign-Up, and Draft Preservation Flow (UFD-4)}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/13_ufd_4_auth.png}
-    \caption{User flow: UFD-4 Auth Modal \& Draft Preservation}
+    \caption{User flow: UFD-4 Auth Modal (S5) and Draft Preservation}
     \label{fig:ufd_f4}
 \end{figure}
 
 \clearpage
 
-\section*{B.6. Issue Reporting Flow (UFD-5)}
+\section*{B.5. Issue Reporting Flow (UFD-5)}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/14_ufd_5_report_issue.png}
-    \caption{User flow: UFD-5 Issue Reporting (S2 $\rightarrow$ S3)}
+    \caption{User flow: UFD-5 Issue Reporting (S3 $\rightarrow$ S7)}
     \label{fig:ufd_f5}
 \end{figure}
 
 \clearpage
 
-\section*{B.7. Issue Moderation Flow (UFD-6)}
+\section*{B.6. Issue Moderation Flow (UFD-6)}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/15_ufd_6_moderation.png}
-    \caption{User flow: UFD-6 Issue Moderation (S6)}
+    \caption{User flow: UFD-6 Issue Moderation (S8)}
     \label{fig:ufd_f6}
 \end{figure}
 
 \clearpage
 
-\section*{B.8. Personal Crate Management Flow (UFD-7)}
+\section*{B.7. Personal Crate Management Flow (UFD-7)}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/ufd/16_ufd_7_crate_management.png}
-    \caption{User flow: UFD-7 Personal Crate Management (S5)}
+    \caption{User flow: UFD-7 Personal Crate Management (S6)}
     \label{fig:ufd_f7}
 \end{figure}

@@ -1,5 +1,7 @@
 \chapter*{Appendix A: Sequence Diagrams}
+\phantomsection
 \addcontentsline{toc}{chapter}{Appendix A: Sequence Diagrams}
+\makeatletter\def\@currentlabel{A}\makeatother
 \label{sec:appendix_a}
 
 \renewcommand{\thefigure}{A.\arabic{figure}}
@@ -18,7 +20,7 @@ Figure~\ref{fig:seq_search} formalizes the end-to-end asynchronous query lifecyc
 \vspace{0.8cm}
 
 \section*{A.2. Cue Seeking and Auto-Loop}
-Figure~\ref{fig:seq_cue_loop} details client-side communication between the Track View UI, the Backend API, and the official YouTube IFrame Player sandbox. When a user selects a passage card, the UI retrieves segment metadata (\texttt{video}, \texttt{start}, \texttt{end}) and invokes \texttt{loadVideoById}. Upon player readiness (\texttt{onReady}), the playhead seeks to \texttt{startTime} (with keyframe drift $\le 1.5$--$2.0$~seconds per NFR-02) and polls \texttt{getCurrentTime()} while auto-loop is enabled, issuing \texttt{seekTo(startTime, true)} upon reaching \texttt{endTime} (~100--300~ms turnaround). If the stream is unavailable (\texttt{onError}), the UI displays an unavailability notice and returns the user safely.
+Figure~\ref{fig:seq_cue_loop} details client-side communication between the Track View UI, the Backend API, and the official YouTube IFrame Player sandbox. When a user selects a passage card, the UI retrieves segment metadata (\texttt{video}, \texttt{start}, \texttt{end}) and initializes \texttt{YT.Player(videoId)}. Upon player readiness (\texttt{onReady}), the playhead seeks to \texttt{startTime} (with keyframe drift $\le 1.5$--$2.0$~seconds per NFR-02) and polls \texttt{getCurrentTime()} while auto-loop is enabled, issuing \texttt{seekTo(startTime, true)} upon reaching \texttt{endTime} (~100--300~ms turnaround). If the stream is unavailable (\texttt{onError}), the UI displays an unavailability notice and returns the user safely.
 
 \begin{figure}[H]
     \centering
@@ -30,11 +32,11 @@ Figure~\ref{fig:seq_cue_loop} details client-side communication between the Trac
 \clearpage
 
 \section*{A.3. Save and Publish Passage}
-Figure~\ref{fig:seq_save_publish} models authenticated Model A passage persistence. The Tagging UI submits timestamps, tags, optional private note, and the publish flag via \texttt{POST /passages}. The Backend API saves the passage and private note to the user's Personal Crate in the Database first; only if the optional public publishing flag is enabled does it index the passage in the Public Catalog (strictly excluding the private note) before returning \texttt{201 Created}.
+Figure~\ref{fig:seq_save_publish} models authenticated private-first passage persistence. The Tagging UI submits timestamps, tags, optional private note, and the publish flag via \texttt{POST /passages}. The Backend API saves the passage and private note to the user's Personal Crate in the Database first; only if the optional public publishing flag is enabled does it index the passage in the Public Catalog (strictly excluding the private note) before returning \texttt{201 Created}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/diagrams/uml/08_uml_sequence_3_save_publish.png}
-    \caption{Sequence diagram: Save and Publish Passage (Model A)}
+    \caption{Sequence diagram: Save and Publish Passage}
     \label{fig:seq_save_publish}
 \end{figure}

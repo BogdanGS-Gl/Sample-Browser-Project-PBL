@@ -1,4 +1,4 @@
-%% UML Activity-1: Passage Discovery & Filtering (Main Process M1 — System Only)
+%% UML Activity-1: Passage Discovery and Filtering (Main Process M1 — System Only)
 flowchart TD
     classDef init fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef final fill:#FFFFFF,stroke:#0F172A,stroke-width:3px,color:#0F172A
@@ -7,12 +7,12 @@ flowchart TD
     classDef merge fill:#FFFFFF,stroke:#475569,stroke-width:2px,color:#475569
 
     INIT((" ")):::init
-    A1("Parse & normalize query, tags & sort options"):::sys
-    A2("Filter passages by query & Tier-1 (objective)<br/>/ Tier-2 (contextual) tags"):::sys
+    A1("Parse and normalize query, tags, and sort options"):::sys
+    A2("Query database for passages matching query and tags"):::sys
     D1{"Matches found?"}:::dec
     NO("Prepare empty-state response"):::sys
     Y1("Sort passages<br/>(by relevance or selected order)"):::sys
-    Y2("Prepare passage list<br/>(timestamps, duration & tags)"):::sys
+    Y2("Prepare passage list<br/>(timestamps, duration, and tags)"):::sys
     M1{" "}:::merge
     RET("Return search results"):::sys
     FIN(((" "))):::final
@@ -30,7 +30,7 @@ flowchart TD
 
 
 
-%% UML Activity-2: Sub-Track Playback & Auto-Looping (Main Process M2 — System Only)
+%% UML Activity-2: Sub-Track Playback and Auto-Looping (Main Process M2 — System Only)
 flowchart TD
     classDef init fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef final fill:#FFFFFF,stroke:#0F172A,stroke-width:3px,color:#0F172A
@@ -39,12 +39,12 @@ flowchart TD
     classDef merge fill:#FFFFFF,stroke:#475569,stroke-width:2px,color:#475569
 
     INIT((" ")):::init
-    A1("Fetch passage metadata<br/>(video ID, start & end time)"):::sys
+    A1("Fetch passage metadata<br/>(video ID, start and end time)"):::sys
     A2("Initialize YouTube IFrame Player"):::sys
     D1{"Stream available?"}:::dec
     E1("Return unavailability notice"):::sys
     M1{" "}:::merge
-    A3("Seek to start time & play"):::sys
+    A3("Seek to start time and play"):::sys
     A4("Play passage until end boundary"):::sys
     D2{"Repeat loop?"}:::dec
     MEND{" "}:::merge
@@ -59,13 +59,13 @@ flowchart TD
     M1 --> A3
     A3 --> A4
     A4 --> D2
-    D2 -->|"[end reached & loop on]"| M1
+    D2 -->|"[end reached and loop on]"| M1
     D2 -->|"[stopped, switched, or loop off]"| MEND
     MEND --> FIN
 
 
 
-%% UML Activity-3: Save & Publish Passage (Main Process M3 — System Only)
+%% UML Activity-3: Save and Publish Passage (Main Process M3 — System Only)
 flowchart TD
     classDef init fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef final fill:#FFFFFF,stroke:#0F172A,stroke-width:3px,color:#0F172A
@@ -77,12 +77,12 @@ flowchart TD
     A1("Receive passage submission"):::sys
     D1{"Authenticated?"}:::dec
     E1("Reject unauthenticated request"):::sys
-    A2("Validate passage data<br/>(4–30 s bounds, tags & private note)"):::sys
+    A2("Validate passage data<br/>(4–30 s bounds and tags)"):::sys
     D2{"Valid?"}:::dec
     E2("Return validation error"):::sys
     A3("Save passage to Personal Crate"):::sys
     D3{"Publish publicly?"}:::dec
-    A4("Add to Public Catalog (without note)<br/>& update search index"):::sys
+    A4("Add to Public Catalog (without note),<br/>then update search index"):::sys
     MOK{" "}:::merge
     A5("Return confirmation"):::sys
     MEND{" "}:::merge
@@ -107,7 +107,7 @@ flowchart TD
 
 
 
-%% UML Activity-4: Issue Moderation (Secondary Process S3 — System Only)
+%% UML Activity-4: Issue Moderation (Secondary Process SP1 — System Only)
 flowchart TD
     classDef init fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef final fill:#FFFFFF,stroke:#0F172A,stroke-width:3px,color:#0F172A
@@ -116,11 +116,11 @@ flowchart TD
     classDef merge fill:#FFFFFF,stroke:#475569,stroke-width:2px,color:#475569
 
     INIT((" ")):::init
-    A1("Load queued report &<br/>passage details"):::sys
+    A1("Load queued report and<br/>passage details"):::sys
     A2("Receive moderator decision"):::sys
     D1{"Decision?"}:::dec
     NO("Dismiss report"):::sys
-    FIX("Update passage tags & bounds<br/>& re-index"):::sys
+    FIX("Update passage tags and bounds,<br/>then re-index"):::sys
     REM("Remove passage from<br/>Public Catalog"):::sys
     M1{" "}:::merge
     RES("Mark report resolved"):::sys
@@ -140,7 +140,7 @@ flowchart TD
 
 
 
-%% UML Use Case Diagram — Sample Browser (Model A)
+%% UML Use Case Diagram — Sample Browser
 flowchart LR
     subgraph LeftActors[" "]
         direction TB
@@ -153,8 +153,8 @@ flowchart LR
         direction LR
         subgraph UCs[" "]
             direction TB
-            UC1(["Discover & filter passages"])
-            UC2(["Audition & auto-loop passage"])
+            UC1(["Discover and filter passages"])
+            UC2(["Audition and auto-loop passage"])
             UC3(["Authenticate"])
             UC4(["Save passage to crate"])
             UC6(["Publish passage"])
@@ -195,18 +195,18 @@ flowchart LR
 
 
 
-%% UML Sequence-1: Passage Search & Filtering
+%% UML Sequence-1: Passage Search and Filtering
 sequenceDiagram
     actor User
     participant Discovery UI
     participant Backend API
     participant Database
 
-    User->>Discovery UI: enter query, tags & sort options
+    User->>Discovery UI: enter query, tags, and sort options
     activate Discovery UI
     Discovery UI->>Backend API: GET /passages?q=...&tags=...&sort=...
     activate Backend API
-    Backend API->>Database: query matching passages & sort
+    Backend API->>Database: query matching passages and sort
     activate Database
     Database-->>Backend API: passage list
     deactivate Database
@@ -225,7 +225,7 @@ sequenceDiagram
 
 
 
-%% UML Sequence-2: Cue Seeking & Auto-Loop
+%% UML Sequence-2: Cue Seeking and Auto-Loop
 sequenceDiagram
     actor User
     participant Track View UI
@@ -244,7 +244,7 @@ sequenceDiagram
     alt video available
         YouTube IFrame Player-)Track View UI: onReady
         Track View UI->>YouTube IFrame Player: seekTo(startTime, true)
-        Track View UI-->>User: play & auto-loop passage
+        Track View UI-->>User: play and auto-loop passage
         loop auto-loop enabled
             Track View UI->>YouTube IFrame Player: getCurrentTime()
             YouTube IFrame Player-->>Track View UI: currentTime
@@ -254,16 +254,16 @@ sequenceDiagram
         end
     else unavailable / error
         YouTube IFrame Player-)Track View UI: onError(code)
-        Track View UI-->>User: show unavailable notice & return
+        Track View UI-->>User: show unavailable notice and return
     end
     deactivate YouTube IFrame Player
     deactivate Track View UI
 
-    Note over Track View UI,YouTube IFrame Player: Client-side YouTube IFrame playback only · cue drift <= 1.5-2.0 s · loop ~100-300 ms
+    Note over Track View UI,YouTube IFrame Player: Client-side YouTube IFrame playback only · cue drift <= 1.5–2.0 s · loop ~100–300 ms
 
 
 
-%% UML Sequence-3: Save & Publish Passage
+%% UML Sequence-3: Save and Publish Passage
 sequenceDiagram
     actor User
     participant Tagging UI
@@ -272,11 +272,11 @@ sequenceDiagram
 
     Note over User,Tagging UI: Precondition: user is authenticated (guest flow in UFD-4)
 
-    User->>Tagging UI: submit timestamps, tags, note & publish flag
+    User->>Tagging UI: submit timestamps, tags, note, and publish flag
     activate Tagging UI
     Tagging UI->>Backend API: POST /passages
     activate Backend API
-    Backend API->>Database: save passage & note to personal crate
+    Backend API->>Database: save passage and note to personal crate
     activate Database
     Database-->>Backend API: saved
     deactivate Database
@@ -295,23 +295,26 @@ sequenceDiagram
 
 
 
-%% UFD-0: End-to-End Product Wireflow — Sample Browser (Model A)
+%% UFD-0: End-to-End Product Wireflow — Sample Browser
 flowchart LR
-    START(["Visitor enters<br/>Sample Browser"]) --> S1["S1 · Discovery & Search<br/>Search & tag folders<br/>Active filter chips · Passage cards (4–30 s)<br/>Sort & Shuffle"]
-    S1 -->|"Select passage card / Shuffle"| S2["S2 · Track View<br/>YouTube player + bounds bar (4–30 s)<br/>Auto-loop · Save / Tag · Report Issue"]
-    S2 -.->|"Explore similar tags"| S1
-    S2 -->|"Click Save / Tag"| S4["S4 · Tagging Modal<br/>Bounds (4–30 s) · Objective & context tags<br/>Private note · Save to Crate / Publish"]
+    START(["Visitor enters<br/>Sample Browser"]) --> S1["S1 · Landing<br/>Search input, Select Tags, Shuffle,<br/>recent passages"]
+    S1 -->|"Search or select tags"| S2["S2 · Discovery<br/>Category folders, active chips,<br/>Sort, passage cards (4–30 s)"]
+    S2 -->|"Click passage card"| S3["S3 · Track View<br/>YouTube player and bounds bar (4–30 s)<br/>Auto-loop, Save / Tag, Report Issue"]
+    S1 -.->|"Shuffle or recent passage"| S3
+    S3 -.->|"Explore similar tags"| S2
+    S3 -->|"Click Save / Tag"| S4["S4 · Tagging Modal<br/>Bounds (4–30 s), objective and context tags<br/>Private note, Save to crate / Publish"]
 
-    S1 -.->|"Open Crate"| AUTH_CHK{"Signed in?"}
+    S1 -.->|"My Crate"| AUTH_CHK{"Signed in?"}
+    S2 -.->|"My Crate"| AUTH_CHK
     S4 -->|"Save / Publish"| AUTH_CHK
-    AUTH_CHK -.->|"No"| AUTH_MOD["Auth Modal<br/>Sign in / Sign up<br/>Draft preserved across auth"]
-    AUTH_MOD -->|"Continue"| S5["S5 · Personal Crate<br/>Filter saved passages & notes<br/>Create / rename / remove items"]
-    AUTH_CHK -.->|"Yes"| S5
-    S5 --> EXIT(["Exit"])
+    AUTH_CHK -.->|"No"| S5["S5 · Auth Modal<br/>Sign Up / Sign In<br/>Draft preserved across auth"]
+    S5 -->|"Continue"| S6["S6 · Personal Crate<br/>Crates, filter by tag, Sort,<br/>inline private notes"]
+    AUTH_CHK -.->|"Yes"| S6
+    S6 --> EXIT(["Exit"])
 
 
 
-%% UFD-1: Discovery & Search Flow (S1 · Discovery & Search)
+%% UFD-1: Discovery and Search Flow (S1 -> S2)
 flowchart LR
     classDef start fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef screen fill:#FFFFFF,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -322,22 +325,22 @@ flowchart LR
     classDef ok fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
     classDef out fill:#F1F5F9,stroke:#64748B,stroke-width:2px,color:#334155
 
-    START(["Start: Enter Sample Browser<br/>or open Discovery (S1)"]):::start
-    S1["Screen · Discovery &amp; Search (S1)<br/>Query input, tag folders &amp; sort / shuffle"]:::screen
-    FILTER["Select tags in folders<br/>&amp; enter search query"]:::action
+    START(["Start: Enter Sample Browser (S1)"]):::start
+    S1["Screen · Landing (S1)<br/>Search input, Select Tags, Shuffle, recent passages"]:::screen
+    FILTER["Select tags in folders<br/>or enter search query"]:::action
     D_RES{"Results<br/>found?"}:::dec
 
-    EMPTY["Screen · Empty Results<br/>Active filter chips &amp; reset option"]:::screenEmpty
+    EMPTY["Screen · Empty Results (S2)<br/>Active filter chips and reset option"]:::screenEmpty
     D_REF{"Refine or<br/>reset filters?"}:::dec
     REFINE["Adjust or clear active<br/>filter chips"]:::action
-    LEAVE["Click &quot;Open Crate&quot; or exit"]:::actionAlt
-    WAYOUT(["Way Out: Open Crate (S5)<br/>or Exit"]):::out
+    LEAVE["Click &quot;My Crate&quot; or exit"]:::actionAlt
+    WAYOUT(["Way Out: Open My Crate (S6)<br/>or Exit"]):::out
 
     D_MODE{"Browse list or<br/>Shuffle?"}:::dec
-    LIST["Screen · Search Results<br/>Sorted passage cards (4–30 s)"]:::screen
-    PICK["Sort &amp; click a passage card"]:::action
+    LIST["Screen · Discovery Results (S2)<br/>Sorted passage cards (4–30 s)"]:::screen
+    PICK["Sort and click a passage card"]:::action
     SHUF["Click &quot;Shuffle&quot; for<br/>random match"]:::action
-    SUCCESS(["Success: Open<br/>Track View (S2)"]):::ok
+    SUCCESS(["Success: Open<br/>Track View (S3)"]):::ok
 
     START --> S1
     S1 --> FILTER
@@ -359,7 +362,7 @@ flowchart LR
 
 
 
-%% UFD-2: Track Audition & Auto-Loop Flow (S2 · Track View)
+%% UFD-2: Track Audition and Auto-Loop Flow (S3 · Track View)
 flowchart LR
     classDef start fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef screen fill:#FFFFFF,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -371,27 +374,27 @@ flowchart LR
     classDef ok fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
     classDef out fill:#F1F5F9,stroke:#64748B,stroke-width:2px,color:#334155
 
-    START(["Start: Select card<br/>in Discovery (S1)"]):::start
-    S2["Screen · Track View (S2)<br/>Player + 4–30 s bounds bar"]:::screen
+    START(["Start: Select passage in Discovery (S2)<br/>or Landing (S1)"]):::start
+    S3["Screen · Track View (S3)<br/>Player and segment bounds bar"]:::screen
     D_PLAY{"Video<br/>plays?"}:::dec
 
-    ERR["Screen · Unavailable Notice<br/>Metadata & tags remain visible"]:::screenErr
-    A_BACK_ERR["Click &quot;Back&quot;"]:::actionAlt
-    OUT1(["Way Out: Return to<br/>Discovery (S1)"]):::out
+    ERR["Screen · Unavailable Notice<br/>Metadata and tags remain visible"]:::screenErr
+    A_BACK_ERR["Click &quot;Back to Discovery&quot;"]:::actionAlt
+    OUT1(["Way Out: Return to<br/>Discovery (S2)"]):::out
 
-    A_LISTEN["Listen to passage (4–30 s)<br/>in auto-loop"]:::action
+    A_LISTEN["Listen to passage in auto-loop"]:::action
     D_ADJ{"Adjust loop<br/>or bounds?"}:::dec
-    A_LOOP["Toggle auto-loop or drag<br/>start / end bounds (4–30 s)"]:::action
+    A_LOOP["Toggle auto-loop or adjust<br/>start / end bounds (4–30 s)"]:::action
 
     D_FIT{"Passage<br/>fits?"}:::dec
-    A_SAVE["Click &quot;Save / Tag&quot;"]:::actionOk
+    A_SAVE["Click &quot;Save / Tag passage&quot;"]:::actionOk
     SUCCESS(["Success: Open<br/>Tagging Modal (S4)"]):::ok
 
-    A_LEAVE["Click tag chip or &quot;Back&quot;"]:::actionAlt
-    OUT2(["Way Out: Return to<br/>Discovery (S1)"]):::out
+    A_LEAVE["Click tag chip or &quot;Back to Discovery&quot;"]:::actionAlt
+    OUT2(["Way Out: Return to<br/>Discovery (S2)"]):::out
 
-    START --> S2
-    S2 --> D_PLAY
+    START --> S3
+    S3 --> D_PLAY
     D_PLAY -.->|"No"| ERR
     ERR --> A_BACK_ERR
     A_BACK_ERR -.-> OUT1
@@ -409,7 +412,7 @@ flowchart LR
 
 
 
-%% UFD-3: Passage Tagging, Crate Save & Publishing Flow (S4 -> S5)
+%% UFD-3: Passage Tagging, Crate Save and Publishing Flow (S4 -> S6)
 flowchart LR
     classDef start fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef screen fill:#FFFFFF,stroke:#7C3AED,stroke-width:2px,color:#4C1D95
@@ -421,21 +424,21 @@ flowchart LR
     classDef ok fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
     classDef out fill:#F1F5F9,stroke:#64748B,stroke-width:2px,color:#334155
 
-    START(["Start: Click &quot;Save / Tag&quot;<br/>in Track View (S2)"]):::start
-    S4["Screen · Tagging Modal (S4)<br/>Bounds · tags · private note"]:::screen
-    EDIT["Adjust bounds (4–30 s),<br/>select tags &amp; optional note"]:::action
+    START(["Start: Click &quot;Save / Tag passage&quot;<br/>in Track View (S3)"]):::start
+    S4["Screen · Tagging Modal (S4)<br/>Bounds, tags, private note"]:::screen
+    EDIT["Adjust bounds (4–30 s),<br/>select tags, optional note"]:::action
     D_ACT{"Save choice<br/>in S4?"}:::dec
 
-    CRATE["Click &quot;Save to Crate&quot;"]:::action
-    PUB["Enable &quot;Publish&quot; (note stays private)<br/>&amp; click &quot;Save&quot;"]:::actionPub
+    CRATE["Click &quot;Save to crate&quot;"]:::action
+    PUB["Enable publish checkbox (note stays<br/>private), click &quot;Save and publish&quot;"]:::actionPub
     CANCEL["Click &quot;Cancel&quot;"]:::actionAlt
 
     D_AUTH{"Signed in?"}:::dec
-    AUTH["Sub-flow · Auth Modal (UFD-4)<br/>Sign in · draft kept"]:::screenAuth
+    AUTH["Sub-flow · Auth Modal (S5 / UFD-4)<br/>Sign in, draft kept"]:::screenAuth
 
-    SUCCESS(["Success: Passage saved in Crate (S5)"]):::ok
+    SUCCESS(["Success: Passage saved in My Crate (S6)"]):::ok
     WAYOUT_AUTH(["Way Out: Stay guest<br/>(return to S4 with draft)"]):::out
-    WAYOUT(["Way Out: Return to<br/>Track View (S2)"]):::out
+    WAYOUT(["Way Out: Return to<br/>Track View (S3)"]):::out
 
     START --> S4
     S4 --> EDIT
@@ -457,7 +460,7 @@ flowchart LR
 
 
 
-%% UFD-4: Sign-In, Sign-Up & Draft Preservation Flow (Auth Modal -> S5 / S2)
+%% UFD-4: Sign-In, Sign-Up, and Draft Preservation Flow (S5 -> S6 / S3)
 flowchart LR
     classDef start fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef screenAuth fill:#FFFBEB,stroke:#D97706,stroke-width:2px,color:#92400E
@@ -469,19 +472,19 @@ flowchart LR
     classDef ok fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
     classDef out fill:#F1F5F9,stroke:#64748B,stroke-width:2px,color:#334155
 
-    START(["Start: Guest clicks Save (S4),<br/>Crate (S1), or Report (S3)"]):::start
-    AUTH["Screen · Auth Modal<br/>Sign In / Sign Up · draft kept"]:::screenAuth
+    START(["Start: Guest clicks Save (S4),<br/>My Crate (S1–S3), or Report (S7)"]):::start
+    AUTH["Screen · Auth Modal (S5)<br/>Sign Up / Sign In, draft kept"]:::screenAuth
     D_CHOICE{"Choice in<br/>Auth Modal?"}:::dec
 
-    SIGNIN["Enter email &amp; password,<br/>click &quot;Sign In&quot;"]:::action
-    SIGNUP["Switch to &quot;Sign Up&quot;,<br/>enter details &amp; submit"]:::actionUp
-    CANCEL["Click &quot;Cancel&quot; / close"]:::actionAlt
+    SIGNIN["Enter email and password,<br/>click &quot;Sign In&quot;"]:::action
+    SIGNUP["Switch to &quot;Sign Up&quot;,<br/>enter details, submit"]:::actionUp
+    CANCEL["Click &quot;Continue as guest&quot;"]:::actionAlt
 
     D_OK{"Auth<br/>succeeds?"}:::dec
     ERR["Fix inline error<br/>(wrong password / email taken)"]:::actionErr
 
-    SUCCESS(["Success: Signed in &amp; pending action<br/>completed (S5 or S2)"]):::ok
-    WAYOUT(["Way Out: Stay guest<br/>(return to S1, S3, or S4 with draft)"]):::out
+    SUCCESS(["Success: Signed in, pending<br/>action completed (S6 or S3)"]):::ok
+    WAYOUT(["Way Out: Stay guest (return to<br/>S1–S4, or S7 with draft)"]):::out
 
     START --> AUTH
     AUTH --> D_CHOICE
@@ -501,7 +504,7 @@ flowchart LR
 
 
 
-%% UFD-5: Issue Reporting Flow (S2 -> S3 · User Perspective)
+%% UFD-5: Issue Reporting Flow (S3 -> S7 · User Perspective)
 flowchart LR
     classDef start fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef screen fill:#FFFFFF,stroke:#334155,stroke-width:2px,color:#1E293B
@@ -512,24 +515,24 @@ flowchart LR
     classDef ok fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
     classDef out fill:#F1F5F9,stroke:#64748B,stroke-width:2px,color:#334155
 
-    START(["Start: Click &quot;Report Issue&quot;<br/>in Track View (S2)"]):::start
-    S3["Screen · Report Modal (S3)<br/>Tagging error · Spam / broken · note"]:::screen
-    D_TYPE{"Report choice<br/>in S3?"}:::dec
+    START(["Start: Click &quot;Report Issue&quot;<br/>in Track View (S3)"]):::start
+    S7["Screen · Report Modal (S7)<br/>Tagging error, Spam / broken source, optional note"]:::screen
+    D_TYPE{"Report choice<br/>in S7?"}:::dec
 
-    TAG_ERR["Select wrong tag or bound<br/>&amp; add optional note"]:::action
-    SPAM["Flag as spam or broken source<br/>&amp; add optional note"]:::action
+    TAG_ERR["Select wrong tag or bound"]:::action
+    SPAM["Flag as spam or broken source"]:::action
     CANCEL["Click &quot;Cancel&quot;"]:::actionAlt
 
-    SUB["Click &quot;Submit Report&quot;"]:::action
+    SUB["Click &quot;Submit report&quot;"]:::action
     D_AUTH{"Signed in?"}:::dec
-    AUTH["Sub-flow · Auth Modal (UFD-4)<br/>Sign in · report kept"]:::screenAuth
+    AUTH["Sub-flow · Auth Modal (S5 / UFD-4)<br/>Sign in, report kept"]:::screenAuth
 
-    SUCCESS(["Success: Report sent<br/>(return to Track View S2)"]):::ok
-    WAYOUT_AUTH(["Way Out: Stay guest<br/>(return to S3 with draft)"]):::out
-    WAYOUT(["Way Out: Discard &amp;<br/>return to Track View (S2)"]):::out
+    SUCCESS(["Success: Report sent<br/>(return to Track View S3)"]):::ok
+    WAYOUT_AUTH(["Way Out: Stay guest<br/>(return to S7 with draft)"]):::out
+    WAYOUT(["Way Out: Discard and<br/>return to Track View (S3)"]):::out
 
-    START --> S3
-    S3 --> D_TYPE
+    START --> S7
+    S7 --> D_TYPE
 
     D_TYPE -->|"Tagging error"| TAG_ERR
     D_TYPE -->|"Spam / broken"| SPAM
@@ -548,7 +551,7 @@ flowchart LR
 
 
 
-%% UFD-6: Issue Moderation Flow (S6 · Moderator Perspective)
+%% UFD-6: Issue Moderation Flow (S8 · Moderator Perspective)
 flowchart LR
     classDef start fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef screen fill:#FFFFFF,stroke:#1E293B,stroke-width:2px,color:#0F172A
@@ -558,22 +561,22 @@ flowchart LR
     classDef ok fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
     classDef out fill:#F1F5F9,stroke:#64748B,stroke-width:2px,color:#334155
 
-    START(["Start: Select report<br/>in Queue (S6)"]):::start
-    S6["Screen · Report Review (S6)<br/>Player · reported type · note"]:::screen
-    AUD["Audition passage &amp;<br/>inspect reported tags"]:::action
+    START(["Start: Select report<br/>in Queue (S8)"]):::start
+    S8["Screen · Report Review (S8)<br/>Player, reported type, note"]:::screen
+    AUD["Audition passage and<br/>inspect reported tags"]:::action
     D_ACT{"Action on<br/>report?"}:::dec
 
     D_RES{"Fix or<br/>remove?"}:::dec
-    FIX["Edit tags / bounds &amp;<br/>click &quot;Apply Fix&quot;"]:::action
-    SPAM["Confirm &amp; click<br/>&quot;Remove Passage&quot;"]:::action
+    FIX["Edit tags or bounds,<br/>click &quot;Apply Fix&quot;"]:::action
+    SPAM["Confirm and click<br/>&quot;Remove Passage&quot;"]:::action
     DISMISS["Click &quot;Dismiss Report&quot;"]:::action
     BACK["Click &quot;Back to Queue&quot;"]:::actionAlt
 
-    SUCCESS(["Success: Report resolved<br/>(return to Queue S6)"]):::ok
-    WAYOUT(["Way Out: Leave pending<br/>(return to Queue S6)"]):::out
+    SUCCESS(["Success: Report resolved<br/>(return to Queue S8)"]):::ok
+    WAYOUT(["Way Out: Leave pending<br/>(return to Queue S8)"]):::out
 
-    START --> S6
-    S6 --> AUD
+    START --> S8
+    S8 --> AUD
     AUD --> D_ACT
 
     D_ACT -->|"Valid issue"| D_RES
@@ -591,7 +594,7 @@ flowchart LR
 
 
 
-%% UFD-7: Personal Crate Management Flow (S5 · User Perspective)
+%% UFD-7: Personal Crate Management Flow (S6 · User Perspective)
 flowchart LR
     classDef start fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef screen fill:#FFFFFF,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -602,34 +605,34 @@ flowchart LR
     classDef ok fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
     classDef out fill:#F1F5F9,stroke:#64748B,stroke-width:2px,color:#334155
 
-    START(["Start: Open Personal<br/>Crate (S5)"]):::start
-    S5["Screen · Personal Crate (S5)<br/>Passages, crates &amp; private notes"]:::screen
+    START(["Start: Open My Crate (S6)"]):::start
+    S6["Screen · My Crate (S6)<br/>Passages, crates, private notes"]:::screen
     D_EMPTY{"Saved items<br/>exist?"}:::dec
 
     BROWSE["Browse crates or<br/>select passage"]:::action
-    D_ACT{"Action in<br/>Crate (S5)?"}:::dec
+    D_ACT{"Action in<br/>Crate (S6)?"}:::dec
 
     D_EDIT{"Edit or<br/>remove?"}:::dec
-    EDIT["Create / rename crate or<br/>edit private note &amp; save"]:::action
-    REM["Confirm &amp; click<br/>&quot;Remove from Crate&quot;"]:::action
+    EDIT["Create or rename crate, or<br/>edit private note and save"]:::action
+    REM["Confirm and click<br/>&quot;Remove from Crate&quot;"]:::action
     OPEN["Click saved passage card"]:::action
     BACK["Click &quot;Back to Discovery&quot;"]:::actionAlt
 
     EMPTY["Screen · Empty Crate<br/>No saved passages yet"]:::screenEmpty
     EXPLORE["Click &quot;Browse Discovery&quot;"]:::actionAlt
 
-    SUCCESS(["Success: Crate updated<br/>(stay in S5)"]):::ok
-    OUT_S2(["Way Out: Open<br/>Track View (S2)"]):::out
-    OUT_S1(["Way Out: Open<br/>Discovery (S1)"]):::out
+    SUCCESS(["Success: Crate updated<br/>(stay in S6)"]):::ok
+    OUT_S3(["Way Out: Open<br/>Track View (S3)"]):::out
+    OUT_S2(["Way Out: Open<br/>Discovery (S2)"]):::out
 
-    START --> S5
-    S5 --> D_EMPTY
+    START --> S6
+    S6 --> D_EMPTY
 
     D_EMPTY -->|"Yes"| BROWSE
     BROWSE --> D_ACT
     D_EMPTY -.->|"No"| EMPTY
     EMPTY -.-> EXPLORE
-    EXPLORE -.-> OUT_S1
+    EXPLORE -.-> OUT_S2
 
     D_ACT -->|"Manage crate"| D_EDIT
     D_ACT -.->|"Audition item"| OPEN
@@ -640,5 +643,5 @@ flowchart LR
 
     EDIT --> SUCCESS
     REM --> SUCCESS
-    OPEN -.-> OUT_S2
-    BACK -.-> OUT_S1
+    OPEN -.-> OUT_S3
+    BACK -.-> OUT_S2

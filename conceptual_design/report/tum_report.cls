@@ -19,8 +19,8 @@
 
 \RequirePackage[justification=centering, 
                 tableposition=top, 
-                figurewithin=section, 
-                tablewithin=section]{caption}
+                figurewithin=chapter, 
+                tablewithin=chapter]{caption}
                 
 \RequirePackage{color}
 
