@@ -7,7 +7,7 @@ flowchart TD
     classDef merge fill:#FFFFFF,stroke:#475569,stroke-width:2px,color:#475569
 
     INIT((" ")):::init
-    A1("Parse & validate query, tags & sort options"):::sys
+    A1("Parse & normalize query, tags & sort options"):::sys
     A2("Filter passages by query & Tier-1 (objective)<br/>/ Tier-2 (contextual) tags"):::sys
     D1{"Matches found?"}:::dec
     NO("Prepare empty-state response"):::sys
@@ -20,10 +20,10 @@ flowchart TD
     INIT --> A1
     A1 --> A2
     A2 --> D1
-    D1 -.->|"[no]"| NO
+    D1 -->|"[no]"| NO
     D1 -->|"[yes]"| Y1
     Y1 --> Y2
-    NO -.-> M1
+    NO --> M1
     Y2 --> M1
     M1 --> RET
     RET --> FIN
@@ -42,7 +42,7 @@ flowchart TD
     A1("Fetch passage metadata<br/>(video ID, start & end time)"):::sys
     A2("Initialize YouTube IFrame Player"):::sys
     D1{"Stream available?"}:::dec
-    E1("Log error & return<br/>unavailability notice"):::sys
+    E1("Return unavailability notice"):::sys
     M1{" "}:::merge
     A3("Seek to start time & play"):::sys
     A4("Play passage until end boundary"):::sys
@@ -53,13 +53,13 @@ flowchart TD
     INIT --> A1
     A1 --> A2
     A2 --> D1
-    D1 -.->|"[unavailable]"| E1
-    E1 -.-> MEND
+    D1 -->|"[unavailable]"| E1
+    E1 --> MEND
     D1 -->|"[available]"| M1
     M1 --> A3
     A3 --> A4
     A4 --> D2
-    D2 -.->|"[end reached & loop on]"| M1
+    D2 -->|"[end reached & loop on]"| M1
     D2 -->|"[stopped, switched, or loop off]"| MEND
     MEND --> FIN
 
@@ -74,33 +74,40 @@ flowchart TD
     classDef merge fill:#FFFFFF,stroke:#475569,stroke-width:2px,color:#475569
 
     INIT((" ")):::init
-    A1("Receive & validate passage data<br/>(4–30 s bounds, tags & private note)"):::sys
+    A1("Receive passage submission"):::sys
     D1{"Authenticated?"}:::dec
     E1("Reject unauthenticated request"):::sys
-    A2("Save passage to Personal Crate"):::sys
-    D2{"Publish publicly?"}:::dec
-    A3("Add to Public Catalog (without note)<br/>& update search index"):::sys
+    A2("Validate passage data<br/>(4–30 s bounds, tags & private note)"):::sys
+    D2{"Valid?"}:::dec
+    E2("Return validation error"):::sys
+    A3("Save passage to Personal Crate"):::sys
+    D3{"Publish publicly?"}:::dec
+    A4("Add to Public Catalog (without note)<br/>& update search index"):::sys
     MOK{" "}:::merge
-    A4("Return confirmation"):::sys
+    A5("Return confirmation"):::sys
     MEND{" "}:::merge
     FIN(((" "))):::final
 
     INIT --> A1
     A1 --> D1
-    D1 -.->|"[no]"| E1
-    E1 -.-> MEND
+    D1 -->|"[no]"| E1
+    E1 --> MEND
     D1 -->|"[yes]"| A2
     A2 --> D2
-    D2 -.->|"[no]"| MOK
+    D2 -->|"[no]"| E2
+    E2 --> MEND
     D2 -->|"[yes]"| A3
-    A3 --> MOK
-    MOK --> A4
-    A4 --> MEND
+    A3 --> D3
+    D3 -->|"[no]"| MOK
+    D3 -->|"[yes]"| A4
+    A4 --> MOK
+    MOK --> A5
+    A5 --> MEND
     MEND --> FIN
 
 
 
-%% UML Activity-4: Tag Moderation (Secondary Process S3 — System Only)
+%% UML Activity-4: Issue Moderation (Secondary Process S3 — System Only)
 flowchart TD
     classDef init fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef final fill:#FFFFFF,stroke:#0F172A,stroke-width:3px,color:#0F172A
@@ -109,11 +116,10 @@ flowchart TD
     classDef merge fill:#FFFFFF,stroke:#475569,stroke-width:2px,color:#475569
 
     INIT((" ")):::init
-    A1("Enqueue tag report"):::sys
-    A2("Load passage & report details"):::sys
-    D1{"Report valid?"}:::dec
+    A1("Load queued report &<br/>passage details"):::sys
+    A2("Receive moderator decision"):::sys
+    D1{"Decision?"}:::dec
     NO("Dismiss report"):::sys
-    D2{"Issue type?"}:::dec
     FIX("Update passage tags & bounds<br/>& re-index"):::sys
     REM("Remove passage from<br/>Public Catalog"):::sys
     M1{" "}:::merge
@@ -123,13 +129,12 @@ flowchart TD
     INIT --> A1
     A1 --> A2
     A2 --> D1
-    D1 -.->|"[no]"| NO
-    D1 -->|"[yes]"| D2
-    D2 -->|"[wrong tags / bounds]"| FIX
-    D2 -.->|"[spam / broken source]"| REM
-    NO -.-> M1
+    D1 -->|"[dismiss]"| NO
+    D1 -->|"[fix tags / bounds]"| FIX
+    D1 -->|"[remove spam / broken source]"| REM
+    NO --> M1
     FIX --> M1
-    REM -.-> M1
+    REM --> M1
     M1 --> RES
     RES --> FIN
 
@@ -154,8 +159,8 @@ flowchart LR
             UC4(["Save passage to crate"])
             UC6(["Publish passage"])
             UC7(["Manage personal crate"])
-            UC8(["Report erroneous tag"])
-            UC9(["Audit reported tags"])
+            UC8(["Report passage issue"])
+            UC9(["Moderate reported issues"])
             UC10(["Seed initial catalog"])
         end
         UC5(["Tag passage"])
@@ -176,6 +181,8 @@ flowchart LR
     U_AUTH --- UC7
     U_AUTH --- UC8
 
+    %% Moderator --|> Authorized User (UML generalization)
+    U_MOD --> U_AUTH
     U_MOD --- UC9
     U_MOD --- UC10
 
@@ -184,6 +191,7 @@ flowchart LR
     UC4 -.->|"&laquo;include&raquo;"| UC5
     UC6 -.->|"&laquo;include&raquo;"| UC5
     UC10 -.->|"&laquo;include&raquo;"| UC5
+    UC6 -.->|"&laquo;extend&raquo;"| UC4
 
 
 
@@ -195,9 +203,13 @@ sequenceDiagram
     participant Database
 
     User->>Discovery UI: enter query, tags & sort options
+    activate Discovery UI
     Discovery UI->>Backend API: GET /passages?q=...&tags=...&sort=...
+    activate Backend API
     Backend API->>Database: query matching passages & sort
+    activate Database
     Database-->>Backend API: passage list
+    deactivate Database
 
     Note over Discovery UI,Backend API: Target API response <= 200 ms (p95)
 
@@ -208,6 +220,8 @@ sequenceDiagram
         Backend API-->>Discovery UI: 200 OK — empty list
         Discovery UI-->>User: display empty-state message
     end
+    deactivate Backend API
+    deactivate Discovery UI
 
 
 
@@ -215,17 +229,22 @@ sequenceDiagram
 sequenceDiagram
     actor User
     participant Track View UI
-    participant Backend API
     participant YouTube IFrame Player
+    participant Backend API
 
     User->>Track View UI: select passage card
+    activate Track View UI
     Track View UI->>Backend API: GET /passages/{id}
+    activate Backend API
     Backend API-->>Track View UI: passage metadata (video, start, end)
-    Track View UI->>YouTube IFrame Player: loadVideoById(videoId)
+    deactivate Backend API
+    Track View UI->>YouTube IFrame Player: init YT.Player(videoId)
+    activate YouTube IFrame Player
 
     alt video available
-        YouTube IFrame Player-->>Track View UI: onReady
+        YouTube IFrame Player-)Track View UI: onReady
         Track View UI->>YouTube IFrame Player: seekTo(startTime, true)
+        Track View UI-->>User: play & auto-loop passage
         loop auto-loop enabled
             Track View UI->>YouTube IFrame Player: getCurrentTime()
             YouTube IFrame Player-->>Track View UI: currentTime
@@ -234,9 +253,11 @@ sequenceDiagram
             end
         end
     else unavailable / error
-        YouTube IFrame Player-->>Track View UI: onError(code)
+        YouTube IFrame Player-)Track View UI: onError(code)
         Track View UI-->>User: show unavailable notice & return
     end
+    deactivate YouTube IFrame Player
+    deactivate Track View UI
 
     Note over Track View UI,YouTube IFrame Player: Client-side YouTube IFrame playback only · cue drift <= 1.5-2.0 s · loop ~100-300 ms
 
@@ -249,25 +270,35 @@ sequenceDiagram
     participant Backend API
     participant Database
 
+    Note over User,Tagging UI: Precondition: user is authenticated (guest flow in UFD-4)
+
     User->>Tagging UI: submit timestamps, tags, note & publish flag
+    activate Tagging UI
     Tagging UI->>Backend API: POST /passages
+    activate Backend API
     Backend API->>Database: save passage & note to personal crate
+    activate Database
     Database-->>Backend API: saved
+    deactivate Database
 
     opt publish publicly
         Backend API->>Database: publish passage to catalog (without note)
+        activate Database
         Database-->>Backend API: published
+        deactivate Database
     end
 
     Backend API-->>Tagging UI: 201 Created
+    deactivate Backend API
     Tagging UI-->>User: show confirmation
+    deactivate Tagging UI
 
 
 
 %% UFD-0: End-to-End Product Wireflow — Sample Browser (Model A)
 flowchart LR
     START(["Visitor enters<br/>Sample Browser"]) --> S1["S1 · Discovery & Search<br/>Search & tag folders<br/>Active filter chips · Passage cards (4–30 s)<br/>Sort & Shuffle"]
-    S1 -->|"Enter query / filters"| S2["S2 · Track View<br/>YouTube player + bounds bar (4–30 s)<br/>Auto-loop · Save / Tag · Report issue"]
+    S1 -->|"Select passage card / Shuffle"| S2["S2 · Track View<br/>YouTube player + bounds bar (4–30 s)<br/>Auto-loop · Save / Tag · Report Issue"]
     S2 -.->|"Explore similar tags"| S1
     S2 -->|"Click Save / Tag"| S4["S4 · Tagging Modal<br/>Bounds (4–30 s) · Objective & context tags<br/>Private note · Save to Crate / Publish"]
 
@@ -400,9 +431,10 @@ flowchart LR
     CANCEL["Click &quot;Cancel&quot;"]:::actionAlt
 
     D_AUTH{"Signed in?"}:::dec
-    AUTH["Screen · Auth Modal<br/>Sign in · draft kept (UFD-4)"]:::screenAuth
+    AUTH["Sub-flow · Auth Modal (UFD-4)<br/>Sign in · draft kept"]:::screenAuth
 
     SUCCESS(["Success: Passage saved in Crate (S5)"]):::ok
+    WAYOUT_AUTH(["Way Out: Stay guest<br/>(return to S4 with draft)"]):::out
     WAYOUT(["Way Out: Return to<br/>Track View (S2)"]):::out
 
     START --> S4
@@ -416,15 +448,16 @@ flowchart LR
     CRATE --> D_AUTH
     PUB -.-> D_AUTH
 
-    D_AUTH -->|"Yes · saved"| SUCCESS
+    D_AUTH -->|"Yes"| SUCCESS
     D_AUTH -.->|"No"| AUTH
-    AUTH -->|"auto-saved"| SUCCESS
+    AUTH -->|"Signed in"| SUCCESS
+    AUTH -.->|"Cancel"| WAYOUT_AUTH
 
     CANCEL -.-> WAYOUT
 
 
 
-%% UFD-4: Sign-In, Sign-Up & Draft Preservation Flow (Auth Modal -> S5)
+%% UFD-4: Sign-In, Sign-Up & Draft Preservation Flow (Auth Modal -> S5 / S2)
 flowchart LR
     classDef start fill:#0F172A,stroke:#0F172A,stroke-width:2px,color:#FFFFFF
     classDef screenAuth fill:#FFFBEB,stroke:#D97706,stroke-width:2px,color:#92400E
@@ -436,7 +469,7 @@ flowchart LR
     classDef ok fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#14532D
     classDef out fill:#F1F5F9,stroke:#64748B,stroke-width:2px,color:#334155
 
-    START(["Start: Guest clicks Save<br/>(S4) or Open Crate (S1)"]):::start
+    START(["Start: Guest clicks Save (S4),<br/>Crate (S1), or Report (S3)"]):::start
     AUTH["Screen · Auth Modal<br/>Sign In / Sign Up · draft kept"]:::screenAuth
     D_CHOICE{"Choice in<br/>Auth Modal?"}:::dec
 
@@ -447,8 +480,8 @@ flowchart LR
     D_OK{"Auth<br/>succeeds?"}:::dec
     ERR["Fix inline error<br/>(wrong password / email taken)"]:::actionErr
 
-    SUCCESS(["Success: Open Crate (S5)<br/>(pending draft auto-saved)"]):::ok
-    WAYOUT(["Way Out: Stay guest<br/>(return to S1 or S4 with draft)"]):::out
+    SUCCESS(["Success: Signed in &amp; pending action<br/>completed (S5 or S2)"]):::ok
+    WAYOUT(["Way Out: Stay guest<br/>(return to S1, S3, or S4 with draft)"]):::out
 
     START --> AUTH
     AUTH --> D_CHOICE
@@ -480,25 +513,26 @@ flowchart LR
     classDef out fill:#F1F5F9,stroke:#64748B,stroke-width:2px,color:#334155
 
     START(["Start: Click &quot;Report Issue&quot;<br/>in Track View (S2)"]):::start
-    S3["Screen · Report Modal (S3)<br/>Tagging error · Spam · note"]:::screen
+    S3["Screen · Report Modal (S3)<br/>Tagging error · Spam / broken · note"]:::screen
     D_TYPE{"Report choice<br/>in S3?"}:::dec
 
     TAG_ERR["Select wrong tag or bound<br/>&amp; add optional note"]:::action
-    SPAM["Flag passage as spam<br/>&amp; add optional note"]:::action
+    SPAM["Flag as spam or broken source<br/>&amp; add optional note"]:::action
     CANCEL["Click &quot;Cancel&quot;"]:::actionAlt
 
     SUB["Click &quot;Submit Report&quot;"]:::action
     D_AUTH{"Signed in?"}:::dec
-    AUTH["Screen · Auth Modal<br/>Sign in · report kept (UFD-4)"]:::screenAuth
+    AUTH["Sub-flow · Auth Modal (UFD-4)<br/>Sign in · report kept"]:::screenAuth
 
     SUCCESS(["Success: Report sent<br/>(return to Track View S2)"]):::ok
+    WAYOUT_AUTH(["Way Out: Stay guest<br/>(return to S3 with draft)"]):::out
     WAYOUT(["Way Out: Discard &amp;<br/>return to Track View (S2)"]):::out
 
     START --> S3
     S3 --> D_TYPE
 
     D_TYPE -->|"Tagging error"| TAG_ERR
-    D_TYPE -->|"Spam"| SPAM
+    D_TYPE -->|"Spam / broken"| SPAM
     D_TYPE -.->|"Cancel"| CANCEL
 
     TAG_ERR --> SUB
@@ -508,6 +542,7 @@ flowchart LR
     D_AUTH -->|"Yes"| SUCCESS
     D_AUTH -.->|"No"| AUTH
     AUTH -->|"Signed in"| SUCCESS
+    AUTH -.->|"Cancel"| WAYOUT_AUTH
 
     CANCEL -.-> WAYOUT
 
@@ -546,7 +581,7 @@ flowchart LR
     D_ACT -.->|"Skip / back"| BACK
 
     D_RES -->|"Fix tags / bounds"| FIX
-    D_RES -->|"Remove (spam)"| SPAM
+    D_RES -->|"Remove (spam / broken)"| SPAM
 
     FIX --> SUCCESS
     SPAM --> SUCCESS
@@ -571,7 +606,7 @@ flowchart LR
     S5["Screen · Personal Crate (S5)<br/>Passages, crates &amp; private notes"]:::screen
     D_EMPTY{"Saved items<br/>exist?"}:::dec
 
-    BROWSE["Filter or select<br/>saved passage / crate"]:::action
+    BROWSE["Browse crates or<br/>select passage"]:::action
     D_ACT{"Action in<br/>Crate (S5)?"}:::dec
 
     D_EDIT{"Edit or<br/>remove?"}:::dec

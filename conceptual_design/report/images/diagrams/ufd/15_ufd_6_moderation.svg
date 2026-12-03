@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 580" width="1660" height="580" role="img" aria-label="UFD-6: Issue Moderation Flow (S6 · Moderator Perspective)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1825 580" width="1825" height="580" role="img" aria-label="UFD-6: Issue Moderation Flow (S6 · Moderator Perspective)">
 <defs>
 <marker id="arrowDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#334155"/></marker>
 <marker id="arrowDark_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -12,65 +12,68 @@
 <marker id="arrowIndigo_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
 <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/></marker>
 <marker id="arrowBlue_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/></marker>
+<marker id="arrowAmber_open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 1.5 2 L 10 6 L 1.5 10" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="generalize" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 1 1.5 L 13 7 L 1 12.5 z" fill="#FFFFFF" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/></marker>
 </defs>
-<rect width="1660" height="580" fill="#FFFFFF" rx="12"/>
-<rect width="1660" height="60" fill="#F8FAFC"/>
-<line x1="0" y1="60" x2="1660" y2="60" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect width="1825" height="580" fill="#FFFFFF" rx="12"/>
+<rect width="1825" height="60" fill="#F8FAFC"/>
+<line x1="0" y1="60" x2="1825" y2="60" stroke="#E2E8F0" stroke-width="1.5"/>
 <text x="28" y="38" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0F172A">UFD-6: Issue Moderation Flow (S6 · Moderator Perspective)</text>
-<rect x="1491.9" y="16" width="144.1" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
-<text x="1563.9" y="34.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">UFD-6 · Moderation</text>
-<path d="M 204.0 260.0 L 223.7 260.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
-<path d="M 466.3 260.0 L 483.5 260.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
-<path d="M 676.5 260.0 L 697.5 260.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
-<path d="M 770.0 215.0 L 770.0 170.0 Q 770.0 160.0 780.0 160.0 L 932.5 160.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
-<path d="M 842.5 260.0 L 870.0 260.0 Q 880.0 260.0 880.0 270.0 L 880.0 315.0 Q 880.0 325.0 890.0 325.0 L 1019.7 325.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
-<path d="M 770.0 305.0 L 770.0 445.0 Q 770.0 455.0 780.0 455.0 L 910.3 455.0" fill="none" stroke="#64748B" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrowMuted)"/>
-<path d="M 1099.7 455.0 L 1232.7 455.0" fill="none" stroke="#64748B" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrowMuted)"/>
-<path d="M 1000.0 116.2 L 1000.0 110.6 Q 1000.0 105.0 1005.6 105.0 L 1142.5 105.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
-<path d="M 1000.0 203.8 L 1000.0 206.9 Q 1000.0 210.0 1003.1 210.0 L 1142.5 210.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
-<path d="M 1327.5 105.0 L 1515.0 105.0 Q 1525.0 105.0 1525.0 115.0 L 1525.0 180.5" fill="none" stroke="#16A34A" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
-<path d="M 1327.5 210.0 L 1414.6 210.0" fill="none" stroke="#16A34A" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
-<path d="M 1210.3 325.0 L 1515.0 325.0 Q 1525.0 325.0 1525.0 315.0 L 1525.0 239.5" fill="none" stroke="#16A34A" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<rect x="1656.9" y="16" width="144.1" height="28" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+<text x="1728.9" y="34.5" text-anchor="middle" font-family="'DejaVu Sans Mono', 'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#1D4ED8">UFD-6 · Moderation</text>
+<path d="M 204.0 260.0 L 253.7 260.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 496.3 260.0 L 538.5 260.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 731.5 260.0 L 772.5 260.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 845.0 215.0 L 845.0 170.0 Q 845.0 160.0 855.0 160.0 L 1012.5 160.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 917.5 260.0 L 945.0 260.0 Q 955.0 260.0 955.0 270.0 L 955.0 325.0 Q 955.0 335.0 965.0 335.0 L 1129.7 335.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 845.0 305.0 L 845.0 455.0 Q 845.0 465.0 855.0 465.0 L 990.3 465.0" fill="none" stroke="#64748B" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrowMuted)"/>
+<path d="M 1179.7 465.0 L 1332.7 465.0" fill="none" stroke="#64748B" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrowMuted)"/>
+<path d="M 1080.0 116.2 L 1080.0 110.6 Q 1080.0 105.0 1085.6 105.0 L 1302.5 105.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 1080.0 203.8 L 1080.0 215.0 Q 1080.0 225.0 1090.0 225.0 L 1302.5 225.0" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<path d="M 1487.5 105.0 L 1675.0 105.0 Q 1685.0 105.0 1685.0 115.0 L 1685.0 195.5" fill="none" stroke="#16A34A" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<path d="M 1487.5 225.0 L 1574.6 225.0" fill="none" stroke="#16A34A" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
+<path d="M 1320.3 335.0 L 1675.0 335.0 Q 1685.0 335.0 1685.0 325.0 L 1685.0 254.5" fill="none" stroke="#16A34A" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowGreen)"/>
 <rect x="26.0" y="230.5" width="177.9" height="59.0" rx="29.5" fill="#0F172A" stroke="#0F172A" stroke-width="2"/>
 <text x="115.0" y="255.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">Start: Select report</text>
 <text x="115.0" y="274.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">in Queue (S6)</text>
-<rect x="223.7" y="230.5" width="242.6" height="59.0" rx="10.0" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
-<path d="M 233.7 230.5 L 230.7 230.5 L 230.7 289.5 L 233.7 289.5 A 10.0 10.0 0 0 1 223.7 279.5 L 223.7 240.5 A 10.0 10.0 0 0 1 233.7 230.5 Z" fill="#1E293B"/>
-<text x="348.0" y="255.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">Screen · Report Review (S6)</text>
-<text x="348.0" y="274.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#475569">Player · reported type · note</text>
-<rect x="483.5" y="230.5" width="193.0" height="59.0" rx="10.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-<text x="580.0" y="255.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">Audition passage &amp;</text>
-<text x="580.0" y="274.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">inspect reported tags</text>
-<polygon points="770.0,215.0 842.5,260.0 770.0,305.0 697.5,260.0" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2" stroke-linejoin="round"/>
-<text x="770.0" y="256.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">Action on</text>
-<text x="770.0" y="273.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">report?</text>
-<polygon points="1000.0,116.2 1067.5,160.0 1000.0,203.8 932.5,160.0" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2" stroke-linejoin="round"/>
-<text x="1000.0" y="156.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">Fix or</text>
-<text x="1000.0" y="173.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">remove?</text>
-<rect x="1142.5" y="75.5" width="185.0" height="59.0" rx="10.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-<text x="1235.0" y="100.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">Edit tags / bounds &amp;</text>
-<text x="1235.0" y="119.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">click &quot;Apply Fix&quot;</text>
-<rect x="1142.5" y="180.5" width="185.0" height="59.0" rx="10.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-<text x="1235.0" y="205.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">Confirm &amp; click</text>
-<text x="1235.0" y="224.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">&quot;Remove Passage&quot;</text>
-<rect x="1019.7" y="301.0" width="190.6" height="48.0" rx="10.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-<text x="1115.0" y="329.9" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">Click &quot;Dismiss Report&quot;</text>
-<rect x="910.3" y="431.0" width="189.4" height="48.0" rx="10.0" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
-<text x="1005.0" y="459.9" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Click &quot;Back to Queue&quot;</text>
-<rect x="1232.7" y="425.5" width="204.5" height="59.0" rx="29.5" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
-<text x="1335.0" y="450.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Way Out: Leave pending</text>
-<text x="1335.0" y="469.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#334155">(return to Queue S6)</text>
-<rect x="1414.6" y="180.5" width="220.9" height="59.0" rx="29.5" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
-<text x="1525.0" y="205.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#14532D">Success: Report resolved</text>
-<text x="1525.0" y="224.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#14532D">(return to Queue S6)</text>
-<rect x="820.0" y="149.0" width="79.9" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-<text x="860.0" y="164.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Valid issue</text>
-<rect x="835.7" y="334.0" width="98.6" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-<text x="885.0" y="349.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Dismiss (false)</text>
-<rect x="813.5" y="444.0" width="82.9" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-<text x="855.0" y="459.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#64748B">Skip / back</text>
-<rect x="1015.8" y="94.0" width="118.3" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-<text x="1075.0" y="109.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Fix tags / bounds</text>
-<rect x="1031.6" y="219.0" width="96.7" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
-<text x="1080.0" y="234.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Remove (spam)</text>
+<rect x="253.7" y="230.5" width="242.6" height="59.0" rx="10.0" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+<path d="M 263.7 230.5 L 260.7 230.5 L 260.7 289.5 L 263.7 289.5 A 10.0 10.0 0 0 1 253.7 279.5 L 253.7 240.5 A 10.0 10.0 0 0 1 263.7 230.5 Z" fill="#1E293B"/>
+<text x="378.0" y="255.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A">Screen · Report Review (S6)</text>
+<text x="378.0" y="274.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#475569">Player · reported type · note</text>
+<rect x="538.5" y="230.5" width="193.0" height="59.0" rx="10.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="635.0" y="255.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">Audition passage &amp;</text>
+<text x="635.0" y="274.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">inspect reported tags</text>
+<polygon points="845.0,215.0 917.5,260.0 845.0,305.0 772.5,260.0" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2" stroke-linejoin="round"/>
+<text x="845.0" y="256.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">Action on</text>
+<text x="845.0" y="273.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">report?</text>
+<polygon points="1080.0,116.2 1147.5,160.0 1080.0,203.8 1012.5,160.0" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2" stroke-linejoin="round"/>
+<text x="1080.0" y="156.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">Fix or</text>
+<text x="1080.0" y="173.2" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.0" font-weight="600" fill="#713F12">remove?</text>
+<rect x="1302.5" y="75.5" width="185.0" height="59.0" rx="10.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="1395.0" y="100.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">Edit tags / bounds &amp;</text>
+<text x="1395.0" y="119.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">click &quot;Apply Fix&quot;</text>
+<rect x="1302.5" y="195.5" width="185.0" height="59.0" rx="10.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="1395.0" y="220.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">Confirm &amp; click</text>
+<text x="1395.0" y="239.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">&quot;Remove Passage&quot;</text>
+<rect x="1129.7" y="311.0" width="190.6" height="48.0" rx="10.0" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="1225.0" y="339.9" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1E3A8A">Click &quot;Dismiss Report&quot;</text>
+<rect x="990.3" y="441.0" width="189.4" height="48.0" rx="10.0" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+<text x="1085.0" y="469.9" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Click &quot;Back to Queue&quot;</text>
+<rect x="1332.7" y="435.5" width="204.5" height="59.0" rx="29.5" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+<text x="1435.0" y="460.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#334155">Way Out: Leave pending</text>
+<text x="1435.0" y="479.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#334155">(return to Queue S6)</text>
+<rect x="1574.6" y="195.5" width="220.9" height="59.0" rx="29.5" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+<text x="1685.0" y="220.6" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#14532D">Success: Report resolved</text>
+<text x="1685.0" y="239.1" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#14532D">(return to Queue S6)</text>
+<rect x="895.0" y="149.0" width="79.9" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="935.0" y="164.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Valid issue</text>
+<rect x="915.7" y="344.0" width="98.6" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="965.0" y="359.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Dismiss (false)</text>
+<rect x="893.5" y="454.0" width="82.9" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="935.0" y="469.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#64748B">Skip / back</text>
+<rect x="1132.8" y="94.0" width="118.3" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1192.0" y="109.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Fix tags / bounds</text>
+<rect x="1115.6" y="214.0" width="152.8" height="22.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="1192.0" y="229.0" text-anchor="middle" font-family="Inter, 'DejaVu Sans', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Remove (spam / broken)</text>
 </svg>

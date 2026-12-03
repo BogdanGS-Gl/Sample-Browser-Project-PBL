@@ -183,7 +183,7 @@
         <!-- Real YouTube IFrame Embed Toggle -->
         <button type="button" onclick="toggleLiveYT()" id="tb-live-yt" title="Switch between real YouTube IFrame embed (for live demo over http://localhost) and static real thumbnail preview"
           class="px-2.5 py-1.5 rounded-md text-xs font-medium border transition">
-          ▶ Live YT IFrame
+          Live YT IFrame
         </button>
 
         <!-- Hide Bar / Screenshot Mode -->
@@ -592,8 +592,8 @@
       s5Tab: 'signup', // 'signup' | 'login'
       s5Context: 'save', // 'save' | 'report' | 'crate'
       s5ReturnTo: 's4',
-      s5Email: 'alex.kaelo@studio.fm',
-      s5Password: 'studio2026pass',
+      s5Email: '',
+      s5Password: '',
       s5Error: '',
 
       // S6 Personal Crate State (UFD-7)
@@ -637,12 +637,17 @@
     const stopAttr = () => on('click', stop);
 
     /* -----------------------------------------------------------------------
-     * 4. UNIFIED BRAND LOGO (Open-source Phosphor vinyl icon + clean sans type)
+     * 4. UNIFIED BRAND LOGO (Inline Lucide disc-3 SVG + matching assets/logo.svg)
      * --------------------------------------------------------------------- */
     function renderUnifiedLogo(sizeClass = 'w-6 h-6', textClass = 'text-[15px]') {
       return `
         <div class="inline-flex items-center gap-2 select-none">
-          <img src="assets/logo.svg" alt="Sample Browser" class="${sizeClass} shrink-0 object-contain" />
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${sizeClass} shrink-0 text-[#111111]" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M6 12c0-1.7.7-3.2 1.8-4.2" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M18 12c0 1.7-.7 3.2-1.8 4.2" />
+          </svg>
           <span class="${textClass} font-semibold tracking-tight text-[#111111]">Sample Browser</span>
         </div>
       `;
@@ -763,16 +768,16 @@
       const chipHtml = (q) => {
         const hasPath = q.path.length > 0;
         return `
-          <span class="shrink-0 inline-flex items-center gap-1.5 h-[36px] pl-2.5 pr-1 rounded-[2px] bg-[#161513] border border-[#161513] text-[#FAF8F3]" title="${esc(q.cat)}">
-            <span class="flex flex-col items-start leading-tight whitespace-nowrap">
-              <span class="font-mono text-[11.5px] font-semibold">${esc(q.label)}</span>
+          <span class="shrink-0 inline-flex items-center gap-1.5 h-[34px] pl-3 pr-1.5 rounded-full bg-[#171717] text-white" title="${esc(q.cat)}">
+            <span class="flex items-baseline gap-1.5 whitespace-nowrap">
+              <span class="text-[12px] font-medium">${esc(q.label)}</span>
               ${hasPath
                 ? `<button type="button"${on('click', (e) => { stop(e); Object.assign(ui, { menuOpen: true, text: '', hi: 0, path: q.path, folderText: '', replaceKey: q.key }); renderApp(); })}
-                    title="Replace with another tag from this folder" class="text-[9.5px] font-mono uppercase tracking-wider text-[#D5CFC2] hover:text-[#FAF8F3] underline decoration-dotted underline-offset-2">${esc(q.cat)}</button>`
-                : `<span class="text-[9.5px] font-mono uppercase tracking-wider text-[#938D82]">Word</span>`}
+                    title="Replace with another tag from this folder" class="text-[10.5px] text-white/70 hover:text-white underline decoration-dotted underline-offset-2">${esc(q.cat)}</button>`
+                : `<span class="text-[10.5px] text-white/60">Word</span>`}
             </span>
             <button type="button" aria-label="Remove ${esc(q.label)}"${on('click', (e) => { stop(e); P.remove(q.key); renderApp(); })}
-              class="w-6 h-6 rounded-[2px] text-[#D5CFC2] hover:text-[#FAF8F3] hover:bg-[#FAF8F3]/15 flex items-center justify-center">${ICON_X}</button>
+              class="w-5 h-5 rounded-full text-white/75 hover:text-white hover:bg-white/15 flex items-center justify-center">${ICON_X}</button>
           </span>`;
       };
 
@@ -789,41 +794,41 @@
       const box = `
         <div class="flex flex-wrap items-stretch gap-2">
           <div${on('click', () => { if (!ui.menuOpen) { ui.menuOpen = true; renderApp(); } })}
-            class="flex-[1_1_340px] min-w-0 h-[48px] flex items-center gap-2.5 pl-3.5 pr-1.5 rounded-[2px] bg-[#FAF8F3] border ${ui.menuOpen || typing ? 'border-[#C83E2B]' : 'border-[#161513]'} text-left transition">
-            <svg class="w-4 h-4 text-[#666158] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+            class="flex-[1_1_340px] min-w-0 h-[44px] flex items-center gap-2.5 pl-3.5 pr-1.5 rounded-md bg-white border ${ui.menuOpen || typing ? 'border-[#111111]' : 'border-[#D4D4D4]'} text-left transition">
+            <svg class="w-4 h-4 text-[#737373] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
             <input ${NOI ? 'tabindex="-1"' : 'id="tp-main-input"'} type="text" value="${esc(ui.text)}" aria-label="Search samples or type a tag"
-              placeholder="Type a tag or a search word..."
+              placeholder="Search tags, instruments, or keywords..."
               ${on('input', (e) => { ui.text = e.target.value; ui.hi = 0; renderApp(); })}${on('keydown', keyText)}
-              class="flex-1 min-w-0 h-9 bg-transparent text-sm text-[#161513] placeholder-[#938D82] outline-none" />
+              class="flex-1 min-w-0 h-8 bg-transparent text-[13.5px] text-[#111111] placeholder-[#737373] outline-none" />
             <button type="button" aria-expanded="${showMenu}"${on('click', (e) => { stop(e); if (typing) Object.assign(ui, { text: '', hi: 0, menuOpen: true }); else Object.assign(ui, { menuOpen: !ui.menuOpen, replaceKey: null }); renderApp(); })}
-              class="shrink-0 h-9 inline-flex items-center gap-1.5 px-3 rounded-[2px] border text-xs font-medium whitespace-nowrap transition ${showMenu ? 'bg-[#161513] border-[#161513] text-[#FAF8F3]' : 'bg-[#EAE5DA] border-[#D5CFC2] text-[#161513] hover:border-[#161513]'}">
-              ${ICON_FOLDER}<span>Select Tags</span>
+              class="shrink-0 h-8 inline-flex items-center px-3 rounded-md border text-xs font-medium whitespace-nowrap transition ${showMenu ? 'bg-[#171717] border-[#171717] text-white' : 'bg-[#F7F7F7] border-[#E5E5E5] text-[#171717] hover:bg-[#F2F2F2]'}">
+              <span>Select Tags</span>
             </button>
           </div>
           <div class="shrink-0 flex gap-2">
             <button type="button"${on('click', (e) => { stop(e); opts.onSearch(); })}
-              class="h-[48px] px-6 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-sm font-semibold text-[#FAF8F3] transition">Search</button>
+              class="h-[44px] px-5 rounded-md bg-[#111111] hover:bg-[#262626] text-[13.5px] font-medium text-white transition">Search</button>
             <button type="button" title="Open a random passage that matches this search"${on('click', (e) => { stop(e); shuffleResult(); })}
-              class="h-[48px] inline-flex items-center gap-2 px-4 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EAE5DA] border border-[#161513] text-sm font-medium text-[#161513] transition">
-              ${ICON_SHUFFLE}<span>Shuffle</span>
+              class="h-[44px] inline-flex items-center px-4 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-[13.5px] font-medium text-[#171717] transition">
+              <span>Shuffle</span>
             </button>
           </div>
         </div>`;
       const tray = !list.length ? '' : `
         <div class="mt-2.5 flex flex-wrap items-center gap-1.5 ${opts.center ? 'justify-center' : ''}">
           ${list.map(chipHtml).join('')}
-          <button type="button"${on('click', (e) => { stop(e); state.lists.main = []; state.shown = 6; renderApp(); })} class="h-[36px] px-2.5 rounded-[2px] text-xs font-medium text-[#666158] hover:text-[#161513] underline underline-offset-2">Clear all</button>
+          <button type="button"${on('click', (e) => { stop(e); state.lists.main = []; state.shown = 6; renderApp(); })} class="h-[34px] px-2.5 rounded-md text-xs font-medium text-[#525252] hover:text-[#111111]">Clear all</button>
         </div>`;
       const filters = `
-        <div class="mt-2 flex flex-wrap gap-x-6 gap-y-0.5 text-[12.5px] font-medium text-[#666158] ${opts.center ? 'justify-center' : ''}">
-          <label class="inline-flex items-center gap-2 min-h-[30px] cursor-pointer hover:text-[#161513]"><input type="checkbox" ${state.isolated ? 'checked' : ''}${on('change', () => { state.isolated = !state.isolated; state.shown = 6; renderApp(); })} class="w-3.5 h-3.5 accent-[#161513]">Isolated only</label>
-          <label class="inline-flex items-center gap-2 min-h-[30px] cursor-pointer hover:text-[#161513]"><input type="checkbox" ${state.freeOnly ? 'checked' : ''}${on('change', () => { state.freeOnly = !state.freeOnly; state.shown = 6; renderApp(); })} class="w-3.5 h-3.5 accent-[#161513]">Free-to-use only</label>
+        <div class="mt-2 flex flex-wrap gap-x-5 gap-y-0.5 text-[13px] text-[#525252] ${opts.center ? 'justify-center' : ''}">
+          <label class="inline-flex items-center gap-2 min-h-[28px] cursor-pointer hover:text-[#111111]"><input type="checkbox" ${state.isolated ? 'checked' : ''}${on('change', () => { state.isolated = !state.isolated; state.shown = 6; renderApp(); })} class="w-3.5 h-3.5 rounded accent-[#111111]">Isolated only</label>
+          <label class="inline-flex items-center gap-2 min-h-[28px] cursor-pointer hover:text-[#111111]"><input type="checkbox" ${state.freeOnly ? 'checked' : ''}${on('change', () => { state.freeOnly = !state.freeOnly; state.shown = 6; renderApp(); })} class="w-3.5 h-3.5 rounded accent-[#111111]">Free-to-use only</label>
         </div>`;
 
       const footer = `
-        <div class="mt-3 pt-3 border-t border-[#D5CFC2] flex justify-end gap-2">
-          <button type="button"${on('click', (e) => { stop(e); state.lists.main = []; renderApp(); })} class="h-8 px-3.5 rounded-[2px] border border-[#D5CFC2] hover:border-[#161513] text-xs font-medium text-[#666158] hover:text-[#161513]">Clear all</button>
-          <button type="button"${on('click', (e) => { stop(e); closePanels(); renderApp(); })} class="h-8 px-4 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-xs font-semibold text-[#FAF8F3]">Done</button>
+        <div class="mt-3 pt-3 border-t border-[#E5E5E5] flex justify-end gap-2">
+          <button type="button"${on('click', (e) => { stop(e); state.lists.main = []; renderApp(); })} class="h-8 px-3.5 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717]">Clear all</button>
+          <button type="button"${on('click', (e) => { stop(e); closePanels(); renderApp(); })} class="h-8 px-4 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white">Done</button>
         </div>`;
 
       let panel = '';
@@ -831,27 +836,27 @@
         const rows = matches.map((e, i) => {
           const at = e.label.toLowerCase().indexOf(ql);
           const lab = at >= 0
-            ? esc(e.label.slice(0, at)) + '<mark class="bg-[#161513] text-[#FAF8F3] px-0.5 font-semibold">' + esc(e.label.slice(at, at + typed.length)) + '</mark>' + esc(e.label.slice(at + typed.length))
+            ? esc(e.label.slice(0, at)) + '<mark class="bg-[#F2F2F2] text-[#111111] font-semibold rounded px-0.5">' + esc(e.label.slice(at, at + typed.length)) + '</mark>' + esc(e.label.slice(at + typed.length))
             : esc(e.label);
           const crumbPath = e.kind === 'folder' ? e.path.slice(0, -1) : e.path;
           const cn = labelsFor(crumbPath);
-          const crumbs = crumbPath.map((cid, j) => `${j ? '<span class="text-[#938D82]">›</span>' : ''}<button type="button"${on('click', openAt(crumbPath.slice(0, j + 1)))} class="px-1 rounded-[2px] hover:text-[#161513] underline decoration-dotted underline-offset-2">${esc(cn[j])}</button>`).join('');
+          const crumbs = crumbPath.map((cid, j) => `${j ? '<span class="text-[#737373]">›</span>' : ''}<button type="button"${on('click', openAt(crumbPath.slice(0, j + 1)))} class="px-1 rounded hover:text-[#111111] underline decoration-dotted underline-offset-2">${esc(cn[j])}</button>`).join('');
           const added = e.kind === 'tag' && P.has(keyOf(e.label, e.path));
           return `
-            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-[2px] ${i === hi ? 'bg-[#EAE5DA]' : 'hover:bg-[#F4F1EA]'}">
-              <button type="button"${on('click', (ev) => { stop(ev); pickEntry(e); })} class="flex-1 min-w-0 flex items-center gap-2.5 text-left text-[13px] text-[#161513] min-h-[32px]">
-                <span class="text-[#666158]">${e.kind === 'folder' ? ICON_FOLDER : ICON_TAG}</span><span class="truncate">${lab}</span>
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-md ${i === hi ? 'bg-[#F2F2F2]' : 'hover:bg-[#F7F7F7]'}">
+              <button type="button"${on('click', (ev) => { stop(ev); pickEntry(e); })} class="flex-1 min-w-0 flex items-center gap-2.5 text-left text-[13px] text-[#111111] min-h-[32px]">
+                <span class="text-[#737373]">${e.kind === 'folder' ? ICON_FOLDER : ICON_TAG}</span><span class="truncate">${lab}</span>
               </button>
-              <span class="flex items-center gap-0.5 text-[11px] font-mono text-[#666158] shrink-0">${crumbs}</span>
-              ${added ? '<span class="ml-1 font-mono uppercase text-[10px] text-[#C83E2B]">In search</span>' : ''}
+              <span class="flex items-center gap-0.5 text-[11.5px] text-[#737373] shrink-0">${crumbs}</span>
+              ${added ? '<span class="ml-1 text-[11px] font-medium text-[#525252]">In search</span>' : ''}
             </div>`;
         }).join('');
         panel = `
-          <div class="mt-2 rounded-[2px] bg-[#FAF8F3] border border-[#161513] p-2 text-left"${stopAttr()}>
-            ${rows || `<div class="px-3 py-2.5 text-[13px] text-[#666158]">No tags match “${esc(typed)}”.</div>`}
-            <div class="mt-1 pt-2 px-1.5 pb-0.5 border-t border-[#D5CFC2] flex flex-wrap gap-2">
-              <button type="button"${on('click', (e) => { stop(e); useText(); })} class="h-8 px-3 rounded-[2px] border border-[#D5CFC2] hover:border-[#161513] text-xs text-[#161513]">Search “${esc(typed)}” as a word</button>
-              <button type="button"${on('click', (e) => { stop(e); Object.assign(ui, { text: '', hi: 0, menuOpen: true, path: [] }); renderApp(); })} class="h-8 px-3 rounded-[2px] border border-[#D5CFC2] hover:border-[#161513] text-xs font-semibold text-[#161513] inline-flex items-center gap-1.5">${ICON_FOLDER}Browse all tags</button>
+          <div class="mt-2 rounded-lg bg-white border border-[#E5E5E5] shadow-lg p-2 text-left"${stopAttr()}>
+            ${rows || `<div class="px-3 py-2.5 text-[13px] text-[#525252]">No tags match “${esc(typed)}”.</div>`}
+            <div class="mt-1 pt-2 px-1.5 pb-0.5 border-t border-[#E5E5E5] flex flex-wrap gap-2">
+              <button type="button"${on('click', (e) => { stop(e); useText(); })} class="h-8 px-3 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs text-[#171717]">Search “${esc(typed)}” as a word</button>
+              <button type="button"${on('click', (e) => { stop(e); Object.assign(ui, { text: '', hi: 0, menuOpen: true, path: [] }); renderApp(); })} class="h-8 px-3 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717]">Browse all tags</button>
             </div>
           </div>`;
       } else if (showMenu) {
@@ -861,30 +866,30 @@
         const countUnder = (p) => list.filter((q) => p.every((pid, i) => q.path[i] === pid)).length;
         const crumbs = [{ label: 'Tags', p: [] }].concat(ui.path.map((pid, i) => ({ label: names[i], p: ui.path.slice(0, i + 1) })));
         const crumbHtml = crumbs.map((c, i) => i === crumbs.length - 1
-          ? `<span class="text-[14px] font-bold text-[#161513] px-1">${esc(c.label)}</span>`
-          : `<button type="button"${on('click', go(c.p))} class="text-[12.5px] text-[#666158] hover:text-[#161513] px-1 underline decoration-dotted underline-offset-2">${esc(c.label)}</button><span class="text-[#938D82]">›</span>`).join('');
+          ? `<span class="text-[13.5px] font-semibold text-[#111111] px-1">${esc(c.label)}</span>`
+          : `<button type="button"${on('click', go(c.p))} class="text-[12.5px] text-[#525252] hover:text-[#111111] px-1 rounded underline decoration-dotted underline-offset-2">${esc(c.label)}</button><span class="text-[#737373]">›</span>`).join('');
         const chip = (shown, path, tagLabel) => {
           const item = makeItem(tagLabel || shown, path); const sel = P.has(item.key);
           return `<button type="button"${on('click', (e) => { stop(e); if (ui.replaceKey && !sel) P.replace(ui.replaceKey, item); else if (sel) P.remove(item.key); else P.add(item); renderApp(); })}
-            class="chip-t1 ${sel ? 'chip-t1-active' : ''} py-1 px-2.5">${esc(shown)}</button>`;
+            class="chip-t1 ${sel ? 'chip-t1-active' : ''}">${esc(shown)}</button>`;
         };
         let body = '';
         if (!node) {
-          body = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${TREE.map((c) => {
+          body = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${TREE.map((c) => {
             const k = countUnder([c.id]);
-            return `<button type="button"${on('click', go([c.id]))} class="min-h-[42px] flex items-center justify-between gap-2 px-3 rounded-[2px] bg-[#F4F1EA] hover:bg-[#EAE5DA] border border-[#D5CFC2] hover:border-[#161513] text-left text-[12.5px] font-medium text-[#161513] transition">
-              <span class="truncate">${esc(c.label)}</span><span class="flex items-center gap-1.5 text-[#666158]">${k ? `<span class="font-mono text-[10.5px] px-1.5 rounded-[2px] bg-[#161513] text-[#FAF8F3]">${k}</span>` : ''}${ICON_CHEV}</span></button>`;
+            return `<button type="button"${on('click', go([c.id]))} class="min-h-[40px] flex items-center justify-between gap-2 px-3 rounded-md bg-[#F7F7F7] hover:bg-[#F2F2F2] border border-[#E5E5E5] text-left text-[12.5px] font-medium text-[#111111] transition">
+              <span class="truncate">${esc(c.label)}</span><span class="flex items-center gap-1.5 text-[#737373]">${k ? `<span class="text-[11px] px-1.5 rounded-full bg-[#171717] text-white">${k}</span>` : ''}${ICON_CHEV}</span></button>`;
           }).join('')}</div>`;
         } else if (node.groups) {
           body = node.groups.map((g) => `
-            <div class="mb-3"><div class="text-[10.5px] font-mono uppercase tracking-wider text-[#666158] mb-1.5">${esc(g.title)}</div>
+            <div class="mb-3"><div class="text-[12px] font-medium text-[#525252] mb-1.5">${esc(g.title)}</div>
             <div class="flex flex-wrap gap-1.5">${g.items.map((l) => chip(l, ui.path)).join('')}</div></div>`).join('');
         } else {
           const kids = node.items || [];
           const folders = kids.filter((k) => k.items).map((f) => {
             const p = ui.path.concat([f.id]); const k = countUnder(p);
-            return `<button type="button"${on('click', go(p))} class="h-8 inline-flex items-center gap-2 pl-2.5 pr-2 rounded-[2px] bg-[#F4F1EA] hover:bg-[#EAE5DA] border border-[#D5CFC2] hover:border-[#161513] text-[12px] font-medium text-[#161513]">
-              <span class="text-[#666158]">${ICON_FOLDER}</span>${esc(f.label)}${k ? `<span class="font-mono text-[10px] px-1.5 rounded-[2px] bg-[#161513] text-[#FAF8F3]">${k}</span>` : ''}${ICON_CHEV}</button>`;
+            return `<button type="button"${on('click', go(p))} class="h-8 inline-flex items-center gap-2 pl-2.5 pr-2 rounded-md bg-[#F7F7F7] hover:bg-[#F2F2F2] border border-[#E5E5E5] text-[12px] font-medium text-[#111111]">
+              <span class="text-[#737373]">${ICON_FOLDER}</span>${esc(f.label)}${k ? `<span class="text-[10.5px] px-1.5 rounded-full bg-[#171717] text-white">${k}</span>` : ''}${ICON_CHEV}</button>`;
           }).join('');
           const all = ui.path.length > 1 ? [chip('All ' + node.label.toLowerCase(), ui.path, node.label)] : [];
           const tagChips = all.concat(kids.filter((k) => !k.items).map((t) => chip(t.label, ui.path))).join('');
@@ -896,18 +901,18 @@
           <div class="mt-3 flex flex-wrap gap-2">
             <input ${NOI ? 'tabindex="-1"' : 'id="tp-main-folder"'} type="text" value="${esc(ui.folderText)}" placeholder="${esc(input.placeholder)}" aria-label="${esc(input.placeholder)}"
               ${on('input', (e) => { ui.folderText = e.target.value; renderApp(); })}${on('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addFolderText(); } })}
-              class="flex-[1_1_220px] h-9 px-3 rounded-[2px] bg-[#F4F1EA] border border-[#D5CFC2] focus:border-[#161513] text-sm text-[#161513] placeholder-[#938D82] outline-none" />
-            <button type="button"${on('click', (e) => { stop(e); addFolderText(); })} class="h-9 px-4 rounded-[2px] bg-[#EAE5DA] hover:bg-[#D5CFC2] border border-[#161513] text-xs font-semibold text-[#161513]">Add tag</button>
+              class="flex-[1_1_220px] h-9 px-3 rounded-md bg-white border border-[#D4D4D4] focus:border-[#111111] text-[13px] text-[#111111] placeholder-[#737373] outline-none" />
+            <button type="button"${on('click', (e) => { stop(e); addFolderText(); })} class="h-9 px-4 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717]">Add tag</button>
           </div>`;
         const replacing = ui.replaceKey ? list.find((q) => q.key === ui.replaceKey) : null;
         panel = `
-          <div class="mt-2 rounded-[2px] bg-[#FAF8F3] border border-[#161513] p-4 text-left"${stopAttr()}>
-            <div class="flex items-center gap-2 mb-3 pb-2.5 border-b border-[#D5CFC2]">
-              ${node ? `<button type="button" aria-label="Back"${on('click', go(ui.path.slice(0, -1)))} class="w-7 h-7 rounded-[2px] hover:bg-[#EAE5DA] text-[#161513] flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>` : ''}
+          <div class="mt-2 rounded-lg bg-white border border-[#E5E5E5] shadow-lg p-4 text-left"${stopAttr()}>
+            <div class="flex items-center gap-2 mb-3 pb-2.5 border-b border-[#E5E5E5]">
+              ${node ? `<button type="button" aria-label="Back"${on('click', go(ui.path.slice(0, -1)))} class="w-7 h-7 rounded-md hover:bg-[#F2F2F2] text-[#111111] flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>` : ''}
               <nav aria-label="Tag folders" class="flex-1 min-w-0 flex flex-wrap items-center gap-0.5">${crumbHtml}</nav>
-              <button type="button" aria-label="Close tag menu"${on('click', (e) => { stop(e); closePanels(); renderApp(); })} class="w-7 h-7 rounded-[2px] hover:bg-[#EAE5DA] text-[#666158] hover:text-[#161513] flex items-center justify-center">${ICON_X}</button>
+              <button type="button" aria-label="Close tag menu"${on('click', (e) => { stop(e); closePanels(); renderApp(); })} class="w-7 h-7 rounded-md hover:bg-[#F2F2F2] text-[#737373] hover:text-[#111111] flex items-center justify-center">${ICON_X}</button>
             </div>
-            ${replacing ? `<div class="mb-3 pb-2 border-b border-[#D5CFC2] font-mono text-[11px] text-[#C83E2B]">REPLACING “${esc(replacing.label)}” — PICK ANOTHER TAG OR PRESS DONE</div>` : ''}
+            ${replacing ? `<div class="mb-3 pb-2 border-b border-[#E5E5E5] text-xs text-[#525252]">Replacing “${esc(replacing.label)}” — pick another tag or press Done.</div>` : ''}
             <div class="max-h-[280px] overflow-auto sb-scroll pr-1">${body}</div>
             ${footer}
           </div>`;
@@ -966,92 +971,89 @@
     function searchTag(t) { P.add(makeItem(t.label, t.path)); closePanels(); goToScreen('s2'); }
 
     /* -----------------------------------------------------------------------
-     * 9. SCREEN S1: LANDING / HOME (Archival Editorial 2:1 + Indexed Passages Table)
+     * 9. SCREEN S1: LANDING / HOME (Clean Catalog Entry + 6 Recently Indexed Rows)
      * --------------------------------------------------------------------- */
     function renderS1() {
       const recentSpecs = [
         ['ryo', 2],
+        ['bobjames', 0],
+        ['hiroshi', 0],
         ['epicsax', 0],
         ['dragonforce', 0],
-        ['bobjames', 0]
+        ['wiishop', 0]
       ];
       const recentRows = recentSpecs.map(([k, xi]) => {
         const song = CATALOG[k];
         const sec = song && song.secs[xi] ? song.secs[xi] : song.secs[0];
-        const allTags = sec.tags.concat(sec.desc).slice(0, 4).map((t) => t.label).join(' · ');
+        const tags = sec.tags.concat(sec.desc).slice(0, 3);
         return `
-          <tr${on('click', () => openSection(k, xi))} class="cursor-pointer hover:bg-[#EFECE4] transition-colors">
-            <td class="py-2 pr-3 w-[56px]">
-              <div class="w-[44px] h-[28px] overflow-hidden border border-[#BDB6A8] bg-[#161513]">
+          <tr${on('click', () => openSection(k, xi))} class="cursor-pointer hover:bg-[#FAFAFA] transition-colors">
+            <td class="py-2.5 pr-3 w-[60px]">
+              <div class="w-[48px] h-[28px] rounded overflow-hidden bg-[#F2F2F2]">
                 ${renderArtwork(song.art, 'thumb')}
               </div>
             </td>
-            <td class="py-2 pr-4">
-              <div class="text-[13px] font-medium text-[#161513] truncate">${esc(song.artist)} <span class="text-[#938D82]">—</span> ${esc(song.title)}</div>
+            <td class="py-2.5 pr-4">
+              <div class="text-[13.5px] font-medium text-[#111111] truncate">${esc(song.artist)} <span class="text-[#737373] font-normal">· ${esc(song.title)}</span></div>
             </td>
-            <td class="py-2 pr-4 whitespace-nowrap font-mono text-[11.5px] font-medium text-[#161513]">${rangeOf(sec)}</td>
-            <td class="py-2 font-mono text-[11px] text-[#666158] truncate max-w-[340px]">${esc(allTags)}</td>
+            <td class="py-2.5 pr-4 whitespace-nowrap font-mono text-[12px] text-[#525252]">${rangeOf(sec)}</td>
+            <td class="py-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                ${tags.map((t) => `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F3F4F6] text-[11px] font-medium text-[#525252]">${esc(t.label)}</span>`).join('')}
+              </div>
+            </td>
           </tr>`;
       }).join('');
 
       const inner = `
-        <div class="flex-1 flex flex-col bg-[#F4F1EA] text-[#161513]">
-          <!-- Top Editorial Masthead Bar -->
-          <div class="flex items-center justify-between px-8 py-3.5 bg-[#EAE5DA] border-b border-[#D5CFC2]">
-            <button type="button" onclick="goToScreen('s1')" class="hover:opacity-85 transition">
-              ${renderUnifiedLogo('w-6 h-6', 'text-[15.5px]')}
+        <div class="flex-1 flex flex-col bg-[#FFFFFF] text-[#111111]">
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between px-8 py-3.5 border-b border-[#E5E5E5] bg-[#FFFFFF]">
+            <button type="button" onclick="goToScreen('s1')" class="hover:opacity-80 transition">
+              ${renderUnifiedLogo('w-6 h-6', 'text-[15px]')}
             </button>
             <div class="flex items-center gap-2.5">
               <button type="button" onclick="openCrateGate('s1')"
-                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#BDB6A8] text-xs font-medium text-[#161513] transition">
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
                 <span>My Crate</span>
-                <span class="font-mono text-[11px] text-[#666158]">${state.crateItems.length}</span>
+                <span class="text-[#737373]">${state.crateItems.length}</span>
               </button>
               ${state.isSignedIn ? `
               <button type="button" onclick="goToScreen('s6')" title="Alex 'Kaelo' Miller — Signed in"
-                class="w-8 h-8 rounded-[2px] bg-[#161513] text-[#FAF8F3] font-mono text-[11px] font-bold flex items-center justify-center">
+                class="w-8 h-8 rounded-full bg-[#111111] text-white text-[11px] font-semibold flex items-center justify-center">
                 AK
               </button>` : `
               <button type="button" onclick="openAuth('crate', 's1')"
-                class="px-3.5 py-1.5 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#161513] text-xs font-medium text-[#161513] transition">
+                class="px-3.5 py-1.5 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
                 Sign In
               </button>`}
             </div>
           </div>
 
-          <!-- Left-Aligned Editorial Body -->
-          <div class="flex-1 flex flex-col justify-between px-8 py-7 max-w-[1140px] w-full mx-auto">
+          <!-- Compact Catalog Body -->
+          <div class="flex-1 flex flex-col px-8 py-7 max-w-[1060px] w-full mx-auto">
             <div>
-              <!-- Asymmetric 2:1 Editorial Hero -->
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 border-b border-[#D5CFC2]">
-                <div class="lg:col-span-8">
-                  <div class="font-mono text-[10.5px] uppercase tracking-widest text-[#666158] mb-2">Archival Sample Index · 4–30 s Cue Catalog</div>
-                  <h1 class="text-[46px] sm:text-[56px] font-display text-[#161513] leading-[0.98]">
-                    Dig straight to the passage.
-                  </h1>
-                </div>
-                <div class="lg:col-span-4 pb-1">
-                  <p class="text-[13.5px] text-[#666158] leading-relaxed">
-                    Passage-level discovery for music producers — audition verified <span class="font-mono text-[#161513] font-medium whitespace-nowrap">4–30 s</span> breaks, stems, and harmonic phrases inside full-track context.
-                  </p>
-                </div>
-              </div>
+              <h1 class="text-[32px] sm:text-[34px] font-semibold tracking-tight text-[#111111] leading-tight">
+                Dig straight to the passage
+              </h1>
+              <p class="mt-1.5 text-[14.5px] text-[#525252]">
+                Find specific breaks, stems, and chord loops inside full tracks.
+              </p>
 
-              <!-- Full-Width Flat Search Row -->
-              <div class="py-5 border-b border-[#D5CFC2]">
+              <div class="mt-5">
                 ${renderSearch({ center: false, onSearch: () => { closePanels(); state.shown = 6; goToScreen('s2'); } })}
               </div>
             </div>
 
-            <!-- Recently Indexed Passages Compact Catalog Table -->
-            <div class="pt-5">
+            <!-- Recently Indexed Passages -->
+            <div class="mt-7 pt-5 border-t border-[#E5E5E5]">
               <div class="flex items-center justify-between mb-2">
-                <h2 class="font-mono text-[10.5px] uppercase tracking-widest text-[#666158] font-semibold">Recently Indexed Passages</h2>
-                <button type="button" onclick="goToScreen('s2')" class="font-mono text-[10.5px] uppercase tracking-wider text-[#C83E2B] hover:text-[#A83121] font-semibold">View full index →</button>
+                <h2 class="text-[13px] font-semibold text-[#111111]">Recently indexed passages</h2>
+                <button type="button" onclick="goToScreen('s2')" class="text-xs font-medium text-[#525252] hover:text-[#111111]">Browse all</button>
               </div>
-              <div class="border-t border-b border-[#D5CFC2] bg-[#FAF8F3] px-3">
+              <div class="border-t border-[#EEEEEE]">
                 <table class="w-full text-left border-collapse">
-                  <tbody class="divide-y divide-[#D5CFC2]">
+                  <tbody class="divide-y divide-[#EEEEEE]">
                     ${recentRows}
                   </tbody>
                 </table>
@@ -1064,7 +1066,7 @@
     }
 
     /* -----------------------------------------------------------------------
-     * 10. SCREEN S2: DISCOVERY RESULTS (Dense Archival Grid)
+     * 10. SCREEN S2: DISCOVERY RESULTS (Clean Airy Product Grid)
      * --------------------------------------------------------------------- */
     function renderS2() {
       const ui = state.pick.main;
@@ -1073,108 +1075,102 @@
       const countUnder = (id) => state.lists.main.filter((q) => q.path[0] === id).length;
       const cards = visible.map((o) => {
         const matchedTag = (t) => r.tagQ.some((q) => tagMatches(q, t));
-        const allTags = o.sec.tags.concat(o.sec.desc);
-        const tagLine = allTags.map((t) => matchedTag(t)
-          ? `<span class="bg-[#161513] text-[#FAF8F3] px-1">${esc(t.label)}</span>`
-          : `<span>${esc(t.label)}</span>`
-        ).join('<span class="text-[#938D82] mx-1">·</span>');
+        const pills = o.sec.tags.concat(o.sec.desc).slice(0, 3);
         return `
           <article${on('click', () => openSection(o.song, o.xi))}
-            class="cursor-pointer group bg-[#FAF8F3] hover:bg-[#EFECE4] p-3 flex flex-col transition-colors">
-            <div class="relative aspect-[16/9] w-full overflow-hidden bg-[#161513] border border-[#D5CFC2]">
+            class="cursor-pointer group flex flex-col">
+            <div class="relative aspect-[16/9] w-full rounded-md overflow-hidden bg-[#F2F2F2]">
               ${renderArtwork(o.data.art, 'card')}
-              <div class="absolute bottom-1.5 right-1.5 font-mono text-[10.5px] font-medium px-1.5 py-0.5 bg-[#161513] text-[#FAF8F3]">
+              <div class="absolute bottom-2 right-2 font-mono text-[11px] font-medium px-1.5 py-0.5 rounded bg-black/75 text-white">
                 ${rangeOf(o.sec)} · ${o.sec.e - o.sec.s}s
               </div>
             </div>
-            <div class="mt-2.5 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 class="text-[13.5px] font-semibold text-[#161513] group-hover:text-[#C83E2B] transition-colors truncate">${esc(o.data.title)}</h3>
-                <div class="mt-0.5 flex items-center justify-between gap-2 text-[11.5px] text-[#666158]">
-                  <span class="truncate">${esc(o.data.artist)}${o.data.year ? ' · ' + o.data.year : ''}</span>
-                  <span class="font-mono text-[10.5px] shrink-0">${r.totalQ ? `${o.m}/${r.totalQ}` : fmt(o.data.dur)}</span>
-                </div>
+            <div class="mt-2.5 flex-1 flex flex-col">
+              <h3 class="text-[14px] font-medium text-[#111111] group-hover:text-[#525252] transition-colors truncate">${esc(o.data.title)}</h3>
+              <div class="mt-0.5 flex items-center justify-between gap-2 text-[12.5px] text-[#525252]">
+                <span class="truncate">${esc(o.data.artist)}${o.data.year ? ' · ' + o.data.year : ''}</span>
+                <span class="font-mono text-[11px] text-[#737373] shrink-0">${r.totalQ ? `${o.m}/${r.totalQ}` : fmt(o.data.dur)}</span>
               </div>
-              <div class="mt-2 pt-2 border-t border-[#D5CFC2] font-mono text-[10.5px] leading-snug text-[#666158] truncate" title="${esc(allTags.map((t) => t.label).join(' · '))}">
-                ${tagLine}
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                ${pills.map((t) => `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ${matchedTag(t) ? 'bg-[#171717] text-white' : 'bg-[#F3F4F6] text-[#525252]'}">${esc(t.label)}</span>`).join('')}
               </div>
             </div>
           </article>`;
       }).join('');
 
       const inner = `
-        <div class="flex-1 flex flex-col md:flex-row min-h-[688px] bg-[#F4F1EA] text-[#161513]">
-          <aside class="w-full md:w-[220px] shrink-0 bg-[#EAE5DA] border-b md:border-b-0 md:border-r border-[#D5CFC2] flex flex-col">
-            <div class="px-4 py-3.5 border-b border-[#D5CFC2]">
-              <button type="button" onclick="goToScreen('s1')" class="hover:opacity-85 transition">
+        <div class="flex-1 flex flex-col md:flex-row min-h-[700px] bg-[#FFFFFF] text-[#111111]">
+          <aside class="w-full md:w-[220px] shrink-0 bg-[#F7F7F7] border-b md:border-b-0 md:border-r border-[#E5E5E5] flex flex-col">
+            <div class="px-4 py-3.5 border-b border-[#E5E5E5]">
+              <button type="button" onclick="goToScreen('s1')" class="hover:opacity-80 transition">
                 ${renderUnifiedLogo('w-5 h-5', 'text-[14.5px]')}
               </button>
             </div>
-            <div class="p-4 flex-1">
-              <div class="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#666158] mb-2">Tag folders</div>
+            <div class="p-3 flex-1">
+              <div class="px-2.5 text-[12px] font-medium text-[#737373] mb-1.5">Categories</div>
               <div class="flex flex-col gap-0.5">
                 ${TREE.map((c) => {
                   const k = countUnder(c.id); const open = ui.menuOpen && ui.path[0] === c.id;
                   return `<button type="button"${on('click', (e) => { stop(e); Object.assign(ui, { menuOpen: true, text: '', hi: 0, path: [c.id], folderText: '', replaceKey: null }); renderApp(); })}
-                    class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[2px] text-left text-[12.5px] transition ${open ? 'bg-[#161513] text-[#FAF8F3]' : 'text-[#161513] hover:bg-[#DFD9CC]'}">
-                    <span class="truncate">${esc(c.label)}</span>${k ? `<span class="font-mono text-[10.5px] ${open ? 'text-[#FAF8F3]' : 'text-[#C83E2B] font-semibold'}">${k}</span>` : ''}</button>`;
+                    class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-left text-[13px] transition ${open ? 'bg-[#171717] text-white font-medium' : 'text-[#171717] hover:bg-[#EFEFEF]'}">
+                    <span class="truncate">${esc(c.label)}</span>${k ? `<span class="text-[11px] ${open ? 'text-white/80' : 'text-[#737373]'}">${k}</span>` : ''}</button>`;
                 }).join('')}
               </div>
             </div>
           </aside>
 
-          <section class="flex-1 min-w-0 flex flex-col bg-[#F4F1EA]">
-            <div class="px-5 py-3 border-b border-[#D5CFC2] bg-[#EAE5DA] flex items-center justify-end gap-2.5">
+          <section class="flex-1 min-w-0 flex flex-col bg-[#FFFFFF]">
+            <div class="px-6 py-3.5 border-b border-[#E5E5E5] bg-[#FFFFFF] flex items-center justify-end gap-2.5">
               <button type="button" onclick="openCrateGate('s2')"
-                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#BDB6A8] text-xs font-medium text-[#161513] transition">
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
                 <span>My Crate</span>
-                <span class="font-mono text-[11px] text-[#666158]">${state.crateItems.length}</span>
+                <span class="text-[#737373]">${state.crateItems.length}</span>
               </button>
               <button type="button" onclick="openAuth('crate', 's2')" title="${state.isSignedIn ? 'Alex Kaelo Miller — Account' : 'Sign In / Sign Up'}"
                 class="${state.isSignedIn
-                  ? 'w-8 h-8 rounded-[2px] bg-[#161513] text-xs font-mono font-bold text-[#FAF8F3] flex items-center justify-center'
-                  : 'px-3.5 py-1.5 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#161513] text-xs font-medium text-[#161513] transition'}">
+                  ? 'w-8 h-8 rounded-full bg-[#111111] text-xs font-semibold text-white flex items-center justify-center'
+                  : 'px-3.5 py-1.5 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition'}">
                 ${state.isSignedIn ? 'AK' : 'Sign In'}
               </button>
             </div>
-            <div class="px-5 py-4 border-b border-[#D5CFC2]">
+            <div class="px-6 py-4 border-b border-[#E5E5E5]">
               ${renderSearch({ onSearch: () => { closePanels(); state.shown = 6; renderApp(); } })}
             </div>
 
-            <div class="px-5 pt-4 pb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <div class="flex items-baseline gap-3">
-                <h2 class="font-display text-[28px] leading-none text-[#161513]">Discovery Results</h2>
-                <span class="text-xs font-mono text-[#666158]">${r.pool.length} matching passages · 4–30 s cues</span>
+            <div class="px-6 pt-5 pb-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-baseline gap-2.5">
+                <h2 class="text-[18px] font-semibold text-[#111111]">Discovery results</h2>
+                <span class="text-[13px] text-[#525252]">${r.pool.length} matching passages</span>
               </div>
               <div class="flex items-center gap-2">
-                <label class="font-mono text-[10.5px] uppercase tracking-wider text-[#666158]">Sort</label>
+                <label class="text-xs text-[#737373]">Sort</label>
                 <div class="relative">
                   <select aria-label="Sort results"${on('change', (e) => { state.sortBy = e.target.value; renderApp(); })}
-                    class="appearance-none rounded-[2px] bg-[#FAF8F3] border border-[#D5CFC2] hover:border-[#161513] pl-2.5 pr-7 py-1 text-xs font-medium text-[#161513] outline-none focus:border-[#161513]">
+                    class="appearance-none rounded-md bg-white border border-[#D4D4D4] hover:border-[#A3A3A3] pl-2.5 pr-7 py-1.5 text-xs font-medium text-[#171717] outline-none focus:border-[#111111]">
                     <option value="relevance" ${state.sortBy === 'relevance' ? 'selected' : ''}>Relevance (tags matched)</option>
                     <option value="shortest" ${state.sortBy === 'shortest' ? 'selected' : ''}>Shortest passage</option>
                     <option value="duration" ${state.sortBy === 'duration' ? 'selected' : ''}>Track duration</option>
                   </select>
-                  <svg class="w-3 h-3 text-[#666158] pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  <svg class="w-3 h-3 text-[#737373] pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </div>
               </div>
             </div>
 
-            <div class="px-5 pb-5">
-              ${cards ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#D5CFC2] border border-[#D5CFC2]">${cards}</div>`
-                : `<div class="p-7 border border-dashed border-[#938D82] bg-[#FAF8F3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="px-6 pb-6">
+              ${cards ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${cards}</div>`
+                : `<div class="p-7 rounded-lg border border-[#E5E5E5] bg-[#F7F7F7] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                      <div>
-                       <div class="text-sm font-semibold text-[#161513]">No passages match these filters</div>
-                       <div class="mt-1 text-xs text-[#666158]">Adjust or clear active filter chips, untick checkboxes, or jump to your saved crate.</div>
+                       <div class="text-sm font-semibold text-[#111111]">No passages match these filters</div>
+                       <div class="mt-1 text-xs text-[#525252]">Adjust or clear active filter chips, untick checkboxes, or jump to your saved crate.</div>
                      </div>
                      <div class="flex items-center gap-2 shrink-0">
                        <button type="button"${on('click', () => { state.lists.main = []; state.isolated = false; state.freeOnly = false; state.shown = 6; renderApp(); })}
-                         class="px-3.5 py-2 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-xs font-semibold text-[#FAF8F3] transition">Reset filters</button>
+                         class="px-3.5 py-2 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white transition">Reset filters</button>
                        <button type="button" onclick="openCrateGate('s2')"
-                         class="px-3.5 py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EAE5DA] border border-[#161513] text-xs font-medium text-[#161513] transition">Open Crate</button>
+                         class="px-3.5 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">Open Crate</button>
                      </div>
                    </div>`}
-              ${r.pool.length > visible.length ? `<button type="button"${on('click', () => { state.shown += 6; renderApp(); })} class="mt-4 h-9 px-4 rounded-[2px] bg-[#FAF8F3] border border-[#161513] hover:bg-[#EAE5DA] text-xs font-semibold text-[#161513]">Show 6 more</button>` : ''}
+              ${r.pool.length > visible.length ? `<button type="button"${on('click', () => { state.shown += 6; renderApp(); })} class="mt-5 h-9 px-4 rounded-md bg-white border border-[#D4D4D4] hover:bg-[#F5F5F5] text-xs font-medium text-[#171717]">Show 6 more</button>` : ''}
             </div>
           </section>
         </div>
@@ -1191,8 +1187,8 @@
     const sameInst = (a, b) => { const ka = instKeys(a); return instKeys(b).some((k) => ka.includes(k)); };
     function secColor(i) {
       const song = curSong();
-      if (i === state.sec) return state.loopEnabled ? '#D92D20' : '#C83E2B';
-      return sameInst(song.secs[state.sec], song.secs[i]) ? '#666158' : '#BDB6A8';
+      if (i === state.sec) return state.loopEnabled ? '#DC2626' : '#111111';
+      return sameInst(song.secs[state.sec], song.secs[i]) ? '#737373' : '#D4D4D4';
     }
     function paintPlayhead() {
       const pct = Math.min(100, state.time / curSong().dur * 100).toFixed(2) + '%';
@@ -1213,16 +1209,16 @@
       };
       return `
         <div class="group relative ${compact ? 'h-6' : 'h-5'} flex items-center cursor-pointer touch-none select-none"${on('pointerdown', down)}${on('pointermove', move)}${on('pointerup', up)}${on('pointercancel', () => { SCRUB = null; })}>
-          <div class="relative w-full h-1.5 bg-[#D5CFC2] transition-all">
-            ${song.secs.map((x, i) => `<span class="absolute top-0 bottom-0" style="left:${pct(x.s).toFixed(2)}%;width:${pct(x.e - x.s).toFixed(2)}%;min-width:5px;background:${secColor(i)}"></span>`).join('')}
+          <div class="relative w-full h-1.5 rounded-full bg-[#E5E5E5] transition-all">
+            ${song.secs.map((x, i) => `<span class="absolute top-0 bottom-0 rounded-full" style="left:${pct(x.s).toFixed(2)}%;width:${pct(x.e - x.s).toFixed(2)}%;min-width:5px;background:${secColor(i)}"></span>`).join('')}
           </div>
           ${song.secs.map((x) => `
             <span class="group/sec absolute inset-y-0" style="left:${pct(x.s).toFixed(2)}%;width:${pct(x.e - x.s).toFixed(2)}%;min-width:10px">
-              <span class="pointer-events-none absolute bottom-full mb-1.5 ${pct(x.s) < 12 ? 'left-0' : pct(x.e) > 88 ? 'right-0' : 'left-1/2 -translate-x-1/2'} hidden group-hover/sec:block whitespace-nowrap rounded-[2px] bg-[#161513] border border-[#161513] px-2 py-1 text-[11px] text-[#FAF8F3] z-30">
-                <span class="font-mono text-[#FAF8F3] font-semibold">${rangeOf(x)}</span> · ${esc(x.tags.slice(0, 2).map((t) => t.label).join(' · '))}
+              <span class="pointer-events-none absolute bottom-full mb-1.5 ${pct(x.s) < 12 ? 'left-0' : pct(x.e) > 88 ? 'right-0' : 'left-1/2 -translate-x-1/2'} hidden group-hover/sec:block whitespace-nowrap rounded-md bg-[#111111] px-2.5 py-1 text-[11px] text-white shadow-md z-30">
+                <span class="font-mono font-medium">${rangeOf(x)}</span> · ${esc(x.tags.slice(0, 2).map((t) => t.label).join(' · '))}
               </span>
             </span>`).join('')}
-          <span data-knob class="pointer-events-none absolute top-1/2 ${compact ? 'w-3 h-3 -mt-1.5 -ml-1.5' : 'w-3.5 h-3.5 -mt-[7px] -ml-[7px]'} rounded-full bg-[#161513] ring-2 ring-[#FAF8F3]" style="left:${Math.min(100, pct(state.time)).toFixed(2)}%"></span>
+          <span data-knob class="pointer-events-none absolute top-1/2 ${compact ? 'w-3 h-3 -mt-1.5 -ml-1.5' : 'w-3.5 h-3.5 -mt-[7px] -ml-[7px]'} rounded-full bg-[#111111] ring-2 ring-white shadow" style="left:${Math.min(100, pct(state.time)).toFixed(2)}%"></span>
         </div>`;
     }
 
@@ -1258,68 +1254,63 @@
       return `
         <div class="flex flex-col flex-1">
           <!-- Track Heading -->
-          <div class="px-5 pt-5 pb-4 border-b border-[#D5CFC2]">
-            <h1 class="font-display text-[32px] leading-[1.0] text-[#161513]">${esc(song.title)}</h1>
-            <div class="mt-1.5 text-[13.5px] font-medium text-[#161513]">${esc(song.artist)}</div>
-            <div class="mt-1 font-mono text-[11px] uppercase tracking-wider text-[#666158]">${[song.year, fmt(song.dur), song.non ? 'Video' : 'YouTube'].filter(Boolean).join(' · ')}</div>
+          <div class="px-5 pt-5 pb-4 border-b border-[#E5E5E5]">
+            <h1 class="text-[21px] font-semibold leading-snug text-[#111111]">${esc(song.title)}</h1>
+            <div class="mt-1 text-[13.5px] font-medium text-[#525252]">${esc(song.artist)}</div>
+            <div class="mt-1 text-[12px] text-[#737373]">${[song.year, `<span class="font-mono">${fmt(song.dur)}</span>`, song.non ? 'Video' : 'YouTube'].filter(Boolean).join(' · ')}</div>
           </div>
 
-          <!-- License Row (No Box-in-Box) -->
-          <div class="px-5 py-3.5 border-b border-[#D5CFC2] flex items-start gap-2.5">
-            <span class="shrink-0 mt-0.5 text-[#666158]">${ICON_LICENSE}</span>
-            <div class="min-w-0">
-              <div class="text-[12px] font-semibold text-[#161513]">${lic.name}</div>
-              <div class="text-[11px] text-[#666158] leading-snug mt-0.5">${lic.note}</div>
-            </div>
+          <!-- License Row -->
+          <div class="px-5 py-4 border-b border-[#E5E5E5]">
+            <div class="text-[12.5px] font-medium text-[#111111]">${lic.name}</div>
+            <div class="text-[11.5px] text-[#525252] leading-snug mt-0.5">${lic.note}</div>
           </div>
 
           <!-- Song Tags -->
-          <div class="px-5 py-3.5 border-b border-[#D5CFC2]">
-            <div class="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#666158] mb-2">Song tags</div>
+          <div class="px-5 py-4 border-b border-[#E5E5E5]">
+            <div class="text-[12px] font-medium text-[#525252] mb-2">Song tags</div>
             <div class="flex flex-wrap gap-1.5">${song.songTags.map((t) => tagButton(t, 'chip-t1')).join('')}</div>
           </div>
 
-          <!-- Playback & Bounds Spec Block -->
-          <div class="px-5 py-3.5 border-b border-[#D5CFC2] space-y-3">
+          <!-- Loop Range -->
+          <div class="px-5 py-4 border-b border-[#E5E5E5] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#666158]">Playback &amp; bounds</span>
-              <span class="font-mono text-[10.5px] uppercase text-[#161513]">${len}s · 4–30 s</span>
+              <span class="text-[12px] font-medium text-[#525252]">Loop range</span>
+              <span class="text-[12px] text-[#525252]"><span class="font-mono font-medium text-[#111111]">${len}</span> sec</span>
             </div>
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1">
-                <button type="button" title="Shift start -1s"${on('click', () => adjustTrackBound('start', -1))} class="w-6 h-6 rounded-[2px] bg-[#FAF8F3] hover:bg-[#161513] hover:text-[#FAF8F3] border border-[#BDB6A8] font-mono text-xs text-[#161513] flex items-center justify-center transition-colors">-</button>
-                <span class="font-mono text-[12px] font-semibold text-[#161513] px-1.5">${fmt(state.trackStart)}</span>
-                <button type="button" title="Shift start +1s"${on('click', () => adjustTrackBound('start', 1))} class="w-6 h-6 rounded-[2px] bg-[#FAF8F3] hover:bg-[#161513] hover:text-[#FAF8F3] border border-[#BDB6A8] font-mono text-xs text-[#161513] flex items-center justify-center transition-colors">+</button>
+                <button type="button" title="Shift start -1s"${on('click', () => adjustTrackBound('start', -1))} class="w-6 h-6 rounded-md bg-white hover:bg-[#F2F2F2] border border-[#D4D4D4] text-xs text-[#171717] flex items-center justify-center transition-colors">-</button>
+                <span class="font-mono text-[12.5px] font-medium text-[#111111] px-1.5">${fmt(state.trackStart)}</span>
+                <button type="button" title="Shift start +1s"${on('click', () => adjustTrackBound('start', 1))} class="w-6 h-6 rounded-md bg-white hover:bg-[#F2F2F2] border border-[#D4D4D4] text-xs text-[#171717] flex items-center justify-center transition-colors">+</button>
               </div>
-              <span class="font-mono text-[10px] uppercase text-[#666158]">to</span>
+              <span class="text-xs text-[#737373]">to</span>
               <div class="flex items-center gap-1">
-                <button type="button" title="Shift end -1s"${on('click', () => adjustTrackBound('end', -1))} class="w-6 h-6 rounded-[2px] bg-[#FAF8F3] hover:bg-[#161513] hover:text-[#FAF8F3] border border-[#BDB6A8] font-mono text-xs text-[#161513] flex items-center justify-center transition-colors">-</button>
-                <span class="font-mono text-[12px] font-semibold text-[#161513] px-1.5">${fmt(state.trackEnd)}</span>
-                <button type="button" title="Shift end +1s"${on('click', () => adjustTrackBound('end', 1))} class="w-6 h-6 rounded-[2px] bg-[#FAF8F3] hover:bg-[#161513] hover:text-[#FAF8F3] border border-[#BDB6A8] font-mono text-xs text-[#161513] flex items-center justify-center transition-colors">+</button>
+                <button type="button" title="Shift end -1s"${on('click', () => adjustTrackBound('end', -1))} class="w-6 h-6 rounded-md bg-white hover:bg-[#F2F2F2] border border-[#D4D4D4] text-xs text-[#171717] flex items-center justify-center transition-colors">-</button>
+                <span class="font-mono text-[12.5px] font-medium text-[#111111] px-1.5">${fmt(state.trackEnd)}</span>
+                <button type="button" title="Shift end +1s"${on('click', () => adjustTrackBound('end', 1))} class="w-6 h-6 rounded-md bg-white hover:bg-[#F2F2F2] border border-[#D4D4D4] text-xs text-[#171717] flex items-center justify-center transition-colors">+</button>
               </div>
             </div>
             <div class="flex items-center justify-between gap-3 pt-1">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full ${state.loopEnabled ? 'bg-[#D92D20]' : 'bg-[#938D82]'}"></span>
-                <span class="text-[12.5px] font-medium text-[#161513]">Auto-Loop section</span>
+                <span class="w-2 h-2 rounded-full ${state.loopEnabled ? 'bg-[#DC2626]' : 'bg-[#D4D4D4]'}"></span>
+                <span class="text-[13px] font-medium text-[#111111]">Auto-Loop section</span>
               </div>
               <button type="button" role="switch" aria-checked="${state.loopEnabled}" aria-label="Auto-Loop section"${on('click', toggleLoop)}
-                class="relative w-10 h-6 rounded-full transition ${state.loopEnabled ? 'bg-[#D92D20]' : 'bg-[#BDB6A8]'}">
-                <span class="absolute top-1 ${state.loopEnabled ? 'left-5' : 'left-1'} w-4 h-4 rounded-full bg-[#FAF8F3] transition-all"></span>
+                class="relative w-10 h-6 rounded-full transition ${state.loopEnabled ? 'bg-[#DC2626]' : 'bg-[#D4D4D4]'}">
+                <span class="absolute top-1 ${state.loopEnabled ? 'left-5' : 'left-1'} w-4 h-4 rounded-full bg-white shadow-sm transition-all"></span>
               </button>
             </div>
           </div>
 
-          <!-- Primary Studio Actions -->
+          <!-- Actions -->
           <div class="p-5 mt-auto space-y-2">
             <button type="button"${on('click', () => { state.s4Start = state.trackStart; state.s4End = state.trackEnd; goToScreen('s4'); })}
-              class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-xs font-semibold text-[#FAF8F3] transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+              class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white transition">
               <span>Save / Tag passage</span>
             </button>
             <button type="button"${on('click', () => goToScreen('s7'))}
-              class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#161513] text-xs font-medium text-[#161513] transition">
-              ${ICON_FLAG}
+              class="w-full inline-flex items-center justify-center px-4 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
               <span>Report Issue</span>
             </button>
           </div>
@@ -1331,58 +1322,55 @@
       const clickAttr = (fn) => interactive ? `onclick="${fn}"` : '';
       const song = curSong(); const sec = curSec();
       const html = `
-        <div class="flex-1 flex flex-col min-h-[688px] bg-[#F4F1EA] text-[#161513]">
+        <div class="flex-1 flex flex-col min-h-[700px] bg-[#FFFFFF] text-[#111111]">
           <div class="flex-1 flex flex-col lg:flex-row">
-            <aside class="w-full lg:w-[204px] shrink-0 bg-[#EAE5DA] border-b lg:border-b-0 lg:border-r border-[#D5CFC2] flex flex-col">
-              <div class="px-4 py-3.5 border-b border-[#D5CFC2]">
-                <button type="button" ${clickAttr("goToScreen('s1')")} class="hover:opacity-85 transition">
+            <aside class="w-full lg:w-[204px] shrink-0 bg-[#F7F7F7] border-b lg:border-b-0 lg:border-r border-[#E5E5E5] flex flex-col">
+              <div class="px-4 py-3.5 border-b border-[#E5E5E5]">
+                <button type="button" ${clickAttr("goToScreen('s1')")} class="hover:opacity-80 transition">
                   ${renderUnifiedLogo('w-5 h-5', 'text-[14.5px]')}
                 </button>
               </div>
               <div class="p-4 space-y-2">
                 <button type="button" ${clickAttr("goToScreen('s2')")}
-                  class="w-full flex items-center gap-2 px-3 py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#161513] text-xs font-medium text-[#161513] transition">
-                  <span>← Back to Discovery</span>
+                  class="w-full flex items-center gap-2 px-3 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
+                  <span>Back to Discovery</span>
                 </button>
                 <button type="button" ${clickAttr("openCrateGate('s3')")}
-                  class="w-full flex items-center justify-between px-3 py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#BDB6A8] text-xs font-medium text-[#161513] transition">
+                  class="w-full flex items-center justify-between px-3 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
                   <span>My Crate</span>
-                  <span class="font-mono text-[11px] text-[#666158]">${state.crateItems.length}</span>
+                  <span class="text-[#737373]">${state.crateItems.length}</span>
                 </button>
               </div>
             </aside>
 
-            <main class="flex-1 flex flex-col p-5 min-w-0 bg-[#F4F1EA]">
+            <main class="flex-1 flex flex-col p-6 min-w-0 bg-[#FFFFFF]">
               ${state.streamUnavailable ? `
               <!-- Unavailable Video Notice (UFD-2 & FR-08: Metadata & tags remain visible) -->
-              <div class="relative w-full aspect-[16/9] rounded-[2px] overflow-hidden bg-[#FAF8F3] border border-[#D92D20] flex flex-col items-center justify-center p-6 text-center">
-                <div class="w-11 h-11 rounded-[2px] border border-[#D92D20] text-[#D92D20] flex items-center justify-center mb-3">
+              <div class="relative w-full aspect-[16/9] rounded-md overflow-hidden bg-[#F7F7F7] border border-[#E5E5E5] flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-11 h-11 rounded-full bg-white border border-[#E5E5E5] text-[#DC2626] flex items-center justify-center mb-3">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v5m0 3.5h.01"/></svg>
                 </div>
-                <h2 class="font-display text-2xl text-[#161513]">Video unavailable in YouTube IFrame</h2>
-                <p class="mt-1.5 text-xs text-[#666158] max-w-[400px] leading-relaxed">This YouTube video is unavailable due to a takedown or regional geo-block. Stored metadata and passage tags remain visible below.</p>
+                <h2 class="text-base font-semibold text-[#111111]">Video unavailable in YouTube IFrame</h2>
+                <p class="mt-1.5 text-xs text-[#525252] max-w-[400px] leading-relaxed">This YouTube video is unavailable due to a takedown or regional geo-block. Stored metadata and passage tags remain visible below.</p>
                 <div class="mt-4 flex items-center gap-2.5">
                   <button type="button" ${clickAttr("goToScreen('s2')")}
-                    class="px-4 py-2 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-xs font-semibold text-[#FAF8F3] transition">← Back to Discovery</button>
+                    class="px-4 py-2 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white transition">Back to Discovery</button>
                   <button type="button" ${clickAttr("setStreamStatus(false)")}
-                    class="px-3.5 py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EAE5DA] border border-[#161513] text-xs font-medium text-[#161513] transition">Retry player</button>
+                    class="px-3.5 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">Retry player</button>
                 </div>
               </div>
               ` : renderPlayerViewport(song, state.trackStart, state.trackEnd)}
 
               <div class="mt-3">${renderSectionBar(false)}</div>
 
-              <section class="mt-4 pt-3.5 border-t border-[#D5CFC2]">
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#161513]">Tags for <span class="text-[#C83E2B]">${fmt(state.trackStart)}–${fmt(state.trackEnd)}</span></h3>
-                  <span class="font-mono text-[10.5px] text-[#666158]">CLICK TAG TO FILTER INDEX</span>
-                </div>
+              <section class="mt-4 pt-4 border-t border-[#E5E5E5]">
+                <h3 class="text-[13px] font-semibold text-[#111111]">Tags for <span class="font-mono font-medium text-[#525252]">${fmt(state.trackStart)}–${fmt(state.trackEnd)}</span></h3>
                 <div class="mt-2.5 flex flex-wrap gap-1.5">${sec.tags.map((t) => tagButton(t, 'chip-t1')).join('')}</div>
                 ${sec.desc.length ? `<div class="mt-2 flex flex-wrap gap-1.5">${sec.desc.map((t) => tagButton(t, 'chip-t2')).join('')}</div>` : ''}
               </section>
             </main>
 
-            <aside class="w-full lg:w-[296px] shrink-0 bg-[#EAE5DA] border-t lg:border-t-0 lg:border-l border-[#D5CFC2] flex flex-col">
+            <aside class="w-full lg:w-[296px] shrink-0 bg-[#F7F7F7] border-t lg:border-t-0 lg:border-l border-[#E5E5E5] flex flex-col">
               ${renderSongDetails({ interactive })}
             </aside>
           </div>
@@ -1397,61 +1385,60 @@
     }
 
     /* -----------------------------------------------------------------------
-     * 12. SCREEN S3 MOBILE: TRACK VIEW (iPhone Hardware Frame · Archival Light UI)
+     * 12. SCREEN S3 MOBILE: TRACK VIEW (Minimalist Phone Hardware Frame)
      * --------------------------------------------------------------------- */
     function renderS3Mobile() {
       const song = curSong(); const sec = curSec(); const lic = LIC[song.lic];
       const nextI = (state.sec + 1) % song.secs.length; const next = song.secs[nextI];
       return `
         <div class="py-2 flex items-center justify-center">
-          <div class="w-[378px] rounded-[46px] bg-[#161513] p-[11px] iphone-shadow border border-[#3B3832] relative">
-            <div class="w-full h-[760px] rounded-[36px] bg-[#F4F1EA] text-[#161513] overflow-hidden flex flex-col relative border border-[#BDB6A8]">
+          <div class="w-[376px] rounded-[44px] bg-[#171717] p-[10px] iphone-shadow border border-[#262626] relative">
+            <div class="w-full h-[760px] rounded-[34px] bg-[#FFFFFF] text-[#111111] overflow-hidden flex flex-col relative">
               <!-- iOS Status Bar -->
-              <div class="px-6 pt-3.5 pb-2 flex items-center justify-between text-[12px] font-semibold text-[#161513] bg-[#EAE5DA] shrink-0">
+              <div class="px-6 pt-3.5 pb-2 flex items-center justify-between text-[12px] font-semibold text-[#111111] bg-[#FFFFFF] shrink-0">
                 <span class="font-mono">9:41</span>
-                <div class="w-[104px] h-[27px] bg-[#161513] rounded-full flex items-center justify-end pr-2.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#2E2B27]"></span>
+                <div class="w-[96px] h-[24px] bg-[#171717] rounded-full flex items-center justify-end pr-2.5">
+                  <span class="w-2 h-2 rounded-full bg-[#333333]"></span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[#161513]">
+                <div class="flex items-center gap-1.5 text-[#111111]">
                   <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2 20h3v-6H2v6zm5 0h3v-9H7v9zm5 0h3V8h-3v12zm5 0h3V4h-3v16z"/></svg>
                   <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 18.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm-4.95-2.83a7 7 0 019.9 0l-1.42 1.42a5 5 0 00-7.06 0l-1.42-1.42zm-3.53-3.53a12 12 0 0116.96 0l-1.41 1.41a10 10 0 00-14.14 0l-1.41-1.41z"/></svg>
-                  <div class="w-5 h-2.5 rounded-[2px] border border-[#161513] p-[1.5px] flex items-center"><div class="w-full h-full bg-[#161513]"></div></div>
+                  <div class="w-5 h-2.5 rounded-[3px] border border-[#111111] p-[1.5px] flex items-center"><div class="w-full h-full bg-[#111111] rounded-[1px]"></div></div>
                 </div>
               </div>
 
               <!-- Mobile Header -->
-              <div class="px-4 py-2.5 flex items-center justify-between gap-2 bg-[#EAE5DA] border-b border-[#D5CFC2]">
+              <div class="px-4 py-2.5 flex items-center justify-between gap-2 bg-[#FFFFFF] border-b border-[#E5E5E5]">
                 <button type="button"${on('click', () => goToScreen('s2'))} title="Back to Discovery"
-                  class="w-9 h-9 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#161513] text-[#161513] flex items-center justify-center transition shrink-0">
+                  class="w-9 h-9 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-[#171717] flex items-center justify-center transition shrink-0">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
                 <div class="text-center min-w-0">
-                  <div class="text-[13.5px] font-semibold text-[#161513] truncate">${esc(songName(song))}</div>
-                  <div class="text-[10px] font-mono uppercase text-[#666158]">${song.non ? 'Video' : 'YouTube'} · ${fmt(song.dur)} · ${lic.short}</div>
+                  <div class="text-[13.5px] font-semibold text-[#111111] truncate">${esc(songName(song))}</div>
+                  <div class="text-[11px] text-[#737373]">${song.non ? 'Video' : 'YouTube'} · <span class="font-mono">${fmt(song.dur)}</span> · ${lic.short}</div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button type="button" title="Report Issue"${on('click', () => goToScreen('s7'))}
-                    class="w-9 h-9 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#BDB6A8] text-[#161513] flex items-center justify-center transition">
+                    class="w-9 h-9 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-[#171717] flex items-center justify-center transition">
                     ${ICON_FLAG}
                   </button>
                   <button type="button"${on('click', () => { state.s4Start = state.trackStart; state.s4End = state.trackEnd; goToScreen('s4'); })}
-                    class="inline-flex items-center gap-1 px-2.5 h-9 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-[11.5px] font-semibold text-[#FAF8F3] transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-4-7 4V5z"/></svg>
+                    class="inline-flex items-center px-3 h-9 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white transition">
                     <span>Save</span>
                   </button>
                 </div>
               </div>
 
-              <div class="px-4 pt-2.5">${renderUnifiedLogo('w-4 h-4', 'text-[11.5px]')}</div>
+              <div class="px-4 pt-2.5">${renderUnifiedLogo('w-4 h-4', 'text-[12px]')}</div>
 
               <div class="px-4 pt-2">
-                <div class="relative w-full aspect-[4/3] rounded-[2px] overflow-hidden bg-[#161513] border border-[#161513] cursor-pointer"${on('click', togglePlay)}>
+                <div class="relative w-full aspect-[4/3] rounded-md overflow-hidden bg-black cursor-pointer"${on('click', togglePlay)}>
                   ${renderArtwork(song.art, 'player')}
-                  <div class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] bg-[#161513] border border-[#666158]">
-                    <span class="w-3.5 h-2.5 rounded-[2px] bg-[#C83E2B] inline-flex items-center justify-center"><svg class="w-2 h-2 block text-[#FAF8F3]" fill="currentColor" viewBox="0 0 24 24"><path d="M8.5 5.5v13L19 12z"/></svg></span>
-                    <span class="text-[10.5px] font-bold text-[#FAF8F3]">YouTube</span>
+                  <div class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/75">
+                    <span class="w-3.5 h-2.5 rounded-[2px] bg-[#DC2626] inline-flex items-center justify-center"><svg class="w-2 h-2 block text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8.5 5.5v13L19 12z"/></svg></span>
+                    <span class="text-[10.5px] font-semibold text-white">YouTube</span>
                   </div>
-                  <div class="absolute bottom-0 inset-x-0 h-1 bg-[#666158]"><div data-yt class="h-full bg-[#FAF8F3]" style="width:${Math.min(100, state.time / song.dur * 100).toFixed(2)}%"></div></div>
+                  <div class="absolute bottom-0 inset-x-0 h-1 bg-white/25"><div data-yt class="h-full bg-white" style="width:${Math.min(100, state.time / song.dur * 100).toFixed(2)}%"></div></div>
                 </div>
               </div>
 
@@ -1461,43 +1448,43 @@
 
               <div class="pl-4 pt-3 overflow-hidden">
                 <div class="flex items-stretch gap-2.5">
-                  <div class="w-[296px] shrink-0 rounded-[2px] bg-[#FAF8F3] border border-[#161513] p-3.5 flex items-center justify-between gap-3">
+                  <div class="w-[294px] shrink-0 rounded-lg bg-[#F7F7F7] border border-[#E5E5E5] p-3.5 flex items-center justify-between gap-3">
                     <div class="min-w-0">
                       <div class="flex items-center gap-2">
-                        <span class="font-mono text-[17px] font-bold text-[#161513]">${rangeOf(sec)}</span>
-                        <span class="font-mono text-[10.5px] text-[#666158]">(${sec.e - sec.s}s)</span>
+                        <span class="font-mono text-[16px] font-semibold text-[#111111]">${rangeOf(sec)}</span>
+                        <span class="font-mono text-[11px] text-[#737373]">(${sec.e - sec.s}s)</span>
                       </div>
-                      <div class="mt-2 flex flex-wrap gap-1">${sec.tags.map((t) => `<span class="chip-t1 text-[10px] py-0.5 px-1.5">${esc(t.label)}</span>`).join('')}</div>
-                      ${sec.desc.length ? `<div class="mt-1.5 flex flex-wrap gap-1">${sec.desc.map((t) => `<span class="chip-t2 text-[9.5px] py-0.5 px-1.5">${esc(t.label)}</span>`).join('')}</div>` : ''}
+                      <div class="mt-2 flex flex-wrap gap-1">${sec.tags.map((t) => `<span class="chip-t1 text-[10.5px] py-0.5 px-2">${esc(t.label)}</span>`).join('')}</div>
+                      ${sec.desc.length ? `<div class="mt-1.5 flex flex-wrap gap-1">${sec.desc.map((t) => `<span class="chip-t2 text-[10px] py-0.5 px-2">${esc(t.label)}</span>`).join('')}</div>` : ''}
                     </div>
                     <button type="button"${on('click', togglePlay)}
-                      class="w-12 h-12 rounded-full bg-[#C83E2B] hover:bg-[#A83121] text-[#FAF8F3] flex items-center justify-center shrink-0 transition">
+                      class="w-11 h-11 rounded-full bg-[#111111] hover:bg-[#262626] text-white flex items-center justify-center shrink-0 transition">
                       ${state.isPlaying
                         ? `<svg class="w-5 h-5 block" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`
                         : `<svg class="w-5 h-5 block" fill="currentColor" viewBox="0 0 24 24"><path d="M8.5 5.5v13L19 12z"/></svg>`}
                     </button>
                   </div>
                   ${song.secs.length > 1 ? `
-                  <button type="button"${on('click', () => stepSegment(1))} class="text-left w-[84px] shrink-0 rounded-l-[2px] bg-[#EAE5DA] border border-r-0 border-[#D5CFC2] p-3 opacity-75">
-                    <div class="font-mono text-[12px] font-semibold text-[#161513] truncate">${rangeOf(next)}</div>
-                    <div class="mt-2 font-mono text-[10px] text-[#666158] truncate">${esc(next.tags[0] ? next.tags[0].label : '')}</div>
-                    <div class="mt-1 font-mono text-[10px] text-[#938D82] truncate">${esc(next.tags[1] ? next.tags[1].label : '')}</div>
+                  <button type="button"${on('click', () => stepSegment(1))} class="text-left w-[84px] shrink-0 rounded-l-lg bg-[#F7F7F7] border border-r-0 border-[#E5E5E5] p-3 opacity-75">
+                    <div class="font-mono text-[12px] font-medium text-[#111111] truncate">${rangeOf(next)}</div>
+                    <div class="mt-2 text-[10.5px] text-[#525252] truncate">${esc(next.tags[0] ? next.tags[0].label : '')}</div>
+                    <div class="mt-1 text-[10.5px] text-[#737373] truncate">${esc(next.tags[1] ? next.tags[1].label : '')}</div>
                   </button>` : ''}
                 </div>
               </div>
 
-              <div class="mt-auto px-5 pt-3 pb-4 bg-[#EAE5DA] border-t border-[#D5CFC2]">
+              <div class="mt-auto px-5 pt-3 pb-4 bg-[#F7F7F7] border-t border-[#E5E5E5]">
                 <div class="flex items-center justify-between gap-3">
                   <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full ${state.loopEnabled ? 'bg-[#D92D20]' : 'bg-[#938D82]'}"></span>
-                    <span class="font-mono text-[11.5px] text-[#161513]">Auto-Loop (${state.trackEnd - state.trackStart}s · 4–30 s)</span>
+                    <span class="w-2 h-2 rounded-full ${state.loopEnabled ? 'bg-[#DC2626]' : 'bg-[#D4D4D4]'}"></span>
+                    <span class="text-[12.5px] font-medium text-[#111111]">Auto-Loop (<span class="font-mono">${state.trackEnd - state.trackStart}</span> sec)</span>
                   </div>
                   <button type="button" role="switch" aria-checked="${state.loopEnabled}" aria-label="Auto-Loop section"${on('click', toggleLoop)}
-                    class="relative w-10 h-6 rounded-full transition ${state.loopEnabled ? 'bg-[#D92D20]' : 'bg-[#BDB6A8]'}">
-                    <span class="absolute top-1 ${state.loopEnabled ? 'left-5' : 'left-1'} w-4 h-4 rounded-full bg-[#FAF8F3] transition-all"></span>
+                    class="relative w-10 h-6 rounded-full transition ${state.loopEnabled ? 'bg-[#DC2626]' : 'bg-[#D4D4D4]'}">
+                    <span class="absolute top-1 ${state.loopEnabled ? 'left-5' : 'left-1'} w-4 h-4 rounded-full bg-white shadow-sm transition-all"></span>
                   </button>
                 </div>
-                <div class="mt-3.5 mx-auto w-32 h-1 rounded-full bg-[#161513]/30"></div>
+                <div class="mt-3.5 mx-auto w-32 h-1 rounded-full bg-[#111111]/20"></div>
               </div>
             </div>
           </div>
@@ -1535,134 +1522,120 @@
 
       const t1Rows = [
         { label: 'Isolation', tags: ['[No Vocals]', '[No Drums]', '[Isolated Drum Break]', '[Solo Instrument]'] },
-        { label: 'Instrumentation', tags: ['[Rhodes]', '[Guitar]', '[Bass]', '[Brass]', '[Synth]'] },
-        { label: 'Section Role', tags: ['[Intro]', '[Break]', '[Solo Section]', '[Outro]', '[Chord Loop]'] },
+        { label: 'Instrument', tags: ['[Rhodes]', '[Guitar]', '[Bass]', '[Brass]', '[Synth]'] },
+        { label: 'Section', tags: ['[Intro]', '[Break]', '[Solo Section]', '[Outro]', '[Chord Loop]'] },
       ];
       const t2Tags = ['Lo-Fi / Dusty', 'Jazz-Fusion', 'Syncopated', 'Dark / Minor'];
-      const catSelected = t1Rows.filter((row) => row.tags.some((t) => state.s4Tier1.has(t))).length;
+      const validLen = len >= 4 && len <= 30;
 
       return `
-        <div class="w-full max-w-[548px] rounded-[2px] bg-[#FAF8F3] border border-[#161513] text-[#161513] overflow-hidden">
+        <div class="w-full max-w-[560px] rounded-lg bg-[#FFFFFF] border border-[#E5E5E5] shadow-xl text-[#111111] overflow-hidden">
           <!-- Modal Header -->
-          <div class="px-5 py-3.5 bg-[#EAE5DA] border-b border-[#D5CFC2] flex items-center justify-between">
-            <div class="flex items-baseline gap-3">
-              <h2 class="font-display text-[22px] leading-none text-[#161513]">Save &amp; Tag passage</h2>
-              <span class="text-[10.5px] font-mono uppercase tracking-wider text-[#666158]">${len}s · valid (4–30 s)</span>
+          <div class="px-5 py-4 border-b border-[#E5E5E5] flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-[16px] font-semibold text-[#111111] leading-snug">Save passage</h2>
+              <p class="mt-0.5 text-xs text-[#525252]">${esc(songName(curSong()))}${curSong().year ? ' (' + curSong().year + ')' : ''} · <span class="font-mono">${fmt(durSec)}</span></p>
             </div>
-            <button type="button" ${clickAttr("goToScreen('s3')")} class="w-7 h-7 rounded-[2px] hover:bg-[#D5CFC2] text-[#666158] hover:text-[#161513] flex items-center justify-center transition">
-              ✕
+            <button type="button" aria-label="Close" ${clickAttr("goToScreen('s3')")} class="w-7 h-7 rounded-md hover:bg-[#F2F2F2] text-[#737373] hover:text-[#111111] flex items-center justify-center transition">
+              ${ICON_X}
             </button>
           </div>
 
-          <!-- Track Metadata Strip -->
-          <div class="px-5 py-2.5 border-b border-[#D5CFC2] flex items-center justify-between bg-[#F4F1EA]">
-            <span class="text-[13px] font-semibold text-[#161513]">${esc(songName(curSong()))}${curSong().year ? ' (' + curSong().year + ')' : ''}</span>
-            <span class="font-mono text-[11px] uppercase text-[#666158]">${curSong().non ? 'Video' : 'YouTube'} · ${fmt(durSec)}</span>
-          </div>
-
-          <!-- Boundaries & Range Scrubber (4–30 s validated) -->
-          <div class="px-5 py-3.5 border-b border-[#D5CFC2] grid grid-cols-12 gap-3 items-center">
-            <div class="col-span-3">
-              <label class="block font-mono text-[10px] uppercase tracking-wider text-[#666158] mb-1">Start</label>
-              <div class="flex items-center justify-between bg-[#F4F1EA] border border-[#BDB6A8] rounded-[2px] px-2 py-1">
-                <button type="button" ${clickAttr("adjustS4Bound('start', -1)")} class="font-mono text-xs text-[#666158] hover:text-[#161513] px-1">-</button>
-                <span class="font-mono text-xs font-semibold text-[#161513]">${fmt(state.s4Start)}</span>
-                <button type="button" ${clickAttr("adjustS4Bound('start', 1)")} class="font-mono text-xs text-[#666158] hover:text-[#161513] px-1">+</button>
+          <div class="p-5 space-y-5">
+            <!-- Time Range -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-medium text-[#525252]">Time range</label>
+                <span class="text-xs ${validLen ? 'text-[#525252]' : 'text-[#DC2626] font-medium'}"><span class="font-mono">${len}</span> sec</span>
               </div>
-            </div>
-            <div class="col-span-3">
-              <label class="block font-mono text-[10px] uppercase tracking-wider text-[#666158] mb-1">End</label>
-              <div class="flex items-center justify-between bg-[#F4F1EA] border border-[#BDB6A8] rounded-[2px] px-2 py-1">
-                <button type="button" ${clickAttr("adjustS4Bound('end', -1)")} class="font-mono text-xs text-[#666158] hover:text-[#161513] px-1">-</button>
-                <span class="font-mono text-xs font-semibold text-[#161513]">${fmt(state.s4End)}</span>
-                <button type="button" ${clickAttr("adjustS4Bound('end', 1)")} class="font-mono text-xs text-[#666158] hover:text-[#161513] px-1">+</button>
-              </div>
-            </div>
-            <div class="col-span-6 pt-4">
-              <div class="relative h-7 rounded-[2px] bg-[#F4F1EA] border border-[#BDB6A8] px-2 flex items-center overflow-hidden">
-                <div class="w-full flex justify-between opacity-50">
-                  ${Array.from({ length: 18 }).map(() => `<span class="w-px h-2 bg-[#938D82]"></span>`).join('')}
-                </div>
-                <div class="absolute top-0.5 bottom-0.5 bg-[#EAE5DA] border-2 border-[#C83E2B] flex items-center justify-between px-0.5" style="left:${leftPct}%;right:${rightPct}%;min-width:18px;">
-                  <span class="w-1 h-4 bg-[#161513]"></span>
-                  <span class="w-1 h-4 bg-[#161513]"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tier-1 Tags Grouped Into 3 Categories (Required) -->
-          <div class="px-5 py-3.5 border-b border-[#D5CFC2]">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-mono text-[10.5px] uppercase tracking-wider font-semibold text-[#161513]">Tier-1 tags <span class="text-[#C83E2B] font-normal">(required)</span></span>
-              <span class="font-mono text-[10.5px] uppercase ${catSelected === 3 ? 'text-[#161513] font-semibold' : 'text-[#C83E2B]'}">${catSelected === 3 ? '✓ 3/3 categories' : `${catSelected}/3 categories`}</span>
-            </div>
-            <div class="space-y-2">
-              ${t1Rows.map(row => `
-                <div class="flex items-center gap-2.5">
-                  <span class="w-[96px] font-mono text-[10px] uppercase tracking-wider text-[#666158] shrink-0">${row.label}</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${row.tags.map(t => `
-                      <button type="button" ${clickAttr(`toggleS4Tier1('${t}')`)}
-                        class="chip-t1 text-[10.5px] py-0.5 px-2 ${state.s4Tier1.has(t) ? 'chip-t1-active' : ''}">
-                        ${nb(t)}
-                      </button>
-                    `).join('')}
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-[#737373]">Start</span>
+                  <div class="inline-flex items-center bg-white border border-[#D4D4D4] rounded-md px-1.5 py-1 gap-1.5">
+                    <button type="button" ${clickAttr("adjustS4Bound('start', -1)")} class="text-xs text-[#525252] hover:text-[#111111] px-1">-</button>
+                    <span class="font-mono text-xs font-medium text-[#111111]">${fmt(state.s4Start)}</span>
+                    <button type="button" ${clickAttr("adjustS4Bound('start', 1)")} class="text-xs text-[#525252] hover:text-[#111111] px-1">+</button>
                   </div>
                 </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Tier-2 Descriptors (Optional — Dashed Flat Tags) -->
-          <div class="px-5 py-3 border-b border-[#D5CFC2] flex flex-wrap items-center gap-2">
-            <span class="font-mono text-[10.5px] uppercase tracking-wider text-[#666158] mr-1">Tier-2 <span class="text-[#938D82]">(optional)</span></span>
-            ${t2Tags.map(d => `
-              <button type="button" ${clickAttr(`toggleS4Tier2('${d}')`)}
-                class="chip-t2 text-[10.5px] ${state.s4Tier2.has(d) ? 'chip-t2-active' : ''}">
-                ${d}
-              </button>
-            `).join('')}
-          </div>
-
-          <!-- Private Note (Model A: never published) -->
-          <div class="px-5 py-3 border-b border-[#D5CFC2]">
-            <label class="block font-mono text-[10px] uppercase tracking-wider text-[#666158] mb-1.5">Private note</label>
-            <input type="text" value="${esc(state.s4Note)}" ${interactive ? `oninput="state.s4Note=this.value"` : 'readonly'}
-              placeholder="Private note (stays in Personal Crate only — never published)..."
-              class="w-full rounded-[2px] bg-[#F4F1EA] border border-[#BDB6A8] focus:border-[#161513] px-3 py-2 text-xs text-[#161513] placeholder-[#938D82] outline-none" />
-          </div>
-
-          <!-- Model A Persistence: Personal Crate is Primary; Public Catalog is Optional -->
-          <div class="px-5 py-3 border-b border-[#D5CFC2] bg-[#F4F1EA] space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <svg class="w-3.5 h-3.5 text-[#161513] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
-                <span class="text-[12px] font-semibold text-[#161513]">Save to Personal Crate</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-[#737373]">End</span>
+                  <div class="inline-flex items-center bg-white border border-[#D4D4D4] rounded-md px-1.5 py-1 gap-1.5">
+                    <button type="button" ${clickAttr("adjustS4Bound('end', -1)")} class="text-xs text-[#525252] hover:text-[#111111] px-1">-</button>
+                    <span class="font-mono text-xs font-medium text-[#111111]">${fmt(state.s4End)}</span>
+                    <button type="button" ${clickAttr("adjustS4Bound('end', 1)")} class="text-xs text-[#525252] hover:text-[#111111] px-1">+</button>
+                  </div>
+                </div>
               </div>
-              <span class="font-mono text-[10px] uppercase tracking-wider text-[#666158]">Primary · Private note stays private</span>
+              <div class="mt-3 relative w-full h-1.5 rounded-full bg-[#E5E5E5]">
+                <div class="absolute top-0 bottom-0 rounded-full bg-[#111111] flex items-center justify-between" style="left:${leftPct}%;right:${rightPct}%;min-width:12px;">
+                  <span class="w-2.5 h-2.5 -ml-1 rounded-full bg-[#111111] ring-2 ring-white"></span>
+                  <span class="w-2.5 h-2.5 -mr-1 rounded-full bg-[#111111] ring-2 ring-white"></span>
+                </div>
+              </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <button type="button" ${clickAttr(`setS4Visibility('${isPublic ? 'private' : 'public'}')`)} class="flex items-center gap-2 text-left">
-                <span class="w-4 h-4 rounded-[2px] border flex items-center justify-center transition ${isPublic ? 'bg-[#C83E2B] border-[#C83E2B] text-[#FAF8F3]' : 'border-[#161513] bg-[#FAF8F3]'}">
+            <!-- Tags -->
+            <div>
+              <div class="text-xs font-medium text-[#525252] mb-2">Tags</div>
+              <div class="space-y-2">
+                ${t1Rows.map(row => `
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-[74px] text-xs text-[#737373] shrink-0">${row.label}</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${row.tags.map(t => `
+                        <button type="button" ${clickAttr(`toggleS4Tier1('${t}')`)}
+                          class="chip-t1 text-[11px] py-0.5 px-2.5 ${state.s4Tier1.has(t) ? 'chip-t1-active' : ''}">
+                          ${nb(t)}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Mood and style -->
+            <div>
+              <div class="flex items-baseline gap-2 mb-2">
+                <span class="text-xs font-medium text-[#525252]">Mood and style</span>
+                <span class="text-xs text-[#737373]">Optional</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${t2Tags.map(d => `
+                  <button type="button" ${clickAttr(`toggleS4Tier2('${d}')`)}
+                    class="chip-t2 text-[11px] ${state.s4Tier2.has(d) ? 'chip-t2-active' : ''}">
+                    ${d}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Private note and catalog visibility -->
+            <div>
+              <label class="block text-xs font-medium text-[#525252] mb-1.5">Private note</label>
+              <input type="text" value="${esc(state.s4Note)}" ${interactive ? `oninput="state.s4Note=this.value"` : 'readonly'}
+                placeholder="Add a personal note..."
+                class="w-full rounded-md bg-white border border-[#D4D4D4] focus:border-[#111111] px-3 py-2 text-xs text-[#111111] placeholder-[#737373] outline-none" />
+              <p class="mt-1.5 text-[11.5px] text-[#737373]">Only visible to you.</p>
+
+              <button type="button" ${clickAttr(`setS4Visibility('${isPublic ? 'private' : 'public'}')`)} class="mt-3.5 inline-flex items-center gap-2 text-left">
+                <span class="w-4 h-4 rounded border flex items-center justify-center transition ${isPublic ? 'bg-[#111111] border-[#111111] text-white' : 'border-[#D4D4D4] bg-white'}">
                   ${isPublic ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
                 </span>
-                <span class="text-[11.5px] font-medium text-[#161513]">Also publish tags &amp; bounds to Public Catalog</span>
+                <span class="text-xs text-[#111111]">Publish tags and timestamps to public catalog</span>
               </button>
-              <span class="font-mono text-[10px] uppercase text-[#666158] shrink-0">${isPublic ? 'Note excluded' : 'Crate only'}</span>
             </div>
           </div>
 
-          <!-- Footer CTAs -->
-          <div class="px-5 py-3.5 flex items-center gap-2.5 bg-[#FAF8F3]">
-            <button type="button" ${clickAttr("handleS4Save()")}
-              class="flex-1 py-2.5 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-xs font-semibold text-[#FAF8F3] transition">
-              ${isPublic ? 'Save to Crate &amp; Publish' : 'Save to Crate'}
-            </button>
+          <!-- Modal Footer -->
+          <div class="flex items-center justify-end gap-2 px-5 py-3.5 bg-[#FAFAFA] border-t border-[#E5E5E5]">
             <button type="button" ${clickAttr("goToScreen('s3')")}
-              class="px-5 py-2.5 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EAE5DA] border border-[#161513] text-xs font-semibold text-[#161513] transition">
+              class="px-4 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
               Cancel
+            </button>
+            <button type="button" ${clickAttr("handleS4Save()")}
+              class="px-4 py-2 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white transition">
+              ${isPublic ? 'Save and publish' : 'Save to crate'}
             </button>
           </div>
         </div>
@@ -1671,13 +1644,11 @@
 
     function renderS4() {
       const inner = `
-        <div class="relative flex-1 flex flex-col min-h-[688px]">
-          <!-- Clean Dimmed S3 Background -->
+        <div class="relative flex-1 flex flex-col min-h-[700px]">
           <div class="flex-1 flex flex-col opacity-40 pointer-events-none select-none">
             ${renderS3Inner({ interactive: false })}
           </div>
-          <!-- Dim Scrim + Centered Tagging Modal (No Blur) -->
-          <div class="absolute inset-0 bg-[#161513]/45 flex items-center justify-center p-4 z-20">
+          <div class="absolute inset-0 bg-black/40 flex items-center justify-center p-4 z-20">
             ${renderS4ModalCard({ interactive: true })}
           </div>
         </div>
@@ -1690,86 +1661,81 @@
      * --------------------------------------------------------------------- */
     function renderS5() {
       const isSignup = state.s5Tab === 'signup';
-      const draftLabel = `${esc(curSong().artist)} — ${esc(curSong().title)} · ${fmt(state.s4Start)}–${fmt(state.s4End)}`;
+      const draftLabel = `${esc(curSong().artist)} — ${esc(curSong().title)} · <span class="font-mono">${fmt(state.s4Start)}–${fmt(state.s4End)}</span>`;
       const bannerText = state.s5Context === 'report'
-        ? `You're browsing as a <span class="font-semibold text-[#161513]">Guest</span>. Sign in to submit your issue report — your report draft (<span class="font-mono text-[#C83E2B]">${draftLabel}</span>) will be kept.`
+        ? `Sign in to submit your report for ${draftLabel}. Your draft will be kept.`
         : state.s5Context === 'crate'
-          ? `Sign in or create an account to open your <span class="font-semibold text-[#161513]">Personal Cloud Crate</span> and sync private notes across sessions.`
-          : `You're browsing as a <span class="font-semibold text-[#161513]">Guest</span>. Sign in to save passages to your Personal Crate or publish tags — your draft (<span class="font-mono text-[#C83E2B]">${draftLabel}</span>) will be kept.`;
+          ? `Sign in or create an account to open your crate.`
+          : `Sign in to save ${draftLabel} to your crate. Your draft will be kept.`;
       const inner = `
-        <div class="relative flex-1 flex flex-col min-h-[688px]">
-          <!-- Layer 1: Clean S3 Background (dimmed) -->
+        <div class="relative flex-1 flex flex-col min-h-[700px]">
           <div class="flex-1 flex flex-col opacity-25 pointer-events-none select-none">
             ${renderS3Inner({ interactive: false })}
           </div>
 
           ${state.s5Context === 'save' ? `
-          <!-- Layer 2: Dimmed S4 Tagging Modal Behind Auth Modal -->
-          <div class="absolute inset-0 bg-[#161513]/35 flex items-center justify-center p-4 z-10 pointer-events-none select-none">
-            <div class="opacity-50 scale-[0.97]">
+          <div class="absolute inset-0 bg-black/25 flex items-center justify-center p-4 z-10 pointer-events-none select-none">
+            <div class="opacity-45 scale-[0.97]">
               ${renderS4ModalCard({ interactive: false })}
             </div>
           </div>` : ''}
 
-          <!-- Layer 3: Elevated S5 Auth Modal (Solid Paper Surface, Zero Shadows/Blur) -->
-          <div class="absolute inset-0 bg-[#161513]/45 flex items-center justify-center p-4 z-20">
-            <div class="w-full max-w-[404px] rounded-[2px] bg-[#FAF8F3] border border-[#161513] text-[#161513] overflow-hidden">
+          <div class="absolute inset-0 bg-black/40 flex items-center justify-center p-4 z-20">
+            <div class="w-full max-w-[404px] rounded-lg bg-[#FFFFFF] border border-[#E5E5E5] shadow-xl text-[#111111] p-6 space-y-4">
               <!-- Top Logo & Subtitle -->
-              <div class="px-6 pt-5 pb-4 bg-[#EAE5DA] border-b border-[#D5CFC2] flex flex-col items-center text-center">
-                ${renderUnifiedLogo('w-7 h-7', 'text-[17px]')}
-                <p class="mt-1.5 text-xs text-[#666158]">
-                  ${isSignup ? 'Create your producer archive workspace' : 'Welcome back to your Personal Cloud Crate'}
+              <div class="flex flex-col items-center text-center pb-2">
+                ${renderUnifiedLogo('w-6 h-6', 'text-[16px]')}
+                <p class="mt-1.5 text-xs text-[#525252]">
+                  ${isSignup ? 'Create an account to save passages' : 'Sign in to open your crate'}
                 </p>
               </div>
 
               <!-- Sign Up / Sign In Segmented Tabs -->
-              <div class="px-6 pt-4 pb-3 border-b border-[#D5CFC2]">
-                <div class="grid grid-cols-2 border border-[#161513] rounded-[2px] bg-[#F4F1EA]">
-                  <button type="button" onclick="setS5Tab('signup')"
-                    class="py-2 text-xs font-semibold transition ${isSignup ? 'bg-[#C83E2B] text-[#FAF8F3]' : 'text-[#161513] hover:bg-[#EAE5DA]'}">
-                    Sign Up
-                  </button>
-                  <button type="button" onclick="setS5Tab('login')"
-                    class="py-2 text-xs font-semibold border-l border-[#161513] transition ${!isSignup ? 'bg-[#C83E2B] text-[#FAF8F3]' : 'text-[#161513] hover:bg-[#EAE5DA]'}">
-                    Sign In
-                  </button>
-                </div>
+              <div class="grid grid-cols-2 p-1 rounded-md bg-[#F2F2F2]">
+                <button type="button" onclick="setS5Tab('signup')"
+                  class="py-1.5 rounded text-xs font-medium transition ${isSignup ? 'bg-white text-[#111111] shadow-sm' : 'text-[#525252] hover:text-[#111111]'}">
+                  Sign Up
+                </button>
+                <button type="button" onclick="setS5Tab('login')"
+                  class="py-1.5 rounded text-xs font-medium transition ${!isSignup ? 'bg-white text-[#111111] shadow-sm' : 'text-[#525252] hover:text-[#111111]'}">
+                  Sign In
+                </button>
               </div>
 
-              <!-- Guest Context Helper Strip -->
-              <div class="px-6 py-3 border-b border-[#D5CFC2] bg-[#EFECE4] border-l-[3px] border-l-[#C83E2B]">
-                <p class="text-[11.5px] leading-relaxed text-[#666158]">${bannerText}</p>
+              <!-- Guest Context Note -->
+              <div class="rounded-md bg-[#F7F7F7] px-3.5 py-2.5">
+                <p class="text-xs leading-relaxed text-[#525252]">${bannerText}</p>
               </div>
 
               ${state.s5Error ? `
               <!-- Inline Auth Error -->
-              <div class="px-6 py-2.5 border-b border-[#D5CFC2] border-l-[3px] border-l-[#D92D20] bg-[#FAF8F3] font-mono text-[11px] text-[#D92D20]">
+              <div class="rounded-md border border-[#DC2626] px-3 py-2 text-xs text-[#DC2626]">
                 ${esc(state.s5Error)}
               </div>` : ''}
 
               <!-- Form Fields -->
-              <div class="px-6 py-4 space-y-3 border-b border-[#D5CFC2]">
+              <div class="space-y-3">
                 <div>
-                  <label class="block font-mono text-[10px] uppercase tracking-wider text-[#666158] mb-1">Email</label>
-                  <input type="email" value="${esc(state.s5Email)}" oninput="state.s5Email=this.value; state.s5Error='';"
-                    class="w-full rounded-[2px] bg-[#F4F1EA] border ${state.s5Error ? 'border-[#D92D20]' : 'border-[#BDB6A8] focus:border-[#161513]'} px-3 py-2 text-xs text-[#161513] outline-none" />
+                  <label class="block text-xs font-medium text-[#525252] mb-1">Email</label>
+                  <input type="email" value="${esc(state.s5Email)}" placeholder="you@example.com" oninput="state.s5Email=this.value; state.s5Error='';"
+                    class="w-full rounded-md bg-white border ${state.s5Error ? 'border-[#DC2626]' : 'border-[#D4D4D4] focus:border-[#111111]'} px-3 py-2 text-xs text-[#111111] placeholder-[#737373] outline-none" />
                 </div>
                 <div>
-                  <label class="block font-mono text-[10px] uppercase tracking-wider text-[#666158] mb-1">Password</label>
-                  <input type="password" value="${esc(state.s5Password)}" oninput="state.s5Password=this.value; state.s5Error='';"
-                    class="w-full rounded-[2px] bg-[#F4F1EA] border ${state.s5Error ? 'border-[#D92D20]' : 'border-[#BDB6A8] focus:border-[#161513]'} px-3 py-2 text-xs text-[#161513] outline-none" />
+                  <label class="block text-xs font-medium text-[#525252] mb-1">Password</label>
+                  <input type="password" value="${esc(state.s5Password)}" placeholder="Password" oninput="state.s5Password=this.value; state.s5Error='';"
+                    class="w-full rounded-md bg-white border ${state.s5Error ? 'border-[#DC2626]' : 'border-[#D4D4D4] focus:border-[#111111]'} px-3 py-2 text-xs text-[#111111] placeholder-[#737373] outline-none" />
                 </div>
               </div>
 
               <!-- Primary & Cancel Actions -->
-              <div class="px-6 py-4 space-y-2 bg-[#FAF8F3]">
+              <div class="space-y-2 pt-1">
                 <button type="button" onclick="completeAuthAndOpenCrate()"
-                  class="w-full py-2.5 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-xs font-semibold text-[#FAF8F3] transition">
+                  class="w-full py-2.5 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white transition">
                   ${isSignup ? 'Sign Up' : 'Sign In'}
                 </button>
                 <button type="button" onclick="goToScreen(state.s5ReturnTo || 's4')"
-                  class="w-full py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EAE5DA] border border-[#161513] text-xs font-medium text-[#161513] transition">
-                  Cancel — stay as Guest
+                  class="w-full py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
+                  Continue as guest
                 </button>
               </div>
             </div>
@@ -1780,7 +1746,7 @@
     }
 
     /* -----------------------------------------------------------------------
-     * 13. SCREEN S6: PERSONAL CRATE (Clean Editorial Table)
+     * 13. SCREEN S6: PERSONAL CRATE
      * --------------------------------------------------------------------- */
     function renderS6() {
       const presetOptions = ['[Rhodes]', '[No Drums]', '[Break]', '[Guitar]', '[Bass]', '[Intro]'];
@@ -1798,22 +1764,22 @@
       });
 
       const inner = `
-        <div class="flex-1 flex flex-col md:flex-row min-h-[688px] bg-[#F4F1EA] text-[#161513]">
+        <div class="flex-1 flex flex-col md:flex-row min-h-[700px] bg-[#FFFFFF] text-[#111111]">
           <!-- Left Sidebar -->
-          <aside class="w-full md:w-[244px] shrink-0 bg-[#EAE5DA] border-b md:border-b-0 md:border-r border-[#D5CFC2] flex flex-col justify-between">
+          <aside class="w-full md:w-[244px] shrink-0 bg-[#F7F7F7] border-b md:border-b-0 md:border-r border-[#E5E5E5] flex flex-col justify-between">
             <div>
-              <div class="px-4 py-3.5 border-b border-[#D5CFC2]">
-                <button type="button" onclick="goToScreen('s1')" class="hover:opacity-85 transition">
+              <div class="px-4 py-3.5 border-b border-[#E5E5E5]">
+                <button type="button" onclick="goToScreen('s1')" class="hover:opacity-80 transition">
                   ${renderUnifiedLogo('w-5 h-5', 'text-[14.5px]')}
                 </button>
               </div>
 
-              <!-- Crates (UFD-7: Create / rename crate) -->
-              <div class="px-4 py-3.5 border-b border-[#D5CFC2]">
+              <!-- Crates -->
+              <div class="px-4 py-4 border-b border-[#E5E5E5]">
                 <div class="flex items-center justify-between mb-2">
-                  <span class="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#666158]">Crates</span>
+                  <span class="text-xs font-medium text-[#737373]">Crates</span>
                   <button type="button" onclick="toggleRenameCrate()" title="Rename active crate"
-                    class="font-mono text-[10.5px] uppercase text-[#C83E2B] hover:text-[#A83121] ${state.activeCrate === 'All Passages' ? 'hidden' : ''}">Rename</button>
+                    class="text-xs text-[#525252] hover:text-[#111111] ${state.activeCrate === 'All Passages' ? 'hidden' : ''}">Rename</button>
                 </div>
                 <div class="flex flex-col gap-0.5">
                   ${state.crates.map((name) => {
@@ -1824,35 +1790,35 @@
                         <div class="flex gap-1">
                           <input type="text" value="${esc(state.renameCrateText)}" oninput="state.renameCrateText=this.value"
                             onkeydown="if(event.key==='Enter')saveCrateRename()"
-                            class="flex-1 min-w-0 rounded-[2px] bg-[#FAF8F3] border border-[#161513] px-2 py-1 text-xs text-[#161513] outline-none" />
-                          <button type="button" onclick="saveCrateRename()" class="px-2 rounded-[2px] bg-[#C83E2B] text-[11px] font-semibold text-[#FAF8F3]">OK</button>
+                            class="flex-1 min-w-0 rounded-md bg-white border border-[#111111] px-2 py-1 text-xs text-[#111111] outline-none" />
+                          <button type="button" onclick="saveCrateRename()" class="px-2 rounded-md bg-[#111111] text-xs font-medium text-white">OK</button>
                         </div>`;
                     }
                     return `
                       <button type="button" onclick="selectCrateFolder('${esc(name)}')"
-                        class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-[2px] text-xs font-medium transition ${active
-                          ? 'bg-[#161513] text-[#FAF8F3]'
-                          : 'text-[#161513] hover:bg-[#DFD9CC]'}">
+                        class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-[13px] transition ${active
+                          ? 'bg-[#171717] text-white font-medium'
+                          : 'text-[#171717] hover:bg-[#EFEFEF]'}">
                         <span class="truncate">${esc(name)}</span>
-                        <span class="font-mono text-[10.5px] ${active ? 'text-[#D5CFC2]' : 'text-[#666158]'}">${cnt}</span>
+                        <span class="text-xs ${active ? 'text-white/75' : 'text-[#737373]'}">${cnt}</span>
                       </button>`;
                   }).join('')}
                 </div>
-                <div class="mt-2.5 flex gap-1">
+                <div class="mt-2.5 flex gap-1.5">
                   <input type="text" value="${esc(state.newCrateInput)}" oninput="state.newCrateInput=this.value"
                     onkeydown="if(event.key==='Enter')createCrateFolder()" placeholder="New crate..."
-                    class="flex-1 min-w-0 rounded-[2px] bg-[#FAF8F3] border border-[#BDB6A8] focus:border-[#161513] px-2.5 py-1 text-[11.5px] text-[#161513] placeholder-[#938D82] outline-none" />
-                  <button type="button" onclick="createCrateFolder()" class="px-2.5 py-1 rounded-[2px] bg-[#FAF8F3] hover:bg-[#161513] hover:text-[#FAF8F3] border border-[#BDB6A8] text-[11px] font-semibold text-[#161513] transition">+</button>
+                    class="flex-1 min-w-0 rounded-md bg-white border border-[#D4D4D4] focus:border-[#111111] px-2.5 py-1 text-xs text-[#111111] placeholder-[#737373] outline-none" />
+                  <button type="button" onclick="createCrateFolder()" class="px-2.5 py-1 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">+</button>
                 </div>
               </div>
 
-              <!-- Filter by Preset -->
-              <div class="px-4 py-3.5 border-b border-[#D5CFC2]">
-                <div class="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#666158] mb-2">Filter by preset</div>
+              <!-- Filter by tag -->
+              <div class="px-4 py-4 border-b border-[#E5E5E5]">
+                <div class="text-xs font-medium text-[#737373] mb-2">Filter by tag</div>
                 <div class="flex flex-wrap gap-1.5">
                   ${presetOptions.map(p => `
                     <button type="button" onclick="toggleCrateFilter('${p}')"
-                      class="chip-t1 text-[11px] py-0.5 px-2 ${state.crateFilterTags.has(p) ? 'chip-t1-active' : ''}">
+                      class="chip-t1 text-[11px] py-0.5 px-2.5 ${state.crateFilterTags.has(p) ? 'chip-t1-active' : ''}">
                       ${nb(p)}
                     </button>
                   `).join('')}
@@ -1860,136 +1826,134 @@
               </div>
 
               <!-- Sort Dropdown -->
-              <div class="px-4 py-3.5">
-                <label class="block text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#666158] mb-1.5">Sort</label>
+              <div class="px-4 py-4">
+                <label class="block text-xs font-medium text-[#737373] mb-1.5">Sort</label>
                 <div class="relative">
                   <select onchange="state.crateSort=this.value"
-                    class="w-full appearance-none rounded-[2px] bg-[#FAF8F3] border border-[#BDB6A8] focus:border-[#161513] px-3 py-1.5 text-xs text-[#161513] outline-none">
+                    class="w-full appearance-none rounded-md bg-white border border-[#D4D4D4] focus:border-[#111111] px-3 py-1.5 text-xs text-[#111111] outline-none">
                     <option ${state.crateSort === 'Recently saved' ? 'selected' : ''}>Recently saved</option>
                     <option ${state.crateSort === 'Shortest loop' ? 'selected' : ''}>Shortest loop</option>
                   </select>
-                  <svg class="w-3.5 h-3.5 text-[#666158] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  <svg class="w-3.5 h-3.5 text-[#737373] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                 </div>
               </div>
             </div>
 
-            <!-- Explicit Return to Discovery -->
-            <div class="p-4 border-t border-[#D5CFC2]">
+            <!-- Return to Discovery -->
+            <div class="p-4 border-t border-[#E5E5E5]">
               <button type="button" onclick="goToScreen('s2')"
-                class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#161513] text-xs font-semibold text-[#161513] transition">
-                <span>← Back to Discovery</span>
+                class="w-full flex items-center justify-center px-3 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
+                <span>Back to Discovery</span>
               </button>
             </div>
           </aside>
 
           <!-- Main Crate Content -->
-          <section class="flex-1 flex flex-col overflow-y-auto sb-scroll bg-[#F4F1EA]">
+          <section class="flex-1 flex flex-col overflow-y-auto sb-scroll bg-[#FFFFFF]">
             <!-- Header Row -->
-            <div class="px-6 py-4 bg-[#EAE5DA] border-b border-[#D5CFC2] flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-baseline gap-3">
-                <h1 class="font-display text-[32px] leading-none text-[#161513]">My Crate</h1>
-                <span class="text-xs font-mono uppercase tracking-wider text-[#666158]">${esc(state.activeCrate)} · ${inCrate.length} passages</span>
+            <div class="px-6 py-4 border-b border-[#E5E5E5] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-baseline gap-2.5">
+                <h1 class="text-[22px] font-semibold text-[#111111]">My Crate</h1>
+                <span class="text-xs text-[#525252]">${esc(state.activeCrate)} · ${inCrate.length} passages</span>
               </div>
 
               <div class="flex items-center gap-2.5">
-                <div class="flex items-center gap-2 bg-[#FAF8F3] border border-[#BDB6A8] focus-within:border-[#161513] rounded-[2px] px-3 py-1.5 w-[220px] sm:w-[260px]">
-                  <svg class="w-3.5 h-3.5 text-[#666158] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <div class="flex items-center gap-2 bg-white border border-[#D4D4D4] focus-within:border-[#111111] rounded-md px-3 py-1.5 w-[220px] sm:w-[260px]">
+                  <svg class="w-3.5 h-3.5 text-[#737373] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
                   </svg>
                   <input type="text" value="${esc(state.crateSearch)}" oninput="updateCrateSearch(this.value)" placeholder="Search crate..."
-                    class="flex-1 bg-transparent text-xs text-[#161513] placeholder-[#938D82] outline-none" />
+                    class="flex-1 bg-transparent text-xs text-[#111111] placeholder-[#737373] outline-none" />
                 </div>
                 <button type="button" onclick="openAuth('crate', 's6')" title="Alex 'Kaelo' Miller"
-                  class="w-8 h-8 rounded-[2px] bg-[#161513] text-[11px] font-mono font-bold text-[#FAF8F3] flex items-center justify-center">
+                  class="w-8 h-8 rounded-full bg-[#111111] text-[11px] font-semibold text-white flex items-center justify-center">
                   AK
                 </button>
               </div>
             </div>
 
-            <!-- Saved Passage Tabular List -->
+            <!-- Saved Passage Table -->
             <div class="flex-1">
               ${state.crateItems.length === 0 ? `
-                <div class="m-6 h-64 rounded-[2px] border border-dashed border-[#938D82] bg-[#FAF8F3] flex flex-col items-center justify-center text-center p-6">
-                  <p class="text-sm font-semibold text-[#161513]">No saved passages yet</p>
-                  <p class="mt-1 text-xs text-[#666158]">Audition 4–30 s passages in Discovery and save them here with private notes.</p>
-                  <button type="button" onclick="goToScreen('s2')" class="mt-4 px-4 py-2 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-xs font-semibold text-[#FAF8F3]">Browse Discovery</button>
+                <div class="m-6 h-64 rounded-lg border border-[#E5E5E5] bg-[#F7F7F7] flex flex-col items-center justify-center text-center p-6">
+                  <p class="text-sm font-semibold text-[#111111]">No saved passages yet</p>
+                  <p class="mt-1 text-xs text-[#525252]">Audition 4–30 s passages in Discovery and save them here with private notes.</p>
+                  <button type="button" onclick="goToScreen('s2')" class="mt-4 px-4 py-2 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white">Browse Discovery</button>
                 </div>
               ` : filtered.length === 0 ? `
-                <div class="m-6 h-64 rounded-[2px] border border-dashed border-[#938D82] bg-[#FAF8F3] flex flex-col items-center justify-center text-center p-6">
-                  <p class="text-sm font-semibold text-[#161513]">No passages match your current crate filters</p>
-                  <p class="mt-1 text-xs text-[#666158]">Reset filters or browse Discovery for new samples.</p>
+                <div class="m-6 h-64 rounded-lg border border-[#E5E5E5] bg-[#F7F7F7] flex flex-col items-center justify-center text-center p-6">
+                  <p class="text-sm font-semibold text-[#111111]">No passages match your current crate filters</p>
+                  <p class="mt-1 text-xs text-[#525252]">Reset filters or browse Discovery for new samples.</p>
                   <div class="mt-4 flex items-center gap-2">
-                    <button type="button" onclick="resetCrateFilters()" class="px-4 py-2 rounded-[2px] bg-[#C83E2B] text-xs font-semibold text-[#FAF8F3]">Reset filters</button>
-                    <button type="button" onclick="goToScreen('s2')" class="px-4 py-2 rounded-[2px] bg-[#FAF8F3] border border-[#161513] text-xs font-medium text-[#161513]">Browse Discovery</button>
+                    <button type="button" onclick="resetCrateFilters()" class="px-4 py-2 rounded-md bg-[#111111] text-xs font-medium text-white">Reset filters</button>
+                    <button type="button" onclick="goToScreen('s2')" class="px-4 py-2 rounded-md bg-white border border-[#D4D4D4] text-xs font-medium text-[#171717]">Browse Discovery</button>
                   </div>
                 </div>
               ` : `
-                <div class="hidden lg:flex items-center px-6 py-2 bg-[#F4F1EA] border-b border-[#D5CFC2] font-mono text-[10px] uppercase tracking-wider text-[#666158]">
-                  <div class="w-[44%]">Passage / Tags</div>
-                  <div class="w-[27%]">Private Note</div>
+                <div class="hidden lg:flex items-center px-6 py-2.5 border-b border-[#EEEEEE] text-xs font-medium text-[#737373]">
+                  <div class="w-[44%]">Passage</div>
+                  <div class="w-[27%]">Private note</div>
                   <div class="w-[15%] text-right pr-4">Status</div>
                   <div class="w-[14%] text-right">Actions</div>
                 </div>
-                <div class="border-b border-[#D5CFC2] divide-y divide-[#D5CFC2]">
+                <div class="border-b border-[#EEEEEE] divide-y divide-[#EEEEEE]">
                   ${filtered.map(item => `
-                    <div class="px-6 py-3.5 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${item.highlighted
-                      ? 'bg-[#EFECE4] border-l-[3px] border-l-[#C83E2B]'
-                      : 'bg-[#FAF8F3] hover:bg-[#F4F1EA]'}">
+                    <div class="px-6 py-3.5 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[#FFFFFF] hover:bg-[#FAFAFA]">
                       <!-- Left: Cover + Title + Timestamps & Tags -->
                       <div class="flex items-center gap-3.5 min-w-0 lg:w-[44%]">
-                        <div class="w-12 h-12 rounded-[2px] overflow-hidden shrink-0 border border-[#D5CFC2] bg-[#161513]">
+                        <div class="w-12 h-12 rounded-md overflow-hidden shrink-0 bg-[#F2F2F2]">
                           ${renderArtwork(item.art, 'crate')}
                         </div>
                         <div class="min-w-0">
-                          <div class="text-[14px] font-semibold text-[#161513] truncate">${esc(item.title)}</div>
+                          <div class="text-[14px] font-medium text-[#111111] truncate">${esc(item.title)}</div>
                           <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                            <span class="font-mono text-[11px] font-semibold text-[#161513] mr-0.5">${item.range}</span>
-                            ${item.tier1.map(t => `<span class="chip-t1 text-[10px] py-0 px-1.5">${nb(t)}</span>`).join('')}
-                            <span class="chip-t2 text-[10px] py-0 px-1.5">${esc(item.tier2)}</span>
+                            <span class="font-mono text-[11.5px] font-medium text-[#525252] mr-0.5">${item.range}</span>
+                            ${item.tier1.map(t => `<span class="chip-t1 text-[10.5px] py-0 px-2">${nb(t)}</span>`).join('')}
+                            <span class="chip-t2 text-[10.5px] py-0 px-2">${esc(item.tier2)}</span>
                           </div>
                         </div>
                       </div>
 
-                      <!-- Center: Private Note (editable inline per UFD-7) -->
+                      <!-- Center: Private Note -->
                       <div class="lg:w-[27%] min-w-0">
                         ${state.editingCrateId === item.id ? `
                           <div class="space-y-1.5">
                             <input type="text" value="${esc(state.editingNoteText)}" oninput="state.editingNoteText=this.value"
                               placeholder="Private note..."
-                              class="w-full rounded-[2px] bg-[#FAF8F3] border border-[#161513] px-2.5 py-1 text-xs text-[#161513] outline-none" />
+                              class="w-full rounded-md bg-white border border-[#111111] px-2.5 py-1 text-xs text-[#111111] outline-none" />
                             <div class="flex items-center gap-1.5">
-                              <select onchange="state.editingCrateFolder=this.value" class="rounded-[2px] bg-[#FAF8F3] border border-[#BDB6A8] px-2 py-0.5 text-[11px] text-[#161513]">
+                              <select onchange="state.editingCrateFolder=this.value" class="rounded-md bg-white border border-[#D4D4D4] px-2 py-0.5 text-[11px] text-[#111111]">
                                 ${state.crates.filter((c) => c !== 'All Passages').map((c) => `<option ${state.editingCrateFolder === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
                               </select>
-                              <button type="button" onclick="saveCrateItemEdit('${item.id}')" class="px-2.5 py-0.5 rounded-[2px] bg-[#C83E2B] text-[11px] font-semibold text-[#FAF8F3]">Save</button>
-                              <button type="button" onclick="cancelCrateItemEdit()" class="px-2 py-0.5 rounded-[2px] border border-[#D5CFC2] text-[11px] text-[#666158]">Cancel</button>
+                              <button type="button" onclick="saveCrateItemEdit('${item.id}')" class="px-2.5 py-0.5 rounded-md bg-[#111111] text-[11px] font-medium text-white">Save</button>
+                              <button type="button" onclick="cancelCrateItemEdit()" class="px-2 py-0.5 rounded-md border border-[#D4D4D4] text-[11px] text-[#525252]">Cancel</button>
                             </div>
                           </div>
                         ` : `
-                          <div class="text-[10px] font-mono uppercase tracking-wider text-[#938D82]">${esc(item.crate)}</div>
-                          <div class="text-xs text-[#161513] mt-0.5 truncate" title="${esc(item.note)}">${esc(item.note)}</div>
+                          <div class="text-[11px] text-[#737373]">${esc(item.crate)}</div>
+                          <div class="text-xs text-[#111111] mt-0.5 truncate" title="${esc(item.note)}">${esc(item.note)}</div>
                         `}
                       </div>
 
                       <!-- Status -->
                       <div class="lg:w-[15%] text-left lg:text-right lg:pr-4 shrink-0">
                         ${item.badge
-                          ? `<div class="font-mono text-[10.5px] uppercase tracking-wider font-semibold text-[#C83E2B]">${item.badge}</div>`
-                          : `<div class="font-mono text-[10.5px] uppercase tracking-wider text-[#666158]">Saved</div>`}
+                          ? `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F3F4F6] text-xs font-medium text-[#111111]"><span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>Just saved</span>`
+                          : `<span class="text-xs text-[#737373]">Saved</span>`}
                       </div>
 
-                      <!-- Action Buttons (Play / Edit Note / Remove) -->
+                      <!-- Action Buttons -->
                       <div class="lg:w-[14%] flex items-center justify-start lg:justify-end gap-1.5 shrink-0">
                         <button type="button" onclick="openSection('${item.song}', ${item.sec})" title="Audition passage in Track View (S3)"
-                          class="w-8 h-8 rounded-full ${item.highlighted ? 'bg-[#C83E2B] hover:bg-[#A83121] text-[#FAF8F3]' : 'bg-[#161513] hover:bg-[#C83E2B] text-[#FAF8F3]'} flex items-center justify-center transition">
+                          class="w-8 h-8 rounded-full bg-[#111111] hover:bg-[#262626] text-white flex items-center justify-center transition">
                           <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                         </button>
-                        <button type="button" onclick="startCrateItemEdit('${item.id}')" title="Edit private note & crate (UFD-7)"
-                          class="w-8 h-8 rounded-[2px] hover:bg-[#EAE5DA] border border-transparent hover:border-[#BDB6A8] text-[#666158] hover:text-[#161513] flex items-center justify-center transition">
+                        <button type="button" onclick="startCrateItemEdit('${item.id}')" title="Edit note and crate"
+                          class="w-8 h-8 rounded-md hover:bg-[#F2F2F2] text-[#737373] hover:text-[#111111] flex items-center justify-center transition">
                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.2 5.2l3.6 3.6M4 20h4l10.5-10.5-4-4L4 16v4z"/></svg>
                         </button>
                         <button type="button" onclick="deleteCrateItem('${item.id}')" title="Remove from Crate"
-                          class="w-8 h-8 rounded-[2px] hover:bg-[#EAE5DA] border border-transparent hover:border-[#D92D20] text-[#666158] hover:text-[#D92D20] flex items-center justify-center transition">
+                          class="w-8 h-8 rounded-md hover:bg-[#F2F2F2] text-[#737373] hover:text-[#DC2626] flex items-center justify-center transition">
                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
                         </button>
                       </div>
@@ -2013,84 +1977,80 @@
       const targetOptions = ['Start / End bounds', '[Break]', '[Electric piano]', '[Dusty]'];
       const isTagErr = state.s7Type === 'tagging';
       const inner = `
-        <div class="relative flex-1 flex flex-col min-h-[688px]">
+        <div class="relative flex-1 flex flex-col min-h-[700px]">
           <div class="flex-1 flex flex-col opacity-40 pointer-events-none select-none">
             ${renderS3Inner({ interactive: false })}
           </div>
-          <div class="absolute inset-0 bg-[#161513]/45 flex items-center justify-center p-4 z-20">
-            <div class="w-full max-w-[492px] rounded-[2px] bg-[#FAF8F3] border border-[#161513] text-[#161513] overflow-hidden">
-              <div class="px-5 py-3.5 bg-[#EAE5DA] border-b border-[#D5CFC2] flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  ${ICON_FLAG}
-                  <h2 class="font-display text-[22px] leading-none text-[#161513]">Report Issue</h2>
+          <div class="absolute inset-0 bg-black/40 flex items-center justify-center p-4 z-20">
+            <div class="w-full max-w-[492px] rounded-lg bg-[#FFFFFF] border border-[#E5E5E5] shadow-xl text-[#111111] overflow-hidden">
+              <div class="px-5 py-4 border-b border-[#E5E5E5] flex items-start justify-between gap-3">
+                <div>
+                  <h2 class="text-[16px] font-semibold text-[#111111] leading-snug">Report issue</h2>
+                  <p class="mt-0.5 text-xs text-[#525252]">${esc(songName(song))} · <span class="font-mono">${fmt(state.trackStart)}–${fmt(state.trackEnd)}</span></p>
                 </div>
-                <button type="button" onclick="goToScreen('s3')" class="w-7 h-7 rounded-[2px] hover:bg-[#D5CFC2] text-[#666158] hover:text-[#161513] flex items-center justify-center transition">✕</button>
+                <button type="button" aria-label="Close" onclick="goToScreen('s3')" class="w-7 h-7 rounded-md hover:bg-[#F2F2F2] text-[#737373] hover:text-[#111111] flex items-center justify-center transition">${ICON_X}</button>
               </div>
 
-              <!-- Passage Context Strip -->
-              <div class="px-5 py-2.5 bg-[#F4F1EA] border-b border-[#D5CFC2] flex items-center justify-between">
-                <span class="text-[13px] font-semibold text-[#161513] truncate">${esc(songName(song))}</span>
-                <span class="font-mono text-[11px] font-medium text-[#C83E2B] shrink-0">${fmt(state.trackStart)}–${fmt(state.trackEnd)}</span>
-              </div>
-
-              <!-- Report Choice -->
-              <div class="px-5 py-3.5 border-b border-[#D5CFC2] space-y-2">
-                <div class="font-mono text-[10.5px] uppercase tracking-wider font-semibold text-[#666158]">What is wrong with this passage?</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button type="button" onclick="setS7Type('tagging')"
-                    class="text-left p-3 rounded-[2px] border transition ${isTagErr ? 'bg-[#EFECE4] border-[#161513] text-[#161513]' : 'bg-[#FAF8F3] border-[#D5CFC2] text-[#666158] hover:border-[#161513]'}">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs font-semibold text-[#161513]">Tagging error</span>
-                      <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center ${isTagErr ? 'border-[#C83E2B]' : 'border-[#938D82]'}">
-                        ${isTagErr ? '<span class="w-1.5 h-1.5 rounded-full bg-[#C83E2B]"></span>' : ''}
-                      </span>
-                    </div>
-                    <p class="mt-1 text-[11px] text-[#666158] leading-snug">Select wrong tag or inaccurate 4–30 s cue bounds.</p>
-                  </button>
-
-                  <button type="button" onclick="setS7Type('spam')"
-                    class="text-left p-3 rounded-[2px] border transition ${!isTagErr ? 'bg-[#EFECE4] border-[#161513] text-[#161513]' : 'bg-[#FAF8F3] border-[#D5CFC2] text-[#666158] hover:border-[#161513]'}">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs font-semibold text-[#161513]">Spam</span>
-                      <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center ${!isTagErr ? 'border-[#C83E2B]' : 'border-[#938D82]'}">
-                        ${!isTagErr ? '<span class="w-1.5 h-1.5 rounded-full bg-[#C83E2B]"></span>' : ''}
-                      </span>
-                    </div>
-                    <p class="mt-1 text-[11px] text-[#666158] leading-snug">Flag passage as spam, duplicate promo, or broken source.</p>
-                  </button>
-                </div>
-              </div>
-
-              ${isTagErr ? `
-              <!-- Wrong Tag or Bound Selector -->
-              <div class="px-5 py-3.5 border-b border-[#D5CFC2]">
-                <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#666158] mb-2">Select wrong tag or bound:</div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${targetOptions.map((opt) => `
-                    <button type="button" onclick="toggleS7Target('${opt}')"
-                      class="chip-t1 text-[11px] py-1 px-2.5 ${state.s7Targets.has(opt) ? 'chip-t1-active' : ''}">
-                      ${esc(nb(opt))}
+              <div class="p-5 space-y-5">
+                <!-- Report Choice -->
+                <div>
+                  <div class="text-xs font-medium text-[#525252] mb-2">What is wrong?</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" onclick="setS7Type('tagging')"
+                      class="text-left p-3 rounded-md border transition ${isTagErr ? 'bg-[#F7F7F7] border-[#111111] text-[#111111]' : 'bg-white border-[#D4D4D4] text-[#525252] hover:border-[#A3A3A3]'}">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-[#111111]">Tagging error</span>
+                        <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center ${isTagErr ? 'border-[#111111]' : 'border-[#D4D4D4]'}">
+                          ${isTagErr ? '<span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>' : ''}
+                        </span>
+                      </div>
+                      <p class="mt-1 text-[11.5px] text-[#525252] leading-snug">Wrong tag or inaccurate start/end timestamps.</p>
                     </button>
-                  `).join('')}
-                </div>
-              </div>` : ''}
 
-              <!-- Optional Note -->
-              <div class="px-5 py-3.5 border-b border-[#D5CFC2]">
-                <label class="block font-mono text-[10px] uppercase tracking-wider text-[#666158] mb-1.5">Optional note</label>
-                <textarea rows="2" oninput="state.s7Note=this.value" placeholder="Explain the tag/bound mismatch or spam reason..."
-                  class="w-full rounded-[2px] bg-[#F4F1EA] border border-[#BDB6A8] focus:border-[#161513] px-3 py-2 text-xs text-[#161513] placeholder-[#938D82] outline-none resize-none">${esc(state.s7Note)}</textarea>
+                    <button type="button" onclick="setS7Type('spam')"
+                      class="text-left p-3 rounded-md border transition ${!isTagErr ? 'bg-[#F7F7F7] border-[#111111] text-[#111111]' : 'bg-white border-[#D4D4D4] text-[#525252] hover:border-[#A3A3A3]'}">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-[#111111]">Spam</span>
+                        <span class="w-3.5 h-3.5 rounded-full border flex items-center justify-center ${!isTagErr ? 'border-[#111111]' : 'border-[#D4D4D4]'}">
+                          ${!isTagErr ? '<span class="w-1.5 h-1.5 rounded-full bg-[#111111]"></span>' : ''}
+                        </span>
+                      </div>
+                      <p class="mt-1 text-[11.5px] text-[#525252] leading-snug">Spam, duplicate promo, or broken source.</p>
+                    </button>
+                  </div>
+                </div>
+
+                ${isTagErr ? `
+                <!-- Wrong Tag or Bound Selector -->
+                <div>
+                  <div class="text-xs font-medium text-[#525252] mb-2">Select wrong item</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${targetOptions.map((opt) => `
+                      <button type="button" onclick="toggleS7Target('${opt}')"
+                        class="chip-t1 text-[11px] py-1 px-2.5 ${state.s7Targets.has(opt) ? 'chip-t1-active' : ''}">
+                        ${esc(nb(opt))}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>` : ''}
+
+                <!-- Optional Note -->
+                <div>
+                  <label class="block text-xs font-medium text-[#525252] mb-1.5">Note <span class="text-[#737373] font-normal">Optional</span></label>
+                  <textarea rows="2" oninput="state.s7Note=this.value" placeholder="Describe the issue..."
+                    class="w-full rounded-md bg-white border border-[#D4D4D4] focus:border-[#111111] px-3 py-2 text-xs text-[#111111] placeholder-[#737373] outline-none resize-none">${esc(state.s7Note)}</textarea>
+                </div>
               </div>
 
-              <!-- Actions -->
-              <div class="px-5 py-3.5 flex items-center gap-2.5 bg-[#FAF8F3]">
-                <button type="button" onclick="handleS7Submit()"
-                  class="flex-1 py-2.5 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-xs font-semibold text-[#FAF8F3] transition">
-                  Submit Report
-                </button>
+              <!-- Modal Footer -->
+              <div class="flex items-center justify-end gap-2 px-5 py-3.5 bg-[#FAFAFA] border-t border-[#E5E5E5]">
                 <button type="button" onclick="goToScreen('s3')"
-                  class="px-5 py-2.5 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EAE5DA] border border-[#161513] text-xs font-semibold text-[#161513] transition">
+                  class="px-4 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
                   Cancel
+                </button>
+                <button type="button" onclick="handleS7Submit()"
+                  class="px-4 py-2 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white transition">
+                  Submit report
                 </button>
               </div>
             </div>
@@ -2110,64 +2070,64 @@
       const availableTags = ['[No Vocals]', '[No Drums]', '[Rhodes]', '[Piano]', '[Break]', '[Solo Section]', '[Outro]'];
 
       const inner = `
-        <div class="flex-1 flex flex-col md:flex-row min-h-[688px] bg-[#F4F1EA] text-[#161513]">
+        <div class="flex-1 flex flex-col md:flex-row min-h-[700px] bg-[#FFFFFF] text-[#111111]">
           <!-- Left Queue Sidebar -->
-          <aside class="w-full md:w-[274px] shrink-0 bg-[#EAE5DA] border-b md:border-b-0 md:border-r border-[#D5CFC2] flex flex-col justify-between">
+          <aside class="w-full md:w-[274px] shrink-0 bg-[#F7F7F7] border-b md:border-b-0 md:border-r border-[#E5E5E5] flex flex-col justify-between">
             <div>
-              <div class="px-4 py-3.5 border-b border-[#D5CFC2] flex items-center justify-between">
-                <button type="button" onclick="goToScreen('s1')" class="hover:opacity-85 transition">
+              <div class="px-4 py-3.5 border-b border-[#E5E5E5] flex items-center justify-between">
+                <button type="button" onclick="goToScreen('s1')" class="hover:opacity-80 transition">
                   ${renderUnifiedLogo('w-5 h-5', 'text-[14.5px]')}
                 </button>
-                <span class="text-[10px] font-mono uppercase tracking-widest font-semibold text-[#C83E2B]">Moderator</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#EFEFEF] text-[11px] font-medium text-[#525252]">Moderator</span>
               </div>
 
               <div class="p-4">
                 <div class="flex items-center justify-between mb-2.5">
-                  <span class="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-[#666158]">Report Queue</span>
-                  <span class="font-mono text-[10.5px] uppercase text-[#C83E2B] font-semibold">${pendingCount} pending</span>
+                  <span class="text-xs font-medium text-[#737373]">Report queue</span>
+                  <span class="text-xs font-medium text-[#111111]">${pendingCount} pending</span>
                 </div>
-                <div class="border border-[#D5CFC2] divide-y divide-[#D5CFC2] bg-[#FAF8F3]">
+                <div class="space-y-2">
                   ${state.modQueue.map((item, idx) => {
                     const active = idx === state.modIdx;
                     return `
                       <button type="button" onclick="selectModReport(${idx})"
-                        class="w-full text-left p-2.5 transition ${active
-                          ? 'bg-[#EFECE4] border-l-[3px] border-l-[#C83E2B]'
-                          : 'bg-[#FAF8F3] hover:bg-[#F4F1EA]'}">
+                        class="w-full text-left p-3 rounded-md border transition ${active
+                          ? 'bg-white border-[#111111]'
+                          : 'bg-white border-[#E5E5E5] hover:border-[#D4D4D4]'}">
                         <div class="flex items-center justify-between gap-2">
-                          <span class="font-mono text-[10px] uppercase tracking-wider font-semibold ${item.type === 'Spam' ? 'text-[#666158]' : 'text-[#C83E2B]'}">${esc(item.type)}</span>
-                          <span class="font-mono text-[10px] uppercase tracking-wider ${item.status === 'Pending' ? 'text-[#C83E2B] font-semibold' : 'text-[#666158]'}">${esc(item.status)}</span>
+                          <span class="text-[11px] font-medium text-[#525252]">${esc(item.type)}</span>
+                          <span class="text-[11px] font-medium ${item.status === 'Pending' ? 'text-[#111111]' : 'text-[#737373]'}">${esc(item.status)}</span>
                         </div>
-                        <div class="mt-1 text-xs font-semibold text-[#161513] truncate">${esc(item.title)}</div>
-                        <div class="mt-0.5 font-mono text-[10.5px] text-[#666158]">${fmt(item.s)}–${fmt(item.e)} · ${item.reportedAt}</div>
+                        <div class="mt-1 text-xs font-semibold text-[#111111] truncate">${esc(item.title)}</div>
+                        <div class="mt-1 text-[11px] text-[#737373]"><span class="font-mono">${fmt(item.s)}–${fmt(item.e)}</span> · ${item.reportedAt}</div>
                       </button>`;
                   }).join('')}
                 </div>
               </div>
             </div>
 
-            <div class="p-4 border-t border-[#D5CFC2]">
+            <div class="p-4 border-t border-[#E5E5E5]">
               <button type="button" onclick="goToScreen('s2')"
-                class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#161513] text-xs font-semibold text-[#161513] transition">
-                <span>← Back to Discovery</span>
+                class="w-full flex items-center justify-center px-3 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
+                <span>Back to Discovery</span>
               </button>
             </div>
           </aside>
 
           <!-- Main Report Review Workspace -->
-          <section class="flex-1 flex flex-col min-w-0 justify-between bg-[#F4F1EA]">
+          <section class="flex-1 flex flex-col min-w-0 justify-between bg-[#FFFFFF]">
             <div>
               <!-- Report Header Summary -->
-              <div class="px-6 py-4 bg-[#EAE5DA] border-b border-[#D5CFC2] flex flex-wrap items-start justify-between gap-3">
+              <div class="px-6 py-4 border-b border-[#E5E5E5] flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div class="flex items-baseline gap-3">
-                    <h1 class="font-display text-[28px] leading-none text-[#161513]">${esc(rep.title)}</h1>
-                    <span class="font-mono text-xs font-semibold text-[#C83E2B]">${fmt(rep.s)}–${fmt(rep.e)} (${rep.e - rep.s}s)</span>
+                  <div class="flex items-baseline gap-2.5">
+                    <h1 class="text-[20px] font-semibold text-[#111111]">${esc(rep.title)}</h1>
+                    <span class="font-mono text-xs font-medium text-[#525252]">${fmt(rep.s)}–${fmt(rep.e)} (${rep.e - rep.s}s)</span>
                   </div>
-                  <p class="mt-1.5 text-xs text-[#666158]">Reported by <span class="text-[#161513] font-medium">${esc(rep.reporter)}</span> · ${esc(rep.type)}: <span class="font-mono text-[#161513]">${esc(rep.flagged.join(', '))}</span></p>
+                  <p class="mt-1 text-xs text-[#525252]">Reported by <span class="text-[#111111] font-medium">${esc(rep.reporter)}</span> · ${esc(rep.type)}: <span class="text-[#111111]">${esc(rep.flagged.join(', '))}</span></p>
                 </div>
                 <button type="button" onclick="modNextPending()"
-                  class="px-3 py-1.5 rounded-[2px] bg-[#FAF8F3] hover:bg-[#EFECE4] border border-[#161513] text-xs font-medium text-[#161513] transition">
+                  class="px-3 py-1.5 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#171717] transition">
                   Back to Queue
                 </button>
               </div>
@@ -2177,41 +2137,41 @@
                 <!-- Left: Audition Preview & Reporter Note -->
                 <div class="lg:col-span-6 space-y-4">
                   ${renderPlayerViewport(song, rep.s, rep.e, { modPlayer: true })}
-                  <div class="pt-3 border-t border-b border-[#D5CFC2] pb-3">
-                    <div class="font-mono text-[10px] uppercase tracking-wider text-[#666158] font-semibold">Reporter note</div>
-                    <p class="mt-1 text-xs text-[#161513] leading-relaxed">“${esc(rep.note)}”</p>
+                  <div class="pt-3 border-t border-b border-[#EEEEEE] pb-3">
+                    <div class="text-xs font-medium text-[#737373]">Reporter note</div>
+                    <p class="mt-1 text-xs text-[#111111] leading-relaxed">“${esc(rep.note)}”</p>
                   </div>
                 </div>
 
-                <!-- Right: Edit Bounds & Tags Before Apply Fix (No Box-in-Box) -->
+                <!-- Right: Edit Bounds and Tags Before Apply Fix -->
                 <div class="lg:col-span-6 flex flex-col">
-                  <div class="pb-4 border-b border-[#D5CFC2] space-y-3">
+                  <div class="pb-4 border-b border-[#EEEEEE] space-y-3">
                     <div class="flex items-center justify-between">
-                      <span class="font-mono text-[10.5px] uppercase tracking-wider font-semibold text-[#666158]">Adjust cue bounds (4–30 s)</span>
-                      <span class="font-mono text-[11px] uppercase text-[#161513] font-semibold">${rep.e - rep.s}s valid</span>
+                      <span class="text-xs font-medium text-[#525252]">Time range</span>
+                      <span class="text-xs text-[#525252]"><span class="font-mono font-medium text-[#111111]">${rep.e - rep.s}</span> sec</span>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
-                      <div class="flex items-center justify-between rounded-[2px] bg-[#FAF8F3] border border-[#BDB6A8] px-2.5 py-1.5">
-                        <span class="font-mono text-[10.5px] uppercase text-[#666158]">Start</span>
+                      <div class="flex items-center justify-between rounded-md bg-white border border-[#D4D4D4] px-2.5 py-1.5">
+                        <span class="text-xs text-[#737373]">Start</span>
                         <div class="flex items-center gap-1.5">
-                          <button type="button" onclick="adjustModBound('s', -1)" class="w-5 h-5 rounded-[2px] border border-[#D5CFC2] hover:border-[#161513] font-mono text-xs text-[#161513]">-</button>
-                          <span class="font-mono text-xs font-semibold text-[#161513]">${fmt(rep.s)}</span>
-                          <button type="button" onclick="adjustModBound('s', 1)" class="w-5 h-5 rounded-[2px] border border-[#D5CFC2] hover:border-[#161513] font-mono text-xs text-[#161513]">+</button>
+                          <button type="button" onclick="adjustModBound('s', -1)" class="w-5 h-5 rounded border border-[#D4D4D4] hover:bg-[#F2F2F2] text-xs text-[#171717]">-</button>
+                          <span class="font-mono text-xs font-medium text-[#111111]">${fmt(rep.s)}</span>
+                          <button type="button" onclick="adjustModBound('s', 1)" class="w-5 h-5 rounded border border-[#D4D4D4] hover:bg-[#F2F2F2] text-xs text-[#171717]">+</button>
                         </div>
                       </div>
-                      <div class="flex items-center justify-between rounded-[2px] bg-[#FAF8F3] border border-[#BDB6A8] px-2.5 py-1.5">
-                        <span class="font-mono text-[10.5px] uppercase text-[#666158]">End</span>
+                      <div class="flex items-center justify-between rounded-md bg-white border border-[#D4D4D4] px-2.5 py-1.5">
+                        <span class="text-xs text-[#737373]">End</span>
                         <div class="flex items-center gap-1.5">
-                          <button type="button" onclick="adjustModBound('e', -1)" class="w-5 h-5 rounded-[2px] border border-[#D5CFC2] hover:border-[#161513] font-mono text-xs text-[#161513]">-</button>
-                          <span class="font-mono text-xs font-semibold text-[#161513]">${fmt(rep.e)}</span>
-                          <button type="button" onclick="adjustModBound('e', 1)" class="w-5 h-5 rounded-[2px] border border-[#D5CFC2] hover:border-[#161513] font-mono text-xs text-[#161513]">+</button>
+                          <button type="button" onclick="adjustModBound('e', -1)" class="w-5 h-5 rounded border border-[#D4D4D4] hover:bg-[#F2F2F2] text-xs text-[#171717]">-</button>
+                          <span class="font-mono text-xs font-medium text-[#111111]">${fmt(rep.e)}</span>
+                          <button type="button" onclick="adjustModBound('e', 1)" class="w-5 h-5 rounded border border-[#D4D4D4] hover:bg-[#F2F2F2] text-xs text-[#171717]">+</button>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div class="py-4 border-b border-[#D5CFC2] space-y-2.5">
-                    <div class="font-mono text-[10.5px] uppercase tracking-wider font-semibold text-[#666158]">Inspect &amp; edit Tier-1 tags</div>
+                  <div class="py-4 border-b border-[#EEEEEE] space-y-2.5">
+                    <div class="text-xs font-medium text-[#525252]">Tags</div>
                     <div class="flex flex-wrap gap-1.5">
                       ${availableTags.map((t) => `
                         <button type="button" onclick="toggleModTag('${t}')"
@@ -2226,31 +2186,28 @@
             </div>
 
             <!-- Moderator Resolution Bar -->
-            <div class="px-6 py-4 bg-[#EAE5DA] border-t border-[#D5CFC2] flex flex-wrap items-center justify-between gap-2.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="modApplyFix()"
-                  class="px-4 py-2 rounded-[2px] bg-[#C83E2B] hover:bg-[#A83121] text-xs font-semibold text-[#FAF8F3] transition">
-                  Apply Fix
+            <div class="px-6 py-4 border-t border-[#E5E5E5] flex flex-wrap items-center gap-2">
+              <button type="button" onclick="modApplyFix()"
+                class="px-4 py-2 rounded-md bg-[#111111] hover:bg-[#262626] text-xs font-medium text-white transition">
+                Apply Fix
+              </button>
+              ${state.modRemoveConfirm ? `
+                <button type="button" onclick="modRemovePassage()"
+                  class="px-4 py-2 rounded-md bg-[#DC2626] text-xs font-medium text-white transition">
+                  Confirm Remove Passage
                 </button>
-                ${state.modRemoveConfirm ? `
-                  <button type="button" onclick="modRemovePassage()"
-                    class="px-4 py-2 rounded-[2px] bg-[#D92D20] text-xs font-semibold text-[#FAF8F3] transition">
-                    Confirm Remove Passage
-                  </button>
-                  <button type="button" onclick="state.modRemoveConfirm=false; renderApp();"
-                    class="px-3 py-2 rounded-[2px] bg-[#FAF8F3] border border-[#161513] text-xs text-[#161513]">Cancel</button>
-                ` : `
-                  <button type="button" onclick="state.modRemoveConfirm=true; renderApp();"
-                    class="px-4 py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#D92D20] hover:text-[#FAF8F3] hover:border-[#D92D20] border border-[#161513] text-xs font-semibold text-[#161513] transition">
-                    Remove Passage
-                  </button>
-                `}
-                <button type="button" onclick="modDismissReport()"
-                  class="px-4 py-2 rounded-[2px] bg-[#FAF8F3] hover:bg-[#DFD9CC] border border-[#BDB6A8] text-xs font-medium text-[#666158] hover:text-[#161513] transition">
-                  Dismiss Report
+                <button type="button" onclick="state.modRemoveConfirm=false; renderApp();"
+                  class="px-3 py-2 rounded-md bg-white border border-[#D4D4D4] text-xs text-[#171717]">Cancel</button>
+              ` : `
+                <button type="button" onclick="state.modRemoveConfirm=true; renderApp();"
+                  class="px-4 py-2 rounded-md bg-white hover:bg-[#DC2626] hover:text-white border border-[#DC2626] text-xs font-medium text-[#DC2626] transition">
+                  Remove Passage
                 </button>
-              </div>
-              <span class="font-mono text-[10.5px] text-[#666158]">Resolves item &amp; updates Public Catalog index</span>
+              `}
+              <button type="button" onclick="modDismissReport()"
+                class="px-4 py-2 rounded-md bg-white hover:bg-[#F5F5F5] border border-[#D4D4D4] text-xs font-medium text-[#525252] hover:text-[#111111] transition">
+                Dismiss Report
+              </button>
             </div>
           </section>
         </div>
@@ -2267,9 +2224,9 @@
         const active = sc.id === state.currentScreen;
         return `
           <button type="button" onclick="goToScreen('${sc.id}')"
-            class="px-2.5 py-1 rounded-[2px] text-[11.5px] font-medium transition whitespace-nowrap ${active
-              ? 'bg-[#C83E2B] text-[#FAF8F3]'
-              : 'text-[#161513] hover:bg-[#EAE5DA]'}">
+            class="px-2.5 py-1 rounded-md text-[11.5px] font-medium transition whitespace-nowrap ${active
+              ? 'bg-[#111111] text-white'
+              : 'text-[#525252] hover:text-[#111111] hover:bg-[#EFEFEF]'}">
             ${sc.label}
           </button>
         `;
@@ -2292,8 +2249,8 @@
         wrap.classList.add('hidden');
         wrap.classList.remove('flex');
       }
-      btnOk.className = `px-2 py-1 rounded-[2px] font-medium transition ${!state.streamUnavailable ? 'bg-[#C83E2B] text-[#FAF8F3]' : 'text-[#666158] hover:text-[#161513]'}`;
-      btnErr.className = `px-2 py-1 rounded-[2px] font-medium transition ${state.streamUnavailable ? 'bg-[#D92D20] text-[#FAF8F3]' : 'text-[#666158] hover:text-[#161513]'}`;
+      btnOk.className = `px-2 py-1 rounded-md font-medium transition ${!state.streamUnavailable ? 'bg-[#111111] text-white' : 'text-[#525252] hover:text-[#111111]'}`;
+      btnErr.className = `px-2 py-1 rounded-md font-medium transition ${state.streamUnavailable ? 'bg-[#DC2626] text-white' : 'text-[#525252] hover:text-[#111111]'}`;
     }
 
     function updateS4ToolbarToggle() {
@@ -2309,8 +2266,8 @@
         wrap.classList.remove('flex');
       }
 
-      btnPriv.className = `px-2 py-1 rounded-[2px] font-medium transition ${state.s4Visibility === 'private' ? 'bg-[#C83E2B] text-[#FAF8F3]' : 'text-[#666158] hover:text-[#161513]'}`;
-      btnPub.className = `px-2 py-1 rounded-[2px] font-medium transition ${state.s4Visibility === 'public' ? 'bg-[#C83E2B] text-[#FAF8F3]' : 'text-[#666158] hover:text-[#161513]'}`;
+      btnPriv.className = `px-2 py-1 rounded-md font-medium transition ${state.s4Visibility === 'private' ? 'bg-[#111111] text-white' : 'text-[#525252] hover:text-[#111111]'}`;
+      btnPub.className = `px-2 py-1 rounded-md font-medium transition ${state.s4Visibility === 'public' ? 'bg-[#111111] text-white' : 'text-[#525252] hover:text-[#111111]'}`;
     }
 
     let ytLoopTimer = null;
@@ -2375,10 +2332,10 @@
     function updateLiveYTButton() {
       const btn = document.getElementById('tb-live-yt');
       if (!btn) return;
-      btn.className = `px-2.5 py-1.5 rounded-[2px] text-xs font-medium border transition ${state.liveYT
-        ? 'bg-[#D92D20] border-[#D92D20] text-[#FAF8F3]'
-        : 'bg-[#FAF8F3] hover:bg-[#EFECE4] text-[#161513] border-[#BDB6A8]'}`;
-      btn.textContent = state.liveYT ? '● Live YT IFrame' : '▶ Live YT IFrame';
+      btn.className = `px-2.5 py-1.5 rounded-md text-xs font-medium border transition ${state.liveYT
+        ? 'bg-[#DC2626] border-[#DC2626] text-white'
+        : 'bg-white hover:bg-[#F5F5F5] text-[#171717] border-[#D4D4D4]'}`;
+      btn.textContent = state.liveYT ? 'Live YT Active' : 'Live YT IFrame';
     }
 
     function toggleLiveYT() {
@@ -2508,8 +2465,8 @@
       commitS4DraftToCrate();
       goToScreen('s6');
       showToast(state.s4Visibility === 'public'
-        ? 'Saved to Crate & published to Public Catalog (private note excluded)'
-        : 'Saved to Personal Crate');
+        ? 'Saved to crate and published'
+        : 'Saved to crate');
     }
 
     function commitS4DraftToCrate() {
@@ -2693,7 +2650,7 @@
       if (rep) rep.status = 'Fixed';
       state.modRemoveConfirm = false;
       renderApp();
-      showToast('Tags & bounds updated · Report resolved');
+      showToast('Tags and time range updated · Report resolved');
     }
 
     function modRemovePassage() {
@@ -2764,10 +2721,10 @@
     function showToast(message, withUndo = false) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-[2px] bg-[#161513] border border-[#161513] text-xs text-[#FAF8F3]';
+      toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-md bg-[#111111] text-xs text-white shadow-lg';
       toast.innerHTML = `
         <span>${message}</span>
-        ${withUndo ? `<button type="button" onclick="undoDeleteCrateItem(); this.parentElement.remove();" class="text-[#C83E2B] hover:text-[#FAF8F3] font-semibold underline">Undo</button>` : ''}
+        ${withUndo ? `<button type="button" onclick="undoDeleteCrateItem(); this.parentElement.remove();" class="text-white/80 hover:text-white font-semibold underline">Undo</button>` : ''}
       `;
       container.appendChild(toast);
       setTimeout(() => {
