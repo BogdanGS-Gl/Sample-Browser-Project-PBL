@@ -203,7 +203,7 @@
       <rect width="660" height="44" rx="10" fill="#064E3B"/>
       <text x="330" y="30" fill="#6EE7B7" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="3">SAMPLE BROWSER ARCHITECTURAL INTERVENTION</text>
       
-      <text x="0" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="44" font-weight="800">Sub-Track Timestamp Indexing (4–60s) • Two-Tier Preset Tag Taxonomy • Instant Cue-Seeking &amp; Looping</text>
+      <text x="0" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="44" font-weight="800">Sub-Track Timestamp Indexing (4–30s) • Two-Tier Preset Tag Taxonomy • Instant Cue-Seeking &amp; Looping</text>
       <text x="0" y="170" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="26">Shifts the atomic unit of music discovery from 5-minute monolithic songs to localized 4-to-30s musical passages.</text>
     </g>
 

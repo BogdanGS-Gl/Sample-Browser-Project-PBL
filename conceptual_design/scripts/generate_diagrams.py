@@ -229,7 +229,7 @@ def generate_problem_bottlenecks():
       <rect width="660" height="44" rx="10" fill="#064E3B"/>
       <text x="330" y="30" fill="#6EE7B7" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="800" text-anchor="middle" letter-spacing="3">SAMPLE BROWSER ARCHITECTURAL INTERVENTION</text>
       
-      <text x="0" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="44" font-weight="800">Sub-Track Timestamp Indexing (4–60s) • Two-Tier Preset Tag Taxonomy • Instant Cue-Seeking &amp; Looping</text>
+      <text x="0" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="44" font-weight="800">Sub-Track Timestamp Indexing (4–30s) • Two-Tier Preset Tag Taxonomy • Instant Cue-Seeking &amp; Looping</text>
       <text x="0" y="170" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="26">Shifts the atomic unit of music discovery from 5-minute monolithic songs to localized 4-to-30s musical passages.</text>
     </g>
 
@@ -300,7 +300,7 @@ def generate_architecture_overview():
     <g transform="translate(50, 240)">
       <!-- Item 1 -->
       <rect width="740" height="260" rx="18" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-      <text x="30" y="50" fill="#38BDF8" font-family="Inter, DejaVu Sans, sans-serif" font-size="26" font-weight="700">Interactive Segmented Timeline (4–60s)</text>
+      <text x="30" y="50" fill="#38BDF8" font-family="Inter, DejaVu Sans, sans-serif" font-size="26" font-weight="700">Interactive Segmented Timeline (4–30s)</text>
       <text x="30" y="90" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Visual cue markers rendered from PostgreSQL metadata.</text>
       <text x="30" y="125" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Direct timeline seeking &amp; boundary segment highlights.</text>
       <rect x="30" y="160" width="680" height="65" rx="10" fill="#1E293B"/>
@@ -324,7 +324,7 @@ def generate_architecture_overview():
       <text x="30" y="90" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Client loop listener returns playhead to start_time at end_time.</text>
       <text x="30" y="125" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Rough auditioning loop for evaluating musical sampling potential.</text>
       <rect x="30" y="160" width="680" height="65" rx="10" fill="#1E293B"/>
-      <text x="50" y="200" fill="#F59E0B" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="700">⚡ Client buffer turnaround latency: ~100–300 ms</text>
+      <text x="50" y="200" fill="#F59E0B" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="700">• Client buffer turnaround latency: ~100–300 ms</text>
     </g>
 
     <g transform="translate(50, 1110)">
@@ -352,9 +352,9 @@ def generate_architecture_overview():
     <g transform="translate(50, 240)">
       <rect width="740" height="340" rx="18" fill="#0F172A" stroke="#334155" stroke-width="2"/>
       <text x="30" y="50" fill="#EF4444" font-family="Inter, DejaVu Sans, sans-serif" font-size="26" font-weight="700">Strict ToS Section III.E Compliance</text>
-      <text x="30" y="95" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">❌ ZERO audio scraping or stream downloading</text>
-      <text x="30" y="135" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">❌ ZERO server-side media caching or raw PCM storage</text>
-      <text x="30" y="175" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">❌ ZERO bypassing of graphical embedded player UI</text>
+      <text x="30" y="95" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">× ZERO audio scraping or stream downloading</text>
+      <text x="30" y="135" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">× ZERO server-side media caching or raw PCM storage</text>
+      <text x="30" y="175" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">× ZERO bypassing of graphical embedded player UI</text>
       <rect x="30" y="215" width="680" height="90" rx="10" fill="#450A0A"/>
       <text x="50" y="255" fill="#FCA5A5" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" font-weight="700">LEGAL COMPLIANCE GUARANTEE:</text>
       <text x="50" y="285" fill="#FECACA" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">Eliminates copyright infringement risks and bandwidth costs.</text>
@@ -404,7 +404,7 @@ def generate_architecture_overview():
       <text x="30" y="90" fill="#CBD5E1" font-family="Inter, DejaVu Sans, sans-serif" font-size="20">Zero audio payloads. Stored records consist strictly of pointers:</text>
       <rect x="30" y="115" width="680" height="180" rx="10" fill="#022C22" stroke="#065F46" stroke-width="2"/>
       <text x="50" y="155" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="600">• video_id: VARCHAR(32) (YouTube video reference)</text>
-      <text x="50" y="190" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="600">• start_time / end_time: NUMERIC(6,2) (4s – 60s)</text>
+      <text x="50" y="190" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="600">• start_time / end_time: NUMERIC(6,2) (4s – 30s)</text>
       <text x="50" y="225" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="600">• preset_tags: TEXT[] (Tier 1 Objective Presets)</text>
       <text x="50" y="260" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="600">• context_tags: TEXT[] (Tier 2 Descriptors)</text>
     </g>
@@ -431,8 +431,8 @@ def generate_architecture_overview():
       
       <rect x="30" y="170" width="680" height="150" rx="12" fill="#064E3B" stroke="#059669" stroke-width="2"/>
       <text x="50" y="210" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="20" font-weight="700">CONTINGENCY PIVOT READINESS:</text>
-      <text x="50" y="245" fill="#E2E8F0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">If H3 fails (gatekeeping), platform smoothly transitions</text>
-      <text x="50" y="275" fill="#E2E8F0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">to 100% Personal Crate-Digging Workspace with zero code rewrite.</text>
+      <text x="50" y="245" fill="#E2E8F0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">Private-first schema supports optional publishing (H5)</text>
+      <text x="50" y="275" fill="#E2E8F0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">or strict Personal Crate Workspace mode with zero rewrite.</text>
     </g>
   </g>
 
@@ -605,7 +605,7 @@ def generate_before_after():
         <rect x="30" y="30" width="120" height="36" rx="8" fill="#1E293B"/>
         <text x="90" y="55" fill="#EF4444" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="800" text-anchor="middle">STEP 03</text>
         <text x="30" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="28" font-weight="700">Section Collisions</text>
-        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Encounters vocal bleeds, overlapping drums, or tempo shifts.</text>
+        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19">Encounters vocal bleeds, overlapping drums, or tempo shifts.</text>
         <rect x="30" y="240" width="580" height="170" rx="12" fill="#18181B"/>
         <text x="50" y="285" fill="#E2E8F0" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" font-weight="600">Friction &amp; Abandonment:</text>
         <text x="50" y="320" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">Beautiful chords ruined by drums.</text>
@@ -621,7 +621,7 @@ def generate_before_after():
         <rect x="30" y="30" width="120" height="36" rx="8" fill="#1E293B"/>
         <text x="90" y="55" fill="#EF4444" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="800" text-anchor="middle">STEP 04</text>
         <text x="30" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="28" font-weight="700">Ad-Hoc Bookmarks</text>
-        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Pastes full YouTube link into browser bookmarks or notepad.</text>
+        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19">Pastes full YouTube link into bookmarks or notepad.</text>
         <rect x="30" y="240" width="580" height="170" rx="12" fill="#18181B"/>
         <text x="50" y="285" fill="#E2E8F0" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" font-weight="600">Storage Fragmentation:</text>
         <text x="50" y="320" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">Saves whole link without cue point</text>
@@ -637,7 +637,7 @@ def generate_before_after():
         <rect x="30" y="30" width="120" height="36" rx="8" fill="#1E293B"/>
         <text x="90" y="55" fill="#EF4444" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="800" text-anchor="middle">STEP 05</text>
         <text x="30" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="28" font-weight="700">Timestamp Amnesia</text>
-        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Returns weeks later to produce; forgets which moment inspired.</text>
+        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19">Returns weeks later; forgets which moment inspired.</text>
         <rect x="30" y="240" width="580" height="170" rx="12" fill="#450A0A"/>
         <text x="50" y="285" fill="#FCA5A5" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" font-weight="600">Search Cycle Restarts:</text>
         <text x="50" y="320" fill="#FECACA" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">Must re-scrub whole 5-minute song</text>
@@ -670,7 +670,7 @@ def generate_before_after():
         <rect x="30" y="30" width="120" height="36" rx="8" fill="#1E293B"/>
         <text x="90" y="55" fill="#10B981" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="800" text-anchor="middle">STEP 01</text>
         <text x="30" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="28" font-weight="700">Load Track &amp; Timeline</text>
-        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Interactive timeline displays pre-marked 4–60s structural segments.</text>
+        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19">Timeline displays pre-marked 4–30s structural segments.</text>
         <rect x="30" y="240" width="580" height="170" rx="12" fill="#022C22"/>
         <text x="50" y="285" fill="#6EE7B7" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" font-weight="600">Immediate Visual Orientation:</text>
         <text x="50" y="320" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">Pre-marked cue points highlight clean breaks</text>
@@ -702,7 +702,7 @@ def generate_before_after():
         <rect x="30" y="30" width="120" height="36" rx="8" fill="#1E293B"/>
         <text x="90" y="55" fill="#10B981" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="800" text-anchor="middle">STEP 03</text>
         <text x="30" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="28" font-weight="700">Berrypicking Filter</text>
-        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Selects Tier-1 objective preset chips + optional context tags.</text>
+        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19">Selects Tier-1 preset chips + optional context tags.</text>
         <rect x="30" y="240" width="580" height="170" rx="12" fill="#022C22"/>
         <text x="50" y="285" fill="#6EE7B7" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" font-weight="600">Associative Discovery:</text>
         <text x="50" y="320" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">Branches from what the ears are hearing directly</text>
@@ -718,7 +718,7 @@ def generate_before_after():
         <rect x="30" y="30" width="120" height="36" rx="8" fill="#1E293B"/>
         <text x="90" y="55" fill="#10B981" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="800" text-anchor="middle">STEP 04</text>
         <text x="30" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="28" font-weight="700">Cross-Match Feed</text>
-        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Engine returns ranked segments sharing matching preset tags.</text>
+        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19">Returns ranked segments sharing matching preset tags.</text>
         <rect x="30" y="240" width="580" height="170" rx="12" fill="#022C22"/>
         <text x="50" y="285" fill="#6EE7B7" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" font-weight="600">Explainable Overlap:</text>
         <text x="50" y="320" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">"4/4 Preset Tags Match" cards returned</text>
@@ -734,7 +734,7 @@ def generate_before_after():
         <rect x="30" y="30" width="120" height="36" rx="8" fill="#1E293B"/>
         <text x="90" y="55" fill="#10B981" font-family="Inter, DejaVu Sans, sans-serif" font-size="18" font-weight="800" text-anchor="middle">STEP 05</text>
         <text x="30" y="115" fill="#F8FAFC" font-family="Inter, DejaVu Sans, sans-serif" font-size="28" font-weight="700">Rough Audition &amp; Save</text>
-        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="21">Player seeks to start_time, loops interval, or saves to Cloud Crate.</text>
+        <text x="30" y="165" fill="#94A3B8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19">Player seeks to start_time, loops, or saves to Crate.</text>
         <rect x="30" y="240" width="580" height="170" rx="12" fill="#064E3B"/>
         <text x="50" y="285" fill="#6EE7B7" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" font-weight="600">Zero Storage Overhead:</text>
         <text x="50" y="320" fill="#A7F3D0" font-family="Inter, DejaVu Sans, sans-serif" font-size="18">Saves exact timestamp pointers and notes;</text>
